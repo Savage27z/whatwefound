@@ -1,36 +1,36 @@
 {
-  "records": 2601,
-  "incidents": 1173,
-  "findings": 1428,
-  "loss_usd": 150555827752.01,
+  "records": 2654,
+  "incidents": 1185,
+  "findings": 1469,
+  "loss_usd": 150945954352.01,
   "by_class": [
     [
       "access.missing-modifier",
-      186
+      187
     ],
     [
       "logic.accounting-error",
-      145
+      149
     ],
     [
       "oracle.spot-reserve-manipulation",
-      115
+      117
     ],
     [
       "logic.invariant-broken",
-      101
+      103
     ],
     [
       "infra.key-compromise",
-      97
+      102
     ],
     [
       "access.role-bypass",
-      90
+      95
     ],
     [
       "infra.supply-chain",
-      81
+      80
     ],
     [
       "crypto.zk-verifier-bug",
@@ -38,7 +38,7 @@
     ],
     [
       "design.incentive-mismatch",
-      65
+      68
     ],
     [
       "oracle.stale-price",
@@ -53,20 +53,20 @@
       61
     ],
     [
+      "logic.state-machine",
+      59
+    ],
+    [
+      "access.callback-auth-missing",
+      56
+    ],
+    [
       "ai.prompt-injection",
       56
     ],
     [
-      "access.callback-auth-missing",
-      54
-    ],
-    [
-      "logic.state-machine",
-      53
-    ],
-    [
       "dos.griefing",
-      47
+      48
     ],
     [
       "ai.tool-trust",
@@ -82,19 +82,19 @@
     ],
     [
       "access.unprotected-init",
-      37
+      38
     ],
     [
       "logic.integer-overflow",
       36
     ],
     [
-      "oracle.twap-window",
+      "logic.missing-slippage",
       36
     ],
     [
-      "logic.missing-slippage",
-      35
+      "oracle.twap-window",
+      36
     ],
     [
       "logic.collateral-valuation",
@@ -114,10 +114,14 @@
     ],
     [
       "crypto.sig-verification-skip",
-      32
+      33
     ],
     [
       "logic.replay-duplicate",
+      32
+    ],
+    [
+      "logic.share-price-manipulation",
       31
     ],
     [
@@ -129,8 +133,8 @@
       30
     ],
     [
-      "logic.share-price-manipulation",
-      30
+      "access.upgrade-authorization",
+      29
     ],
     [
       "oracle.inflation-attack",
@@ -141,20 +145,16 @@
       28
     ],
     [
-      "access.upgrade-authorization",
-      27
-    ],
-    [
       "bridge.message-spoofing",
       25
     ],
     [
-      "bridge.calldata-validation",
-      23
+      "access.owner-takeover",
+      24
     ],
     [
-      "access.owner-takeover",
-      22
+      "bridge.calldata-validation",
+      23
     ],
     [
       "logic.unchecked-return",
@@ -162,14 +162,14 @@
     ],
     [
       "crypto.domain-separation",
-      21
-    ],
-    [
-      "design.liquidity-crisis",
-      21
+      22
     ],
     [
       "access.signature-replay",
+      22
+    ],
+    [
+      "design.liquidity-crisis",
       21
     ],
     [
@@ -177,23 +177,27 @@
       20
     ],
     [
-      "design.auction-failure",
+      "access.permit-frontrun",
       20
     ],
     [
-      "access.permit-frontrun",
-      19
+      "design.auction-failure",
+      20
     ],
     [
       "bridge.mint-authorization",
       19
     ],
     [
+      "access.proxy-storage-collision",
+      18
+    ],
+    [
       "solana.account-confusion",
       18
     ],
     [
-      "access.proxy-storage-collision",
+      "crypto.ecdsa-malleability",
       17
     ],
     [
@@ -201,11 +205,11 @@
       16
     ],
     [
-      "crypto.ecdsa-malleability",
-      16
+      "flashloan.capital-amplification",
+      15
     ],
     [
-      "flashloan.capital-amplification",
+      "logic.off-by-one",
       15
     ],
     [
@@ -214,14 +218,14 @@
     ],
     [
       "bridge.validator-compromise",
-      15
-    ],
-    [
-      "logic.off-by-one",
       14
     ],
     [
       "infra.multisig-compromise",
+      13
+    ],
+    [
+      "access.delegatecall-injection",
       13
     ],
     [
@@ -241,15 +245,15 @@
       12
     ],
     [
-      "access.delegatecall-injection",
+      "dos.unbounded-loop",
       11
     ],
     [
-      "reentrancy.callback-hook",
+      "access.tx-origin",
       10
     ],
     [
-      "dos.unbounded-loop",
+      "reentrancy.callback-hook",
       10
     ],
     [
@@ -265,7 +269,7 @@
       9
     ],
     [
-      "access.tx-origin",
+      "flashloan.governance",
       9
     ],
     [
@@ -281,12 +285,8 @@
       8
     ],
     [
-      "flashloan.governance",
-      7
-    ],
-    [
       "solana.missing-signer",
-      6
+      7
     ],
     [
       "mev.jit-liquidity",
@@ -357,6 +357,10 @@
       2
     ],
     [
+      "web.business-logic",
+      2
+    ],
+    [
       "web.subdomain-takeover",
       1
     ],
@@ -388,23 +392,23 @@
   "by_chain": [
     [
       "ethereum",
-      1314
+      1361
     ],
     [
       "bsc",
-      433
-    ],
-    [
-      "off-chain",
-      425
+      436
     ],
     [
       "arbitrum",
-      422
+      431
+    ],
+    [
+      "off-chain",
+      426
     ],
     [
       "base",
-      276
+      281
     ],
     [
       "polygon",
@@ -412,15 +416,15 @@
     ],
     [
       "optimism",
-      227
+      228
     ],
     [
       "solana",
-      214
+      216
     ],
     [
       "other",
-      208
+      209
     ],
     [
       "avalanche",
@@ -436,15 +440,15 @@
     ],
     [
       "cosmos",
-      35
+      37
     ],
     [
       "gnosis",
-      28
+      30
     ],
     [
       "fantom",
-      22
+      23
     ],
     [
       "scroll",
@@ -530,19 +534,19 @@
     ],
     [
       "2021",
-      194
+      197
     ],
     [
       "2022",
-      376
+      379
     ],
     [
       "2023",
-      501
+      503
     ],
     [
       "2024",
-      421
+      423
     ],
     [
       "2025",
@@ -550,12 +554,12 @@
     ],
     [
       "2026",
-      466
+      509
     ]
   ],
   "replay": {
-    "not-applicable": 1647,
-    "unverified": 898,
+    "not-applicable": 1651,
+    "unverified": 947,
     "ran": 56
   }
 }
