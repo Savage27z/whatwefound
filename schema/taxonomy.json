@@ -1038,6 +1038,36 @@
    "asks": [
     "Can two concurrent requests both pass the check?"
    ]
+  },
+  {
+   "id": "mev.jit-liquidity",
+   "name": "MEV: JIT liquidity dilution",
+   "grep": [
+    "addLiquidity"
+   ],
+   "asks": [
+    "Does a one-block LP capture fees meant for passive LPs?"
+   ]
+  },
+  {
+   "id": "mev.oev",
+   "name": "MEV: oracle extractable value",
+   "grep": [
+    "SVR"
+   ],
+   "asks": [
+    "Does the oracle update leak value to the updater?"
+   ]
+  },
+  {
+   "id": "mev.time-bandit",
+   "name": "MEV: reorg / ordering attacks",
+   "grep": [
+    "reorg"
+   ],
+   "asks": [
+    "Can a reorg or builder capture more than the block reward?"
+   ]
   }
  ]
 }
