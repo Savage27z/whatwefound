@@ -7,11 +7,11 @@ produced it is next to each row.
 
 | artefact | count | how it was checked |
 |---|---|---|
-| `knowledge/records.jsonl` | **2,599 records** (1,113 incidents, 1,486 findings) | `python3 tools/validate.py knowledge/records.jsonl` → 0 invalid, 0 duplicate ids |
+| `knowledge/records.jsonl` | **2,775 records** (1,151 incidents, 1,624 findings) | `python3 tools/validate.py knowledge/records.jsonl` → 0 invalid, 0 duplicate ids |
 | attack classes used | **103 of 107** in `schema/taxonomy.json` | `len({r['attack_class'] for r in records})` |
-| chains | ethereum 1,334 · bsc 427 · off-chain 426 · arbitrum 417 · base 281 · polygon 241 · optimism 218 · solana 203 · other 199 · avalanche 118 · bitcoin 53 · sui 39 · 30+ more | `Counter(c for r in records for c in r['chain'])` |
+| chains | ethereum 1,444 · arbitrum 482 · bsc 454 · off-chain 427 · base 363 · polygon 278 · optimism 266 · solana 210 · other 204 · avalanche 120 · 26 distinct chains | `Counter(c for r in records for c in r['chain'])` |
 | recorded losses | **$101.2bn** summed across incidents | `sum(r['loss_usd'] or 0)`; nulls excluded, never imputed |
-| confidence | high 1,473 · medium 937 · low 189 | self-reported, and QA demoted records that failed a fetch |
+| confidence | high 1,578 · medium 1,006 · low 191 | self-reported, and QA demoted records that failed a fetch |
 | `knowledge/programs.jsonl` | **382 rows, 350 state a critical payout** | every row carries a `url`, a `source` and a `status` from the 2026-12-14 refresh; the count is rows, not distinct protocols - a few programs list on two platforms (Uniswap on both its own page and Cantina) |
 | `knowledge/audit-findings-index.jsonl.gz` | 23,625 indexed audit findings (5 MB) | `tools/ingest_findings.py`; `class_guess` is a regex heuristic |
 | `knowledge/stats.json` | regenerated stats | `tools/corpus.py stats` |
@@ -44,10 +44,10 @@ produced it is next to each row.
 
 | state | records | meaning |
 |---|---|---|
-| `ran` | **86** | a Foundry PoC was executed against a live fork in this workspace and passed |
+| `ran` | **102** | a Foundry PoC was executed against a live fork in this workspace and passed |
 | `compiled` | **24** | the PoC compiled and the fork was unavailable at that block; the exploit was *not* executed |
-| `unverified` | 851 | a PoC or repo path was located and read, nothing executed |
-| `not-applicable` | 1,638 | no executable artefact exists (CeFi, infra, audit findings, web targets) |
+| `unverified` | 960 | a PoC or repo path was located and read, nothing executed |
+| `not-applicable` | 1,689 | no executable artefact exists (CeFi, infra, audit findings, web targets) |
 
 Supporting evidence lives in `poc/replay/`:
 
