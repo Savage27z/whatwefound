@@ -9,7 +9,15 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PATH = os.path.join(ROOT, "data/programs.jsonl")
+def _find(rel):
+    for base in ("knowledge", "data"):
+        p = os.path.join(ROOT, base, rel)
+        if os.path.exists(p):
+            return p
+    return os.path.join(ROOT, "knowledge", rel)
+
+
+PATH = _find("programs.jsonl")
 
 
 def main():

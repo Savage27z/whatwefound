@@ -12,7 +12,7 @@ produced it is next to each row.
 | chains | ethereum 1,334 · bsc 427 · off-chain 426 · arbitrum 417 · base 281 · polygon 241 · optimism 218 · solana 203 · other 199 · avalanche 118 · bitcoin 53 · sui 39 · 30+ more | `Counter(c for r in records for c in r['chain'])` |
 | recorded losses | **$101.2bn** summed across incidents | `sum(r['loss_usd'] or 0)`; nulls excluded, never imputed |
 | confidence | high 1,473 · medium 937 · low 189 | self-reported, and QA demoted records that failed a fetch |
-| `knowledge/programs.jsonl` | 95 bounty programs | each with a live `url` and a `source` |
+| `knowledge/programs.jsonl` | **382 rows, 350 state a critical payout** | every row carries a `url`, a `source` and a `status` from the 2026-12-14 refresh; the count is rows, not distinct protocols - a few programs list on two platforms (Uniswap on both its own page and Cantina) |
 | `knowledge/audit-findings-index.jsonl.gz` | 23,625 indexed audit findings (5 MB) | `tools/ingest_findings.py`; `class_guess` is a regex heuristic |
 | `knowledge/stats.json` | regenerated stats | `tools/corpus.py stats` |
 

@@ -22,7 +22,7 @@ behind each and for the honest list of what is still weak.
 |---|---|
 | `knowledge/records.jsonl` | the corpus: exploits and reported findings, one JSON object per line |
 | `knowledge/audit-findings-index.jsonl.gz` | 23,625 indexed audit findings (title, description, PoC, recommendation, severity) from the public `Zaevlad/audit-findings-dataset`, with a heuristic class mapping |
-| `knowledge/programs.jsonl` | 95 bounty programs — tiers, submission channel, scope notes, and where to start |
+| `knowledge/programs.jsonl` | 382 bounty programs — critical payout, reward ladder, submission channel, scope notes, and where to start |
 | `knowledge/stats.json` | generated coverage counts |
 | `patterns/` | 30 attack-class packs: shape → smells → grep → invariants → attack recipe → false positives |
 | `detectors/semgrep/` | 77 Semgrep rules across 30 classes |
