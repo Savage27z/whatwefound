@@ -1,0 +1,428 @@
+{
+ "corrections_applied": [
+  {
+   "id": "evm-2024-11-deltaprime-swapdebt-arbitrary-call",
+   "field": "loss_usd",
+   "current": 12900,
+   "corrected": 4750000,
+   "evidence": "https://medium.com/@DeltaPrimeDefi/deltaprime-post-mortem-reimbursement-plan-07-12-2024-2d654912715b",
+   "note": "DeltaPrime's own post-mortem: 'attacked and drained for $4.75M'. CertiK says ~$4.8M, DeFiLlama /hacks says 4,800,000, and the DeFiHackLabs PoC header (src/test/2024-11/DeltaPrime_exp.sol) says 'Total Lost : $4.75M'. Corpus value 12,900 appears to be a single-account balance rather than the incident total."
+  },
+  {
+   "id": "evm-2025-04-impermax-flashloan-oracle",
+   "field": "loss_usd",
+   "current": 62628,
+   "corrected": 300000,
+   "evidence": "https://blog.verichains.io/p/inside-the-impermax-v3-hack",
+   "note": "Verichains: 'approximately $300,000 stolen'. QuillAudits title: 'How Impermax V3 Lost $300k+'. DeFiLlama lists Impermax V3 2025-04-26 at $300,000, and the PoC header says '~300k'. Corpus value is off by ~5x."
+  },
+  {
+   "id": "evm-2024-03-woofi-price-key",
+   "field": "loss_usd",
+   "current": 85000000,
+   "corrected": 8500000,
+   "evidence": "https://rekt.news/woo-rekt",
+   "note": "The record's own cited reference states 'WooFi got taken for a $8.5 Million ride on March 5th' and 'total attacker haul of 8.5m on arbitrum'. DeFiLlama lists WOOFi Swap 2024-03-05 at 8,750,000. Corpus value is exactly 10x high."
+  },
+  {
+   "id": "evm-2024-03-woofi-price-key",
+   "field": "chain",
+   "current": [
+    "arbitrum",
+    "avalanche",
+    "bsc",
+    "ethereum"
+   ],
+   "corrected": [
+    "arbitrum"
+   ],
+   "evidence": "https://rekt.news/woo-rekt",
+   "note": "rekt describes the March 2024 WOOFi incident as 'a flash loan attack on Arbitrum' with the haul 'on arbitrum'; DeFiLlama also lists the chain as Arbitrum only. The four-chain list does not match any public account of this incident."
+  }
+ ],
+ "quarantined": [
+  "evm-2017-finding-short-address-erc20-calldata",
+  "evm-2018-finding-erc20-approve-race",
+  "evm-2018-finding-timestamp-dependence-draw",
+  "polkadot-2024-01-underbenchmarked-weight-fee-bypass",
+  "sui-move-2024-01-admincap-copy-drop-public-constructor",
+  "sui-move-2025-01-shared-object-fee-parameter-frontrun"
+ ],
+ "collapsed": [
+  {
+   "kept": "evm-2017-07-parity-wallet-initwallet-takeover",
+   "merged": [
+    "evm-2017-07-parity-initwallet-library-ownership"
+   ]
+  },
+  {
+   "kept": "evm-2017-11-parity-walletlibrary-selfdestruct-freeze",
+   "merged": [
+    "evm-2017-11-parity-library-kill-freeze",
+    "evm-2017-11-parity-library-selfdestruct-freeze"
+   ]
+  },
+  {
+   "kept": "evm-2018-04-bec-batchtransfer-integer-overflow",
+   "merged": [
+    "evm-2018-04-bec-batchoverflow-integer-overflow",
+    "evm-2018-04-bec-batchtransfer-overflow"
+   ]
+  },
+  {
+   "kept": "offchain-2019-02-quadrigacx-coldwallet-insolvency",
+   "merged": [
+    "other-2019-02-quadrigacx-sole-custodian-keys"
+   ]
+  },
+  {
+   "kept": "offchain-2019-11-upbit-eth-hot-wallet",
+   "merged": [
+    "evm-2019-11-upbit-hot-wallet-key"
+   ]
+  },
+  {
+   "kept": "evm-2020-10-harvest-curve-lp-spot-valuation",
+   "merged": [
+    "evm-2020-10-harvest-flashloan-curve-virtual-price"
+   ]
+  },
+  {
+   "kept": "evm-2020-11-pickle-jar-swap-path-drain",
+   "merged": [
+    "evm-2020-11-pickle-finance-jar-swap-validation"
+   ]
+  },
+  {
+   "kept": "evm-2020-12-warp-finance-lp-collateral-value",
+   "merged": [
+    "evm-2020-12-warp-finance-lp-price-flashloan"
+   ]
+  },
+  {
+   "kept": "evm-2021-05-pancakebunny-flash-swap-mint",
+   "merged": [
+    "evm-2021-05-pancakebunny-lp-lp-oracle-mint",
+    "evm-2021-05-pancakebunny-reward-price-mint"
+   ]
+  },
+  {
+   "kept": "bsc-2021-05-valuedefi-alpaca-vault-work",
+   "merged": [
+    "bsc-2021-05-valuedefi-work-cross-contract-reentrancy"
+   ]
+  },
+  {
+   "kept": "evm-2021-06-iron-finance-titan-partial-collateral",
+   "merged": [
+    "polygon-2021-06-iron-finance-reflexive-collateral"
+   ]
+  },
+  {
+   "kept": "evm-2021-08-cream-finance-amp-erc777-reentrancy",
+   "merged": [
+    "evm-2021-08-cream-amp-collateral-reentrancy",
+    "evm-2021-08-cream-erc777-borrow-reentrancy"
+   ]
+  },
+  {
+   "kept": "evm-2021-08-poly-network-selector-injection",
+   "merged": [
+    "evm-2021-08-poly-network-keeper-key-replacement"
+   ]
+  },
+  {
+   "kept": "evm-2021-08-polynetwork-crosschain-keeper-takeover",
+   "merged": [
+    "evm-2021-08-polynetwork-crosschain-manager-privileged-target"
+   ]
+  },
+  {
+   "kept": "eth-2021-10-cream-v2-cryusd-cross-market-price",
+   "merged": [
+    "evm-2021-10-cream-cryusd-curve-imbalance-collateral"
+   ]
+  },
+  {
+   "kept": "evm-2022-01-qubit-finance-zero-address-deposit",
+   "merged": [
+    "bsc-2022-01-qubit-qbridge-fake-deposit"
+   ]
+  },
+  {
+   "kept": "solana-2022-02-wormhole-instructions-sysvar-spoof",
+   "merged": [
+    "solana-2022-02-wormhole-guardian-signature-bypass"
+   ]
+  },
+  {
+   "kept": "evm-2022-02-meter-bridge-unbacked-native-wrap",
+   "merged": [
+    "evm-2022-02-meter-bridge-credit-without-deposit"
+   ]
+  },
+  {
+   "kept": "evm-2022-04-beanstalk-flashloan-governance",
+   "merged": [
+    "evm-2022-04-beanstalk-flashloan-governance-takeover"
+   ]
+  },
+  {
+   "kept": "evm-2022-04-inverse-finance-inv-price-manipulation",
+   "merged": [
+    "evm-2022-04-inverse-inv-collateral-pool"
+   ]
+  },
+  {
+   "kept": "evm-2022-06-harmony-horizon-2of5-keys",
+   "merged": [
+    "evm-2022-06-harmony-horizon-multisig"
+   ]
+  },
+  {
+   "kept": "solana-2022-07-nirvana-stale-amm-price-flashloan",
+   "merged": [
+    "evm-2022-07-nirvana-ana-flash-mint"
+   ]
+  },
+  {
+   "kept": "evm-2022-08-nomad-zero-root-message-spoofing",
+   "merged": [
+    "eth-2022-08-nomad-replica-zero-root",
+    "evm-2022-08-nomad-bridge-unproven-root-accept",
+    "evm-2022-08-nomad-bridge-zero-root-forgery",
+    "evm-2022-08-nomad-zero-trusted-root"
+   ]
+  },
+  {
+   "kept": "eth-2022-10-bnb-bridge-iavl-empty-proof",
+   "merged": [
+    "bsc-2022-10-bnb-bridge-iavl-proof-forgery",
+    "evm-2022-10-bnb-bridge-iavl-proof-forgery"
+   ]
+  },
+  {
+   "kept": "sol-2022-10-mango-markets-perp-oracle-manipulation",
+   "merged": [
+    "solana-2022-10-mango-markets-perp-oracle-manipulation",
+    "solana-2022-10-mango-markets-unrealized-pnl-collateral"
+   ]
+  },
+  {
+   "kept": "evm-2023-02-orion-exchange-fake-token-reentrancy",
+   "merged": [
+    "evm-2023-02-orion-protocol-broker-reentrancy"
+   ]
+  },
+  {
+   "kept": "evm-2023-02-bonqdao-tellor-spot-manipulation",
+   "merged": [
+    "evm-2023-02-bonqdao-tellor-oracle-manipulation"
+   ]
+  },
+  {
+   "kept": "evm-2023-03-euler-donate-to-reserves-self-liquidation",
+   "merged": [
+    "evm-2023-03-euler-donation-and-self-liquidation"
+   ]
+  },
+  {
+   "kept": "evm-2023-04-hundred-finance-donation-inflation",
+   "merged": [
+    "op-2023-04-hundred-finance-exchange-rate-truncation"
+   ]
+  },
+  {
+   "kept": "evm-2023-06-sturdy-finance-balancer-readonly-reentrancy",
+   "merged": [
+    "evm-2023-06-sturdy-balancer-bpt-oracle"
+   ]
+  },
+  {
+   "kept": "evm-2023-07-conic-curve-readonly-reentrancy",
+   "merged": [
+    "evm-2023-07-conic-omnipool-curve-virtual-price"
+   ]
+  },
+  {
+   "kept": "offchain-2023-07-multichain-ceo-custody-keys",
+   "merged": [
+    "evm-2023-07-multichain-mpc-key-compromise"
+   ]
+  },
+  {
+   "kept": "evm-2023-07-curve-vyper-lock-failure-reentrancy",
+   "merged": [
+    "evm-2023-07-curve-vyper-nonreentrant-slot-collision"
+   ]
+  },
+  {
+   "kept": "evm-2023-08-zunami-price-cache-manipulation",
+   "merged": [
+    "evm-2023-08-zunami-totalholdings-price"
+   ]
+  },
+  {
+   "kept": "eth-2023-10-maestro-router2-transferfrom-any-from",
+   "merged": [
+    "evm-2023-10-maestro-router2-arbitrary-call"
+   ]
+  },
+  {
+   "kept": "offchain-2023-11-poloniex-private-key-breach",
+   "merged": [
+    "evm-2023-11-poloniex-private-key"
+   ]
+  },
+  {
+   "kept": "evm-2024-04-hedgey-claim-allowance-drain",
+   "merged": [
+    "evm-2024-04-hedgey-locker-arbitrary-call"
+   ]
+  },
+  {
+   "kept": "eth-2024-04-pike-finance-proxy-initialize",
+   "merged": [
+    "evm-2024-04-pike-finance-uninitialized-proxy"
+   ]
+  },
+  {
+   "kept": "evm-2024-05-sonne-finance-empty-market-donation",
+   "merged": [
+    "evm-2024-05-sonne-empty-market-inflation",
+    "evm-2024-05-sonne-finance-empty-market-rounding"
+   ]
+  },
+  {
+   "kept": "eth-2024-09-penpie-fake-market-reward-harvest",
+   "merged": [
+    "evm-2024-09-penpie-harvest-reentrancy"
+   ]
+  },
+  {
+   "kept": "evm-2024-10-radiant-capital-hardware-wallet-malware",
+   "merged": [
+    "evm-2024-10-radiant-signer-blind-signing"
+   ]
+  },
+  {
+   "kept": "evm-2024-11-polter-finance-donation-collateral",
+   "merged": [
+    "evm-2024-11-polter-oracle"
+   ]
+  },
+  {
+   "kept": "evm-2025-02-bybit-safe-wallet-frontend-compromise",
+   "merged": [
+    "evm-2025-02-bybit-safe-implementation-phishing",
+    "evm-2025-02-bybit-safe-wallet-delegatecall"
+   ]
+  },
+  {
+   "kept": "evm-2025-06-resupply-donation-zero-rate",
+   "merged": [
+    "evm-2025-06-resupply-share-price-manipulation"
+   ]
+  },
+  {
+   "kept": "evm-2026-04-kelpdao-single-verifier-spoof",
+   "merged": [
+    "eth-2026-04-kelpdao-rseth-phantom-burn"
+   ]
+  }
+ ],
+ "renamed": [
+  {
+   "old": "bitcoin-2019-07-cve-2019-12999-lnd-channel-update-funds-loss",
+   "new": "bitcoin-2019-06-cve-2019-12999-lnd-channel-update-funds-loss"
+  },
+  {
+   "old": "other-2020-05-iota-trinity-wallet-supply-chain",
+   "new": "other-2020-02-iota-trinity-wallet-supply-chain"
+  },
+  {
+   "old": "evm-2021-06-burgerswap-fake-pair-invariant",
+   "new": "evm-2021-05-burgerswap-fake-pair-invariant"
+  },
+  {
+   "old": "evm-2021-06-thorchain-router-internal-tx-memo",
+   "new": "evm-2021-07-thorchain-router-internal-tx-memo"
+  },
+  {
+   "old": "evm-2021-12-anubis-dao-rug",
+   "new": "evm-2021-10-anubis-dao-rug"
+  },
+  {
+   "old": "evm-2021-12-mono-swap-same-token-invariant",
+   "new": "evm-2021-11-mono-swap-same-token-invariant"
+  },
+  {
+   "old": "evm-2021-10-badger-cloudflare-worker-injection",
+   "new": "evm-2021-12-badger-cloudflare-worker-injection"
+  },
+  {
+   "old": "evm-2022-06-deribit-hot-wallet-key",
+   "new": "evm-2022-11-deribit-hot-wallet-key"
+  },
+  {
+   "old": "evm-2022-11-ankr-deployer-upgrade-malicious-mint",
+   "new": "evm-2022-12-ankr-deployer-upgrade-malicious-mint"
+  },
+  {
+   "old": "evm-2024-04-jaredfromsubway-sandwich-volume",
+   "new": "evm-2023-04-jaredfromsubway-sandwich-volume"
+  },
+  {
+   "old": "cosmos-2025-05-x-crisis-invariant-does-not-halt",
+   "new": "cosmos-2023-05-x-crisis-invariant-does-not-halt"
+  },
+  {
+   "old": "bsc-2023-06-fapen-unstake-balance-check",
+   "new": "bsc-2023-05-fapen-unstake-balance-check"
+  },
+  {
+   "old": "evm-2024-02-socket-gateway-approval-drain",
+   "new": "evm-2024-01-socket-gateway-approval-drain"
+  },
+  {
+   "old": "evm-2024-02-abracadabra-rounding",
+   "new": "evm-2024-01-abracadabra-rounding"
+  },
+  {
+   "old": "evm-2023-03-munchables-storage-manipulation",
+   "new": "evm-2024-03-munchables-storage-manipulation"
+  },
+  {
+   "old": "evm-2024-05-velocore-fee-accounting",
+   "new": "evm-2024-06-velocore-fee-accounting"
+  },
+  {
+   "old": "evm-2024-05-uwulend-curve-oracle",
+   "new": "evm-2024-06-uwulend-curve-oracle"
+  },
+  {
+   "old": "evm-2024-01-bittensor-coldkey",
+   "new": "evm-2024-07-bittensor-coldkey"
+  },
+  {
+   "old": "multi-2024-05-pinlink-claimrewardsmultiple-gas-dos",
+   "new": "multi-2025-03-pinlink-claimrewardsmultiple-gas-dos"
+  },
+  {
+   "old": "evm-2025-05-1inch-settleorder-calldata-overflow",
+   "new": "evm-2025-03-1inch-settleorder-calldata-overflow"
+  },
+  {
+   "old": "evm-2025-04-abracadabra-gmx-self-liquidation",
+   "new": "evm-2025-03-abracadabra-gmx-self-liquidation"
+  },
+  {
+   "old": "evm-2025-05-betterbank-bonus-mint",
+   "new": "evm-2025-08-betterbank-bonus-mint"
+  },
+  {
+   "old": "evm-2026-05-wasabi-deployer-eoa-admin-upgrade",
+   "new": "evm-2026-04-wasabi-deployer-eoa-admin-upgrade"
+  }
+ ]
+}
