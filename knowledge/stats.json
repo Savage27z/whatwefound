@@ -1,24 +1,24 @@
 {
-  "records": 2654,
-  "incidents": 1185,
-  "findings": 1469,
-  "loss_usd": 150945954352.01,
+  "records": 2715,
+  "incidents": 1220,
+  "findings": 1495,
+  "loss_usd": 151561229656.01,
   "by_class": [
     [
       "access.missing-modifier",
-      187
+      195
     ],
     [
       "logic.accounting-error",
-      149
+      153
     ],
     [
       "oracle.spot-reserve-manipulation",
-      117
+      119
     ],
     [
       "logic.invariant-broken",
-      103
+      105
     ],
     [
       "infra.key-compromise",
@@ -26,11 +26,11 @@
     ],
     [
       "access.role-bypass",
-      95
+      98
     ],
     [
       "infra.supply-chain",
-      80
+      81
     ],
     [
       "crypto.zk-verifier-bug",
@@ -38,23 +38,23 @@
     ],
     [
       "design.incentive-mismatch",
+      72
+    ],
+    [
+      "logic.reward-debt-mismatch",
       68
+    ],
+    [
+      "logic.state-machine",
+      63
+    ],
+    [
+      "logic.precision-rounding",
+      63
     ],
     [
       "oracle.stale-price",
       62
-    ],
-    [
-      "logic.precision-rounding",
-      62
-    ],
-    [
-      "logic.reward-debt-mismatch",
-      61
-    ],
-    [
-      "logic.state-machine",
-      59
     ],
     [
       "access.callback-auth-missing",
@@ -66,7 +66,7 @@
     ],
     [
       "dos.griefing",
-      48
+      49
     ],
     [
       "ai.tool-trust",
@@ -77,12 +77,12 @@
       42
     ],
     [
-      "oracle.decimal-mismatch",
+      "access.unprotected-init",
       39
     ],
     [
-      "access.unprotected-init",
-      38
+      "oracle.decimal-mismatch",
+      39
     ],
     [
       "logic.integer-overflow",
@@ -101,6 +101,10 @@
       35
     ],
     [
+      "logic.replay-duplicate",
+      34
+    ],
+    [
       "reentrancy.cross-function",
       34
     ],
@@ -109,28 +113,28 @@
       34
     ],
     [
+      "crypto.sig-verification-skip",
+      34
+    ],
+    [
       "web.authz-confusion",
       33
     ],
     [
-      "crypto.sig-verification-skip",
+      "logic.share-price-manipulation",
       33
     ],
     [
-      "logic.replay-duplicate",
+      "reentrancy.cei-violation",
       32
     ],
     [
-      "logic.share-price-manipulation",
+      "logic.fee-on-transfer",
       31
     ],
     [
-      "reentrancy.cei-violation",
-      30
-    ],
-    [
-      "logic.fee-on-transfer",
-      30
+      "mev.sandwich",
+      31
     ],
     [
       "access.upgrade-authorization",
@@ -141,32 +145,32 @@
       29
     ],
     [
-      "mev.sandwich",
-      28
+      "access.owner-takeover",
+      25
+    ],
+    [
+      "access.signature-replay",
+      25
     ],
     [
       "bridge.message-spoofing",
       25
     ],
     [
-      "access.owner-takeover",
-      24
+      "logic.unchecked-return",
+      23
+    ],
+    [
+      "crypto.domain-separation",
+      23
     ],
     [
       "bridge.calldata-validation",
       23
     ],
     [
-      "logic.unchecked-return",
-      22
-    ],
-    [
-      "crypto.domain-separation",
-      22
-    ],
-    [
-      "access.signature-replay",
-      22
+      "design.auction-failure",
+      21
     ],
     [
       "design.liquidity-crisis",
@@ -178,10 +182,6 @@
     ],
     [
       "access.permit-frontrun",
-      20
-    ],
-    [
-      "design.auction-failure",
       20
     ],
     [
@@ -197,12 +197,12 @@
       18
     ],
     [
-      "crypto.ecdsa-malleability",
+      "crypto.weak-randomness",
       17
     ],
     [
-      "crypto.weak-randomness",
-      16
+      "crypto.ecdsa-malleability",
+      17
     ],
     [
       "flashloan.capital-amplification",
@@ -218,7 +218,7 @@
     ],
     [
       "bridge.validator-compromise",
-      14
+      15
     ],
     [
       "infra.multisig-compromise",
@@ -245,19 +245,19 @@
       12
     ],
     [
+      "access.tx-origin",
+      11
+    ],
+    [
       "dos.unbounded-loop",
       11
     ],
     [
-      "access.tx-origin",
-      10
+      "crypto.merkle-forgery",
+      11
     ],
     [
       "reentrancy.callback-hook",
-      10
-    ],
-    [
-      "crypto.merkle-forgery",
       10
     ],
     [
@@ -353,6 +353,10 @@
       3
     ],
     [
+      "web.ssti",
+      2
+    ],
+    [
       "substrate.weight-fee",
       2
     ],
@@ -362,10 +366,6 @@
     ],
     [
       "web.subdomain-takeover",
-      1
-    ],
-    [
-      "web.ssti",
       1
     ],
     [
@@ -392,15 +392,15 @@
   "by_chain": [
     [
       "ethereum",
-      1361
+      1407
     ],
     [
       "bsc",
-      436
+      446
     ],
     [
       "arbitrum",
-      431
+      432
     ],
     [
       "off-chain",
@@ -408,11 +408,11 @@
     ],
     [
       "base",
-      281
+      283
     ],
     [
       "polygon",
-      247
+      250
     ],
     [
       "optimism",
@@ -534,32 +534,33 @@
     ],
     [
       "2021",
-      197
+      199
     ],
     [
       "2022",
-      379
+      385
     ],
     [
       "2023",
-      503
+      505
     ],
     [
       "2024",
-      423
+      424
     ],
     [
       "2025",
-      459
+      472
     ],
     [
       "2026",
-      509
+      546
     ]
   ],
   "replay": {
-    "not-applicable": 1651,
-    "unverified": 947,
-    "ran": 56
+    "not-applicable": 1683,
+    "unverified": 948,
+    "ran": 60,
+    "compiled": 24
   }
 }
