@@ -1,8 +1,8 @@
 {
-  "records": 1924,
-  "incidents": 1005,
-  "findings": 919,
-  "loss_usd": 106424168808.01001,
+  "records": 1994,
+  "incidents": 1041,
+  "findings": 953,
+  "loss_usd": 108179788808.01001,
   "by_class": [
     [
       "access.missing-modifier",
@@ -10,19 +10,19 @@
     ],
     [
       "oracle.spot-reserve-manipulation",
-      110
+      111
     ],
     [
       "logic.accounting-error",
-      108
+      110
     ],
     [
       "logic.invariant-broken",
-      91
+      93
     ],
     [
       "infra.key-compromise",
-      78
+      80
     ],
     [
       "crypto.zk-verifier-bug",
@@ -38,7 +38,7 @@
     ],
     [
       "access.callback-auth-missing",
-      46
+      47
     ],
     [
       "oracle.stale-price",
@@ -53,6 +53,10 @@
       41
     ],
     [
+      "dos.griefing",
+      38
+    ],
+    [
       "logic.state-machine",
       37
     ],
@@ -61,12 +65,8 @@
       37
     ],
     [
-      "dos.griefing",
-      35
-    ],
-    [
       "design.incentive-mismatch",
-      34
+      35
     ],
     [
       "oracle.cross-market-price",
@@ -85,6 +85,10 @@
       31
     ],
     [
+      "reentrancy.cross-function",
+      30
+    ],
+    [
       "crypto.sig-verification-skip",
       30
     ],
@@ -93,12 +97,8 @@
       30
     ],
     [
-      "reentrancy.cross-function",
-      29
-    ],
-    [
       "logic.replay-duplicate",
-      25
+      26
     ],
     [
       "logic.liquidation-logic",
@@ -117,7 +117,19 @@
       24
     ],
     [
+      "bridge.message-spoofing",
+      24
+    ],
+    [
+      "logic.missing-slippage",
+      23
+    ],
+    [
       "logic.share-price-manipulation",
+      23
+    ],
+    [
+      "access.upgrade-authorization",
       23
     ],
     [
@@ -125,12 +137,8 @@
       23
     ],
     [
-      "logic.missing-slippage",
+      "bridge.calldata-validation",
       22
-    ],
-    [
-      "access.upgrade-authorization",
-      21
     ],
     [
       "crypto.domain-separation",
@@ -145,20 +153,24 @@
       18
     ],
     [
+      "solana.account-confusion",
+      18
+    ],
+    [
+      "logic.unchecked-return",
+      17
+    ],
+    [
+      "access.permit-frontrun",
+      17
+    ],
+    [
       "mev.sandwich",
       17
     ],
     [
-      "solana.account-confusion",
+      "bridge.mint-authorization",
       17
-    ],
-    [
-      "logic.unchecked-return",
-      16
-    ],
-    [
-      "access.permit-frontrun",
-      16
     ],
     [
       "crypto.ecdsa-malleability",
@@ -167,6 +179,10 @@
     [
       "access.proxy-storage-collision",
       16
+    ],
+    [
+      "bridge.validator-compromise",
+      15
     ],
     [
       "crypto.weak-randomness",
@@ -181,7 +197,7 @@
       13
     ],
     [
-      "bridge.message-spoofing",
+      "bridge.message-replay",
       13
     ],
     [
@@ -197,7 +213,7 @@
       12
     ],
     [
-      "bridge.calldata-validation",
+      "bridge.finality-assumption",
       11
     ],
     [
@@ -209,19 +225,15 @@
       10
     ],
     [
-      "bridge.mint-authorization",
-      10
-    ],
-    [
       "dos.unbounded-loop",
       10
     ],
     [
-      "reentrancy.callback-hook",
-      9
+      "crypto.merkle-forgery",
+      10
     ],
     [
-      "crypto.merkle-forgery",
+      "reentrancy.callback-hook",
       9
     ],
     [
@@ -234,10 +246,6 @@
     ],
     [
       "mev.liquidation-frontrun",
-      8
-    ],
-    [
-      "bridge.message-replay",
       8
     ],
     [
@@ -257,20 +265,12 @@
       6
     ],
     [
-      "bridge.validator-compromise",
-      6
-    ],
-    [
       "logic.bad-debt",
       6
     ],
     [
       "move.resource-abuse",
       6
-    ],
-    [
-      "bridge.finality-assumption",
-      5
     ],
     [
       "solana.pda-collision",
@@ -316,51 +316,51 @@
   "by_chain": [
     [
       "ethereum",
-      980
+      1041
     ],
     [
       "bsc",
-      352
+      387
     ],
     [
       "arbitrum",
-      248
+      272
     ],
     [
       "off-chain",
-      208
+      209
     ],
     [
       "base",
-      184
-    ],
-    [
-      "solana",
-      181
-    ],
-    [
-      "optimism",
-      167
+      199
     ],
     [
       "polygon",
-      167
+      193
+    ],
+    [
+      "optimism",
+      190
     ],
     [
       "other",
-      143
+      189
+    ],
+    [
+      "solana",
+      187
     ],
     [
       "avalanche",
-      62
+      79
     ],
     [
       "bitcoin",
-      47
+      49
     ],
     [
       "sui",
-      36
+      39
     ],
     [
       "cosmos",
@@ -368,22 +368,26 @@
     ],
     [
       "fantom",
-      18
-    ],
-    [
-      "scroll",
-      17
-    ],
-    [
-      "aptos",
-      16
+      22
     ],
     [
       "gnosis",
-      15
+      20
+    ],
+    [
+      "scroll",
+      19
+    ],
+    [
+      "aptos",
+      19
     ],
     [
       "polkadot",
+      17
+    ],
+    [
+      "linea",
       13
     ],
     [
@@ -391,12 +395,8 @@
       13
     ],
     [
-      "linea",
-      11
-    ],
-    [
       "zksync",
-      9
+      11
     ],
     [
       "blast",
@@ -412,7 +412,7 @@
     ],
     [
       "near",
-      2
+      3
     ]
   ],
   "by_year": [
@@ -454,19 +454,19 @@
     ],
     [
       "2021",
-      154
+      163
     ],
     [
       "2022",
-      315
+      334
     ],
     [
       "2023",
-      410
+      425
     ],
     [
       "2024",
-      280
+      296
     ],
     [
       "2025",
@@ -474,12 +474,12 @@
     ],
     [
       "2026",
-      290
+      301
     ]
   ],
   "replay": {
-    "not-applicable": 1136,
-    "unverified": 740,
+    "not-applicable": 1184,
+    "unverified": 762,
     "ran": 48
   }
 }
