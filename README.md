@@ -32,7 +32,8 @@ behind each and for the honest list of what is still weak.
 | `intel/` | 7 field-note documents: hunter feeds with stated coverage limits, a property-driven audit harness, an OTP-bypass catalogue, a tool reference, and a verification checklist for findings you did not produce |
 | `qa/` | the fact-check layer: report, applied corrections, quarantine, repair log |
 | `reports/` | corpus report and a single-file browsable HTML index |
-| `schema/` | the closed taxonomy and the JSON schema every record satisfies |
+| `schema/` | the closed taxonomy, the vocabulary, and the JSON schema every record satisfies |
+| `mcp/corpus_server.py` | the corpus as an MCP server (stdio or Streamable HTTP), so an autonomous engine's workers can query it as tools instead of shelling out |
 | `tools/` | query, validate, normalise, merge, repair, report, ingest and `hunt.py` (turns the corpus into a goal graph for a live target) CLIs |
 
 ## Use it
