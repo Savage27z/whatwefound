@@ -1,12 +1,12 @@
 {
-  "records": 1598,
+  "records": 1686,
   "incidents": 937,
-  "findings": 661,
+  "findings": 749,
   "loss_usd": 105310306852.01001,
   "by_class": [
     [
       "access.missing-modifier",
-      141
+      158
     ],
     [
       "oracle.spot-reserve-manipulation",
@@ -17,31 +17,39 @@
       95
     ],
     [
+      "logic.invariant-broken",
+      88
+    ],
+    [
       "crypto.zk-verifier-bug",
       74
     ],
     [
       "infra.key-compromise",
-      68
+      72
     ],
     [
-      "logic.invariant-broken",
-      60
+      "access.role-bypass",
+      57
     ],
     [
       "logic.reward-debt-mismatch",
       46
     ],
     [
-      "access.role-bypass",
-      44
+      "access.callback-auth-missing",
+      43
     ],
     [
-      "access.callback-auth-missing",
-      36
+      "infra.supply-chain",
+      41
     ],
     [
       "logic.state-machine",
+      34
+    ],
+    [
+      "dos.griefing",
       34
     ],
     [
@@ -49,15 +57,11 @@
       34
     ],
     [
-      "infra.supply-chain",
-      32
-    ],
-    [
-      "dos.griefing",
-      31
-    ],
-    [
       "logic.integer-overflow",
+      30
+    ],
+    [
+      "crypto.sig-verification-skip",
       30
     ],
     [
@@ -77,16 +81,16 @@
       28
     ],
     [
-      "crypto.sig-verification-skip",
-      28
-    ],
-    [
       "reentrancy.cei-violation",
       23
     ],
     [
       "ai.tool-trust",
       23
+    ],
+    [
+      "logic.replay-duplicate",
+      22
     ],
     [
       "logic.fee-on-transfer",
@@ -99,10 +103,6 @@
     [
       "logic.share-price-manipulation",
       21
-    ],
-    [
-      "logic.replay-duplicate",
-      20
     ],
     [
       "oracle.stale-price",
@@ -123,6 +123,10 @@
     [
       "access.signature-replay",
       19
+    ],
+    [
+      "access.owner-takeover",
+      18
     ],
     [
       "logic.liquidation-logic",
@@ -146,10 +150,6 @@
     ],
     [
       "logic.unchecked-return",
-      15
-    ],
-    [
-      "access.owner-takeover",
       15
     ],
     [
@@ -323,16 +323,16 @@
       324
     ],
     [
+      "off-chain",
+      208
+    ],
+    [
       "arbitrum",
       152
     ],
     [
       "other",
       141
-    ],
-    [
-      "off-chain",
-      120
     ],
     [
       "solana",
@@ -429,52 +429,56 @@
       2
     ],
     [
-      "2016",
+      "2015",
       2
     ],
     [
+      "2016",
+      7
+    ],
+    [
       "2017",
-      12
+      16
     ],
     [
       "2018",
-      24
+      28
     ],
     [
       "2019",
-      18
+      27
     ],
     [
       "2020",
-      38
+      46
     ],
     [
       "2021",
-      128
+      139
     ],
     [
       "2022",
-      259
+      280
     ],
     [
       "2023",
-      378
+      385
     ],
     [
       "2024",
-      250
+      256
     ],
     [
       "2025",
-      324
+      329
     ],
     [
       "2026",
-      161
+      167
     ]
   ],
   "replay": {
-    "not-applicable": 934,
+    "not-applicable": 1022,
     "unverified": 616,
     "ran": 48
   }

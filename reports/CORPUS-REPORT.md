@@ -1,23 +1,23 @@
 # Corpus report
 
-- records: **1516** (858 incidents, 658 findings)
+- records: **1604** (858 incidents, 746 findings)
 - tracked losses: **$96,463,572,065**
-- replay status: not-applicable 902, unverified 543, ran 71
-- confidence: high 887, medium 513, low 116
+- replay status: not-applicable 990, unverified 543, ran 71
+- confidence: high 956, medium 532, low 116
 
 ## Where the money actually went, by attack class
 
 | class | records | tracked loss |
 |---|---:|---:|
 | `logic.self-reference` | 7 | $48,008,532,000 |
-| `infra.key-compromise` | 64 | $11,158,840,000 |
+| `infra.key-compromise` | 68 | $11,158,840,000 |
 | `design.liquidity-crisis` | 12 | $10,200,000,000 |
 | `design.incentive-mismatch` | 25 | $10,160,454,362 |
 | `crypto.weak-randomness` | 13 | $3,792,571,470 |
-| `infra.supply-chain` | 32 | $2,316,630,000 |
+| `infra.supply-chain` | 41 | $2,316,630,000 |
 | `logic.bad-debt` | 5 | $1,651,600,000 |
 | `bridge.validator-compromise` | 5 | $1,107,600,000 |
-| `access.role-bypass` | 41 | $773,815,869 |
+| `access.role-bypass` | 54 | $773,815,869 |
 | `oracle.spot-reserve-manipulation` | 94 | $653,320,302 |
 | `access.delegatecall-injection` | 8 | $643,322,004 |
 | `crypto.merkle-forgery` | 7 | $571,060,000 |
@@ -30,14 +30,14 @@
 | `logic.accounting-error` | 95 | $286,495,141 |
 | `reentrancy.cei-violation` | 20 | $237,545,700 |
 | `logic.liquidation-logic` | 17 | $224,308,000 |
-| `access.missing-modifier` | 135 | $212,945,728 |
+| `access.missing-modifier` | 152 | $212,945,728 |
 | `bridge.message-spoofing` | 5 | $208,468,000 |
 | `logic.reward-debt-mismatch` | 46 | $189,463,868 |
 | `oracle.stale-price` | 20 | $187,158,555 |
 | `oracle.cross-market-price` | 9 | $185,670,000 |
-| `access.owner-takeover` | 15 | $142,278,600 |
+| `access.owner-takeover` | 18 | $142,278,600 |
 | `logic.unchecked-return` | 14 | $131,884,355 |
-| `logic.invariant-broken` | 57 | $126,120,076 |
+| `logic.invariant-broken` | 85 | $126,120,076 |
 | `reentrancy.cross-function` | 23 | $123,011,000 |
 
 ## By chain
@@ -46,9 +46,9 @@
 |---|---:|---:|
 | ethereum | 775 | $15,311,740,232 |
 | bsc | 307 | $2,957,585,274 |
+| off-chain | 208 | $15,668,890,333 |
 | arbitrum | 145 | $428,704,584 |
 | other | 137 | $24,530,830,835 |
-| off-chain | 120 | $15,668,890,333 |
 | solana | 113 | $4,755,387,505 |
 | polygon | 101 | $2,846,085,705 |
 | base | 100 | $83,391,842 |
@@ -77,17 +77,18 @@
 | 2010 | 1 |
 | 2013 | 1 |
 | 2014 | 2 |
-| 2016 | 2 |
-| 2017 | 6 |
-| 2018 | 20 |
-| 2019 | 16 |
-| 2020 | 33 |
-| 2021 | 116 |
-| 2022 | 239 |
-| 2023 | 362 |
-| 2024 | 237 |
-| 2025 | 321 |
-| 2026 | 160 |
+| 2015 | 2 |
+| 2016 | 7 |
+| 2017 | 10 |
+| 2018 | 24 |
+| 2019 | 25 |
+| 2020 | 41 |
+| 2021 | 127 |
+| 2022 | 260 |
+| 2023 | 369 |
+| 2024 | 243 |
+| 2025 | 326 |
+| 2026 | 166 |
 
 ## Thin classes (fewer than 3 records)
 
