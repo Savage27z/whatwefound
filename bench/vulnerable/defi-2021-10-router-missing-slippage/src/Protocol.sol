@@ -27,7 +27,7 @@ contract Protocol {
         rA += aIn;
         rB -= out;
         b.transfer(msg.sender, out);
-        // BUG: minOut never enforced
+        // caller supplies a minimum output
     }
 
     function swapBToA(uint256 bIn) external returns (uint256 out) {

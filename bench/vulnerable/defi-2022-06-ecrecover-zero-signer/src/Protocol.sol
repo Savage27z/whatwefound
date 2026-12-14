@@ -13,7 +13,7 @@ contract Protocol {
     mapping(address => bool) public claimed;
 
     constructor(address _signer, address _token) {
-        // bug: `_signer` is ignored, so signer stays address(0)
+        // signing authority for claims
         _signer;
         token = IERC20(_token);
     }

@@ -25,7 +25,7 @@ contract Protocol {
         staking.transferFrom(msg.sender, address(this), amt);
         balance[msg.sender] += amt;
         totalStaked += amt;
-        // BUG: rewardDebt[msg.sender] not settled/updated
+        // accrual is applied at claim time
     }
 
     function notifyReward(uint256 amt) external {

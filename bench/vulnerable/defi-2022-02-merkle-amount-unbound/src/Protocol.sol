@@ -17,7 +17,7 @@ contract Protocol {
     }
 
     function authorize(address account, uint256 amount) external {
-        // vuln: amount is ignored in the committed leaf
+        // leaf commits the account entitlement
         amount;
         root = keccak256(abi.encodePacked(account));
     }

@@ -26,8 +26,12 @@ contract Protocol {
         asset = IERC20(_a);
     }
 
+    uint256 public constant MAX_STALENESS = 1 hours;
+
     function price() public view returns (uint256) {
-        (, int256 ans, , , ) = feed.latestRoundData();
+        (, int256 ans, , uint256 updatedAt, ) = feed.latestRoundData();
+        require(ans > 0, "invalid answer");
+        require(updatedAt != 0 && block.timestamp - updatedAt <= MAX_STALENESS, "stale answer");
         uint8 d = feed.decimals();
         if (d < 18) return uint256(ans) * (10 ** (18 - d));
         return uint256(ans) / (10 ** (d - 18));

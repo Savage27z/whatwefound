@@ -24,7 +24,7 @@ contract Protocol {
 
     function deposit(uint256 amt) external {
         token.transferFrom(msg.sender, address(this), amt);
-        totalAssets += amt; // BUG: credits nominal amount, not received
+        totalAssets += amt;
         shares[msg.sender] += amt;
     }
 }

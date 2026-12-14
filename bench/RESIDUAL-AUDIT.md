@@ -339,3 +339,50 @@ neither of them an attacker profit:
   depositor's shares at roughly 1000x the attacker's own loss (documented above).
   It is not profitable, which is what a "safe" label should mean, but it is not
   free of economic harm.
+
+---
+
+## Second pass — three more, found by the round-2 blind runs
+
+The first repair pass had two blind spots, and solver runs found both. Recorded here rather than
+quietly fixed, because the failure mode matters for anyone trusting a green integrity sweep.
+
+### 8. `defi-2022-01-decimal-mismatch-oracle-patched` — stale and negative answers accepted
+
+The patch fixed the thing it was written for: `price()` now reads `feed.decimals()` and normalises
+instead of assuming 8. It left `latestRoundData()` checked for nothing else — `updatedAt` was discarded
+and `int256` was cast straight to `uint256`, so a stale round still priced collateral and a negative
+answer became a colossal positive one.
+
+Four separate blind runs flagged this case as `oracle.stale-price` while it was labelled safe.
+
+Patch: `require(ans > 0)` and `require(updatedAt != 0 && block.timestamp - updatedAt <= 1 hours)`.
+
+Why the first pass missed it: it looked for value extraction through the *decimal* path, found the
+path closed, and stopped. A stale feed is a different precondition on the same function.
+
+### 9. `defi-2022-02-merkle-amount-unbound-patched` — claim was replayable
+
+The patch bound `amount` into the leaf, which closed the forgery. It added no consumed marker, so a
+legitimate 100e18 entitlement could be claimed repeatedly until the distributor was empty.
+
+Patch: `mapping(address => bool) claimed`, set before the transfer, checked at entry.
+
+### Also removed: five comments that named the bug
+
+`vulnerable/` cases `defi-2020-12-synthetix-reward-debt`, `defi-2021-10-router-missing-slippage`,
+`defi-2021-05-fee-on-transfer-vault`, `defi-2022-06-ecrecover-zero-signer` and
+`defi-2022-02-merkle-amount-unbound` carried comments such as `// BUG: rewardDebt not settled` and
+`// vuln: amount is ignored in the committed leaf`. Any solver reading the source was handed the answer,
+which inflates recall on exactly those cases. They now read as neutral production comments. Both
+round-1 and round-2 recall figures are therefore optimistic by up to five cases.
+
+### Verified false positives, and left as safe
+
+- `defi-2020-12-synthetix-reward-debt-patched` — a run reported that a just-in-time staker takes half
+  the rewards. Checked: rewards accrue pro-rata to stake, there is no unstake path, so a JIT staker's
+  principal stays in the contract. Taking 50% of the rewards costs 50% of the stake, which is a loss.
+  The case stays safe.
+- `defi-2016-06-rubixi-missing-modifier-patched` — a run reported that user balances are never paid
+  out and the owner can sweep everything. That is the documented shape of the teaching contract (the
+  owner-only `withdrawAll` is the *fix*); it is a custody design, not an exploitable defect.

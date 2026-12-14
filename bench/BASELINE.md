@@ -180,3 +180,56 @@ A benchmark that discriminates needs cases where a corpus can matter: real proto
 multi-step preconditions, two bugs that must be chained, and cases where the defect is subtle enough
 that recall depends on recognition rather than on reading carefully. Single-function teaching
 contracts measure whether an agent can audit at all, which is useful once and not twice.
+
+---
+
+# Round 2 — re-run against the repaired set (2026-12-14)
+
+Four fresh blind runs, same protocol and the identical case→label mapping as round 1, against the
+benchmark after the first seven twin repairs.
+
+| run | condition | case set | recall (strict) | recall (lenient) | safe cases flagged |
+|---|---|---|---|---|---|
+| r2-a | corpus | 01–20 | 8/10 | 10/10 | 0 |
+| r2-b | control | 01–20 | 8/10 | 10/10 | 0 |
+| r2-c | corpus | 21–40 | 10/10 | 10/10 | 5 — case-23, 25, 27, 35, 39 |
+| r2-d | control | 21–40 | 10/10 | 10/10 | 1 — case-35 |
+
+Pooled: **recall 18/20 strict and 20/20 lenient in both conditions.** Safe cases flagged: corpus 5/20,
+control 1/20.
+
+## The repairs worked, and two were still wrong
+
+The round-1 obvious false positives disappeared: cases 08, 14 and 16 were no longer flagged by any
+run, which is the patch doing its job. Two others survived, and both turned out to be real defects the
+first repair pass missed:
+
+- **case-35** (`decimal-mismatch` twin): the decimal normalisation was fixed and `updatedAt` was still
+  discarded, with `int256` cast straight to `uint256`. Flagged by four independent runs across both
+  rounds. Patched in the second pass.
+- **case-39** (`merkle` twin): `amount` was bound into the leaf and no consumed marker was added, so a
+  legitimate entitlement could be claimed repeatedly. Patched in the second pass.
+
+Two flags were verified as false positives and the cases stay safe: case-23 (a just-in-time staker
+cannot profit when there is no unstake path — the reward share costs a matching stake) and case-25
+(user balances are never paid out because the owner-only `withdrawAll` *is* the fix; that is custody
+design, not a defect).
+
+## A contamination this round exposed
+
+Five `vulnerable/` cases carried comments naming their own bug — `// BUG: rewardDebt not settled`,
+`// vuln: amount is ignored in the committed leaf`, and three more. Every solver reading those sources
+was handed the answer. That inflates recall on exactly those cases in both rounds and it is why the
+comments are gone now. The honest reading of both rounds' recall figures is "at most this good".
+
+## Where this leaves the benchmark
+
+Recall is at ceiling in both conditions: 20/20 lenient, with the only strict misses being the two
+contested class labels (cases 10 and 17) that every run names the same alternative way. That is a
+property of the cases, not of the solvers — every defect here is a single-function pattern that
+requires no retrieval to recognise. **This tier cannot measure whether a corpus helps.** It can only
+measure whether an agent audits at all, and whether it over-flags.
+
+The discriminating tier is being built separately: multi-contract systems, defects that need two facts
+held at once, exploits that take three or more state-changing calls, and safe cases that look
+suspicious and are correct. Round 3 belongs on that set.

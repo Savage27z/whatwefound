@@ -12,6 +12,7 @@ contract Protocol {
     IERC20 public token;
     bytes32 public root;
     address public owner;
+    mapping(address => bool) public claimed;
 
     constructor(address _token) {
         token = IERC20(_token);
@@ -32,8 +33,10 @@ contract Protocol {
     }
 
     function claim(address account, uint256 amount, bytes32[] calldata proof) external {
+        require(!claimed[account], "already claimed");
         bytes32 leaf = keccak256(abi.encodePacked(account, amount));
         require(verify(leaf, proof), "bad proof");
+        claimed[account] = true;
         token.transfer(account, amount);
     }
 }
