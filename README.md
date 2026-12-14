@@ -29,7 +29,7 @@ behind each and for the honest list of what is still weak.
 | `detectors/invariants/` | 30 Foundry invariant skeletons |
 | `harness/` | 4 verified Foundry invariant-fuzzing projects (lending, ERC-4626, AMM, staking) with deliberate-bug demos |
 | `manual/` | 19 documents: 14 protocol playbooks, 20 attack trees, triage discipline, property-first paragraphs, report craft |
-| `intel/` | 6 field-note documents: hunter feeds with stated coverage limits, a property-driven audit harness, an OTP-bypass catalogue, a tool reference |
+| `intel/` | 7 field-note documents: hunter feeds with stated coverage limits, a property-driven audit harness, an OTP-bypass catalogue, a tool reference, and a verification checklist for findings you did not produce |
 | `qa/` | the fact-check layer: report, applied corrections, quarantine, repair log |
 | `reports/` | corpus report and a single-file browsable HTML index |
 | `schema/` | the closed taxonomy and the JSON schema every record satisfies |
