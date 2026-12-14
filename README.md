@@ -33,7 +33,7 @@ behind each and for the honest list of what is still weak.
 | `qa/` | the fact-check layer: report, applied corrections, quarantine, repair log |
 | `reports/` | corpus report and a single-file browsable HTML index |
 | `schema/` | the closed taxonomy and the JSON schema every record satisfies |
-| `tools/` | query, validate, normalise, merge, repair, report and ingest CLIs |
+| `tools/` | query, validate, normalise, merge, repair, report, ingest and `hunt.py` (turns the corpus into a goal graph for a live target) CLIs |
 
 ## Use it
 

@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Turn the corpus into an exploration plan for one target.
+
+This is the missing half of a hunting loop. A corpus answers "what usually goes wrong";
+a loop needs "what do I test next, and how do I know I am done". This emits that:
+a goal graph derived from the classes that actually occur for the target's protocol
+type and chain, with each goal carrying the concrete probes the corpus already stores
+(greps, invariants, questions) plus the precedent records that justify it.
+
+Four node kinds, matching the shape ARTEX uses:
+
+  goal    - one attack class worth establishing or excluding for THIS target
+  intent  - one concrete probe (a grep, an invariant, a question) that advances a goal
+  fact    - what a run of that probe produced; written back by --record
+  finding - a fact that was verified and is reportable
+
+  python3 tools/hunt.py --target ./src --protocol-type lending,vault --chain ethereum \\
+      --top 12 --out hunt/
+  python3 tools/hunt.py --target ./src --protocol-type dex --record hunt/verdicts.jsonl
+
+Deterministic and offline: no model calls. It ranks by how often a class actually
+appears in the corpus, weighted by recorded loss, and prefers classes whose probes are
+runnable on source code.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def load_records(path):
+    with open(path) as f:
+        return [json.loads(l) for l in f if l.strip()]
+
+
+STRUCTURAL = ("design.", "infra.", "mev.")
+
+
+def score_class(recs, cls, source_only):
+    """Rank: frequency first (a class that keeps recurring deserves a probe), then money.
+
+    `source_only` downweights classes that cannot be settled by reading the target's own
+    source: a liquidity-crisis or a key-compromise is a system property, and putting it at
+    the top of a code audit wastes the auditor's first hour.
+    """
+    losses = [r.get("loss_usd") or 0 for r in recs]
+    worst = max(losses) if losses else 0
+    total = sum(losses)
+    s = len(recs) * (1.0 + min(total / 1e9, 5.0)) * (1.0 + min(worst / 1e9, 3.0))
+    if source_only and cls.startswith(STRUCTURAL):
+        s *= 0.15
+    return s
+
+
+def relevant(records, protocol_types, chains):
+    out = []
+    for r in records:
+        pt = set(r.get("protocol_type") or [])
+        ch = set(r.get("chain") or [])
+        if protocol_types and not (pt & protocol_types):
+            continue
+        if chains and not (ch & chains):
+            continue
+        out.append(r)
+    return out
+
+
+def plan(records, protocol_types, chains, top, source_only=True):
+    pool = relevant(records, protocol_types, chains)
+    if not pool:
+        print("no records match that protocol type / chain combination", file=sys.stderr)
+        return None
+    by_class = {}
+    for r in pool:
+        by_class.setdefault(r["attack_class"], []).append(r)
+
+    goals = []
+    for cls, recs in by_class.items():
+        recs.sort(key=lambda r: -(r.get("loss_usd") or 0))
+        best = recs[0]
+        det = best.get("detection") or {}
+        intents = []
+        for g in det.get("grep") or []:
+            intents.append({"kind": "grep", "probe": g, "establishes": "candidate location present"})
+        for inv in det.get("invariants") or []:
+            intents.append({"kind": "invariant", "probe": inv, "establishes": "property holds or breaks"})
+        for q in det.get("questions") or []:
+            intents.append({"kind": "question", "probe": q, "establishes": "precondition confirmed"})
+        goals.append({
+            "class": cls,
+            "priority": round(score_class(recs, cls, source_only), 2),
+            "precedents": [r["id"] for r in recs[:5]],
+            "occurrences": len(recs),
+            "worst_loss_usd": best.get("loss_usd"),
+            "why": best.get("root_cause", "")[:400],
+            "pattern": (best.get("vulnerable_pattern") or "")[:300],
+            "preconditions": (best.get("preconditions") or [])[:4],
+            "attack_steps": (best.get("attack_steps") or [])[:5],
+            "fix": (best.get("fix") or "")[:300],
+            "intents": intents[:6],
+            "structural": cls.startswith(STRUCTURAL),
+            "state": "open",
+        })
+    goals.sort(key=lambda g: -g["priority"])
+    return {"target_protocol_types": sorted(protocol_types), "chains": sorted(chains),
+            "pool_size": len(pool), "goals": goals[:top]}
+
+
+def emit(plan_obj, outdir):
+    os.makedirs(outdir, exist_ok=True)
+    json.dump(plan_obj, open(os.path.join(outdir, "plan.json"), "w"), indent=2)
+
+    greps = ["#!/bin/sh", "# probes generated from the corpus; run from the target root",
+             "# each grep that hits is a CANDIDATE, not a finding - verify before believing it", ""]
+    seen = set()
+    for g in plan_obj["goals"]:
+        greps.append(f"# {g['class']} (priority {g['priority']}, {g['occurrences']} precedents)")
+        for it in g["intents"]:
+            if it["kind"] == "grep" and it["probe"] not in seen:
+                seen.add(it["probe"])
+                greps.append(it["probe"])
+        greps.append("")
+    open(os.path.join(outdir, "probes.sh"), "w").write("\n".join(greps))
+    os.chmod(os.path.join(outdir, "probes.sh"), 0o755)
+
+    md = ["# Hunt plan", "",
+          f"Protocol types: {', '.join(plan_obj['target_protocol_types']) or 'any'}  ",
+          f"Chains: {', '.join(plan_obj['chains']) or 'any'}  ",
+          f"Candidates considered: {plan_obj['pool_size']}", "",
+          "Work the goals in order. A goal closes when its probes have been run and either a "
+          "verified finding is promoted or the class is excluded for this target, with the reason "
+          "written down. Do not skip a goal because it looks unlikely; that belief is what the "
+          "priority order already encodes.", ""]
+    for i, g in enumerate(plan_obj["goals"], 1):
+        md += [f"## {i}. {g['class']}  (priority {g['priority']})", "",
+               f"Occurs in {g['occurrences']} corpus records; worst recorded loss "
+               f"{'$' + format(int(g['worst_loss_usd']), ',') if g['worst_loss_usd'] else 'unrecorded'}.", "",
+               f"**Why it recurs** - {g['why']}", ""]
+        if g["pattern"]:
+            md += [f"**Shape** - {g['pattern']}", ""]
+        if g["preconditions"]:
+            md += ["**Preconditions to confirm**"] + [f"- {p}" for p in g["preconditions"]] + [""]
+        if g["attack_steps"]:
+            md += ["**If confirmed, the attack looks like**"] + [f"- {s}" for s in g["attack_steps"]] + [""]
+        md += ["**Probes**"] + [f"- [{it['kind']}] {it['probe']}" for it in g["intents"]] + [""]
+        md += [f"**Precedents** - {', '.join(g['precedents'])}", ""]
+    open(os.path.join(outdir, "PLAN.md"), "w").write("\n".join(md))
+
+
+def record(path, verdicts_path):
+    """Score a run and write the outcome back, so the loop learns from its own misses."""
+    verdicts = [json.loads(l) for l in open(verdicts_path) if l.strip()]
+    plan_obj = json.load(open(os.path.join(path, "plan.json")))
+    classes = {g["class"] for g in plan_obj["goals"]}
+    confirmed = [v for v in verdicts if v.get("verdict") == "confirmed"]
+    excluded = [v for v in verdicts if v.get("verdict") == "excluded"]
+    unrun = classes - {v["class"] for v in verdicts}
+    report = {
+        "goals": len(classes),
+        "confirmed": len(confirmed),
+        "excluded": len(excluded),
+        "not_run": sorted(unrun),
+        "hit_classes": [v["class"] for v in confirmed],
+        "verified_only": all(v.get("evidence") for v in confirmed),
+    }
+    json.dump(report, open(os.path.join(path, "verdict-summary.json"), "w"), indent=2)
+    print(json.dumps(report, indent=2))
+    if unrun:
+        print(f"\n{len(unrun)} goals were never closed. An unrun goal is not an absence of the bug.",
+              file=sys.stderr)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--target", default=".")
+    ap.add_argument("--protocol-type", default="")
+    ap.add_argument("--chain", default="")
+    ap.add_argument("--top", type=int, default=12)
+    ap.add_argument("--out", default="hunt")
+    ap.add_argument("--corpus", default=os.path.join(ROOT, "knowledge/records.jsonl"))
+    ap.add_argument("--record", dest="verdicts")
+    args = ap.parse_args()
+
+    if not os.path.exists(args.corpus):
+        args.corpus = os.path.join(ROOT, "data/records.jsonl")
+
+    if args.verdicts:
+        record(args.out, args.verdicts)
+        return
+
+    records = load_records(args.corpus)
+    pts = {p.strip() for p in args.protocol_type.split(",") if p.strip()}
+    chains = {c.strip() for c in args.chain.split(",") if c.strip()}
+    plan_obj = plan(records, pts, chains, args.top)
+    if not plan_obj:
+        sys.exit(1)
+    plan_obj["target"] = os.path.abspath(args.target)
+    emit(plan_obj, args.out)
+    print(f"{len(plan_obj['goals'])} goals from {plan_obj['pool_size']} matching records -> {args.out}/")
+    for g in plan_obj["goals"]:
+        print(f"  {g['priority']:>8.2f}  {g['class']:36s} {g['occurrences']:>4} precedents")
+
+
+if __name__ == "__main__":
+    main()
