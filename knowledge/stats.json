@@ -1,20 +1,20 @@
 {
-  "records": 1464,
-  "incidents": 861,
+  "records": 1510,
+  "incidents": 907,
   "findings": 603,
-  "loss_usd": 105219630051.01001,
+  "loss_usd": 105301955361.01001,
   "by_class": [
     [
       "access.missing-modifier",
-      127
+      141
     ],
     [
       "oracle.spot-reserve-manipulation",
-      102
+      105
     ],
     [
       "logic.accounting-error",
-      94
+      95
     ],
     [
       "crypto.zk-verifier-bug",
@@ -26,11 +26,11 @@
     ],
     [
       "logic.invariant-broken",
-      48
+      60
     ],
     [
       "logic.reward-debt-mismatch",
-      45
+      46
     ],
     [
       "access.role-bypass",
@@ -62,42 +62,46 @@
     ],
     [
       "design.incentive-mismatch",
+      29
+    ],
+    [
+      "reentrancy.cross-function",
       28
     ],
     [
       "access.unprotected-init",
-      26
-    ],
-    [
-      "reentrancy.cross-function",
-      26
+      27
     ],
     [
       "access.callback-auth-missing",
-      24
+      25
+    ],
+    [
+      "reentrancy.cei-violation",
+      23
     ],
     [
       "ai.tool-trust",
       23
     ],
     [
-      "reentrancy.cei-violation",
-      22
-    ],
-    [
       "logic.fee-on-transfer",
-      21
+      22
     ],
     [
       "logic.missing-slippage",
       21
     ],
     [
-      "oracle.stale-price",
+      "logic.share-price-manipulation",
+      21
+    ],
+    [
+      "logic.replay-duplicate",
       20
     ],
     [
-      "logic.share-price-manipulation",
+      "oracle.stale-price",
       20
     ],
     [
@@ -105,16 +109,12 @@
       20
     ],
     [
-      "logic.replay-duplicate",
-      19
+      "crypto.sig-verification-skip",
+      18
     ],
     [
       "logic.liquidation-logic",
       18
-    ],
-    [
-      "crypto.sig-verification-skip",
-      17
     ],
     [
       "oracle.decimal-mismatch",
@@ -145,6 +145,10 @@
       13
     ],
     [
+      "flashloan.capital-amplification",
+      12
+    ],
+    [
       "access.signature-replay",
       12
     ],
@@ -153,7 +157,7 @@
       11
     ],
     [
-      "access.delegatecall-injection",
+      "mev.sandwich",
       11
     ],
     [
@@ -165,11 +169,15 @@
       11
     ],
     [
-      "mev.sandwich",
+      "reentrancy.read-only",
+      11
+    ],
+    [
+      "access.delegatecall-injection",
       10
     ],
     [
-      "reentrancy.read-only",
+      "oracle.cross-market-price",
       10
     ],
     [
@@ -181,19 +189,11 @@
       9
     ],
     [
-      "flashloan.capital-amplification",
-      9
-    ],
-    [
       "bridge.mint-authorization",
       9
     ],
     [
       "dos.unbounded-loop",
-      9
-    ],
-    [
-      "oracle.cross-market-price",
       9
     ],
     [
@@ -316,11 +316,11 @@
   "by_chain": [
     [
       "ethereum",
-      747
+      760
     ],
     [
       "bsc",
-      240
+      257
     ],
     [
       "off-chain",
@@ -332,27 +332,27 @@
     ],
     [
       "arbitrum",
-      87
+      93
     ],
     [
       "other",
       83
     ],
     [
+      "polygon",
+      47
+    ],
+    [
       "bitcoin",
       45
     ],
     [
-      "polygon",
-      45
+      "base",
+      43
     ],
     [
       "optimism",
-      39
-    ],
-    [
-      "base",
-      39
+      40
     ],
     [
       "cosmos",
@@ -360,7 +360,7 @@
     ],
     [
       "avalanche",
-      20
+      22
     ],
     [
       "sui",
@@ -404,7 +404,7 @@
     ],
     [
       "linea",
-      2
+      3
     ],
     [
       "near",
@@ -434,7 +434,7 @@
     ],
     [
       "2017",
-      11
+      12
     ],
     [
       "2018",
@@ -450,31 +450,32 @@
     ],
     [
       "2021",
-      111
+      113
     ],
     [
       "2022",
-      221
+      228
     ],
     [
       "2023",
-      344
+      358
     ],
     [
       "2024",
-      234
+      246
     ],
     [
       "2025",
-      312
+      319
     ],
     [
       "2026",
-      149
+      152
     ]
   ],
   "replay": {
     "not-applicable": 875,
-    "unverified": 589
+    "unverified": 587,
+    "ran": 48
   }
 }
