@@ -1,63 +1,63 @@
 # Corpus report
 
-- records: **2657** (1125 incidents, 1532 findings)
-- tracked losses: **$101,316,711,950**
-- replay status: not-applicable 1648, unverified 899, ran 86, compiled 24
-- confidence: high 1502, medium 963, low 192
+- records: **2766** (1142 incidents, 1624 findings)
+- tracked losses: **$101,359,253,950**
+- replay status: not-applicable 1691, unverified 964, ran 87, compiled 24
+- confidence: high 1568, medium 1007, low 191
 
 ## Where the money actually went, by attack class
 
 | class | records | tracked loss |
 |---|---:|---:|
-| `design.incentive-mismatch` | 69 | $50,311,697,138 |
-| `infra.key-compromise` | 92 | $13,418,100,000 |
+| `design.incentive-mismatch` | 79 | $50,311,697,138 |
+| `infra.key-compromise` | 92 | $11,967,300,000 |
 | `design.liquidity-crisis` | 20 | $10,256,000,000 |
-| `logic.self-reference` | 7 | $8,008,532,000 |
+| `logic.self-reference` | 8 | $8,008,532,000 |
 | `crypto.weak-randomness` | 16 | $3,792,670,470 |
+| `access.delegatecall-injection` | 17 | $2,122,002,004 |
 | `logic.bad-debt` | 13 | $1,708,000,000 |
 | `bridge.validator-compromise` | 14 | $1,621,468,000 |
-| `bridge.message-spoofing` | 20 | $1,298,758,000 |
+| `bridge.message-spoofing` | 21 | $1,298,758,000 |
 | `bridge.mint-authorization` | 20 | $1,136,212,000 |
-| `access.role-bypass` | 89 | $1,004,703,619 |
-| `infra.supply-chain` | 72 | $737,617,000 |
-| `logic.precision-rounding` | 62 | $728,526,000 |
-| `access.delegatecall-injection` | 11 | $643,322,004 |
-| `oracle.spot-reserve-manipulation` | 106 | $635,458,302 |
+| `access.role-bypass` | 96 | $996,903,619 |
+| `logic.precision-rounding` | 63 | $728,526,000 |
+| `infra.supply-chain` | 72 | $637,787,000 |
+| `oracle.spot-reserve-manipulation` | 107 | $635,458,302 |
 | `crypto.merkle-forgery` | 9 | $571,060,000 |
 | `infra.multisig-compromise` | 9 | $479,465,800 |
 | `oracle.cross-market-price` | 40 | $365,391,000 |
-| `logic.accounting-error` | 158 | $337,896,483 |
+| `logic.accounting-error` | 165 | $337,896,483 |
 | `flashloan.governance` | 10 | $334,800,000 |
 | `crypto.zk-verifier-bug` | 74 | $326,390,000 |
 | `access.upgrade-authorization` | 29 | $322,109,000 |
 | `logic.integer-overflow` | 35 | $312,503,000 |
 | `reentrancy.cei-violation` | 28 | $277,345,700 |
 | `logic.liquidation-logic` | 33 | $224,308,000 |
-| `access.missing-modifier` | 175 | $219,857,287 |
+| `access.missing-modifier` | 176 | $219,798,287 |
 | `logic.collateral-valuation` | 34 | $205,620,572 |
 | `oracle.stale-price` | 63 | $189,248,555 |
-| `design.auction-failure` | 21 | $165,320,000 |
+| `design.auction-failure` | 22 | $165,320,000 |
 | `logic.reward-debt-mismatch` | 69 | $163,205,964 |
-| `logic.unchecked-return` | 26 | $157,734,355 |
+| `logic.unchecked-return` | 27 | $157,734,355 |
 
 ## By chain
 
 | chain | records | tracked loss |
 |---|---:|---:|
-| ethereum | 1338 | $37,201,217,948 |
-| bsc | 427 | $3,587,951,549 |
-| off-chain | 426 | $15,718,890,333 |
-| arbitrum | 417 | $554,745,449 |
-| base | 281 | $198,292,831 |
-| polygon | 241 | $3,269,001,868 |
-| optimism | 218 | $169,043,619 |
-| solana | 203 | $5,236,341,211 |
-| other | 200 | $5,258,303,704 |
-| avalanche | 118 | $133,809,589 |
-| bitcoin | 53 | $7,576,573,333 |
+| ethereum | 1435 | $37,252,077,186 |
+| arbitrum | 485 | $569,687,354 |
+| bsc | 452 | $3,573,253,787 |
+| off-chain | 427 | $15,753,890,333 |
+| base | 363 | $199,111,736 |
+| polygon | 277 | $3,269,162,439 |
+| optimism | 266 | $168,748,857 |
+| solana | 210 | $5,236,341,211 |
+| other | 204 | $5,239,170,370 |
+| avalanche | 120 | $133,970,161 |
+| bitcoin | 52 | $7,548,240,000 |
 | cosmos | 51 | $20,178,003,500 |
+| gnosis | 39 | $47,333,333 |
 | sui | 39 | $235,256,179 |
-| gnosis | 29 | $49,273,333 |
 | scroll | 21 | $3,440,000 |
 | aptos | 20 | $25,500,000 |
 | fantom | 19 | $106,516,667 |
@@ -65,7 +65,7 @@
 | starknet | 19 | $32,170,000 |
 | linea | 18 | $55,434,286 |
 | polkadot | 15 | $2,083,333 |
-| tron | 15 | $1,571,208,333 |
+| tron | 15 | $1,576,208,333 |
 | ton | 15 | $2,582,600 |
 | zksync | 12 | $7,193,000 |
 | mantle | 10 | $49,214,286 |
@@ -83,13 +83,13 @@
 | 2017 | 16 |
 | 2018 | 33 |
 | 2019 | 41 |
-| 2020 | 58 |
+| 2020 | 59 |
 | 2021 | 189 |
-| 2022 | 363 |
-| 2023 | 486 |
-| 2024 | 435 |
-| 2025 | 475 |
-| 2026 | 545 |
+| 2022 | 364 |
+| 2023 | 490 |
+| 2024 | 456 |
+| 2025 | 514 |
+| 2026 | 588 |
 
 ## Thin classes (fewer than 3 records)
 
@@ -108,7 +108,7 @@
 | $3,500,000,000 | 2022-07-01 | `offchain-2022-07-three-arrows-capital-leverage-collapse` | `design.liquidity-crisis` |
 | $2,000,000,000 | 2019-06-27 | `other-2019-06-plustoken-ponzi-collapse` | `design.incentive-mismatch` |
 | $2,000,000,000 | 2021-06-16 | `evm-2021-06-iron-finance-titan-partial-collateral` | `design.liquidity-crisis` |
-| $1,460,000,000 | 2025-02-21 | `web-2025-02-bybit-safe-frontend-delegatecall` | `infra.key-compromise` |
+| $1,460,000,000 | 2025-02-21 | `aa-2025-02-bybit-safe-delegatecall` | `access.delegatecall-injection` |
 | $1,000,000,000 | 2022-11-10 | `offchain-2022-11-blockfi-ftx-counterparty-exposure` | `logic.bad-debt` |
 | $650,000,000 | 2022-07-05 | `offchain-2022-07-voyager-3ac-receivable-baddebt` | `logic.bad-debt` |
 | $624,000,000 | 2022-03-23 | `evm-2022-03-ronin-validator-keys-social-engineered` | `bridge.validator-compromise` |
