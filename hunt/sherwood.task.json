@@ -1,0 +1,6 @@
+{
+  "target": "/workspace/targets/audit",
+  "protocol_type": "infra,dex,wallet",
+  "chain": "other",
+  "against": ""
+}
