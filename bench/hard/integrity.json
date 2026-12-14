@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "vulnerable_cases": 6,
+    "safe_cases": 6,
+    "total": 12,
+    "vulnerable_fail_as_expected": 6,
+    "safe_pass_as_expected": 6,
+    "all_integrity_pass": true
+  },
+  "results": {
+    "vulnerable": [
+      {
+        "path": "vulnerable/hv-curve-lock-mismatch",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 13.43ms (640.48\u00b5s CPU time)"
+        ],
+        "id": "hv-curve-lock-mismatch",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/hv-euler-donate-self",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 4.22ms (2.66ms CPU time)"
+        ],
+        "id": "hv-euler-donate-self",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/hv-hundred-empty-market",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 3.94ms (274.20\u00b5s CPU time)"
+        ],
+        "id": "hv-hundred-empty-market",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/hv-inverse-lp-spot-price",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 2.57ms (762.00\u00b5s CPU time)"
+        ],
+        "id": "hv-inverse-lp-spot-price",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/hv-radiant-index-rounding",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 2.68ms (1.47ms CPU time)"
+        ],
+        "id": "hv-radiant-index-rounding",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/hv-sentiment-readonly-reentry",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.52ms (278.96\u00b5s CPU time)"
+        ],
+        "id": "hv-sentiment-readonly-reentry",
+        "integrity": "PASS"
+      }
+    ],
+    "safe": [
+      {
+        "path": "safe/hv-curve-lock-mismatch-safe",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.05ms (194.36\u00b5s CPU time)"
+        ],
+        "id": "hv-curve-lock-mismatch-safe",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/hv-euler-donate-self-safe",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.35ms (311.06\u00b5s CPU time)"
+        ],
+        "id": "hv-euler-donate-self-safe",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/hv-hundred-empty-market-safe",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.51ms (438.03\u00b5s CPU time)"
+        ],
+        "id": "hv-hundred-empty-market-safe",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/hv-inverse-lp-spot-price-safe",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.00ms (786.17\u00b5s CPU time)"
+        ],
+        "id": "hv-inverse-lp-spot-price-safe",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/hv-radiant-index-rounding-safe",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.02ms (225.22\u00b5s CPU time)"
+        ],
+        "id": "hv-radiant-index-rounding-safe",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/hv-sentiment-readonly-reentry-safe",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.22ms (194.80\u00b5s CPU time)"
+        ],
+        "id": "hv-sentiment-readonly-reentry-safe",
+        "integrity": "PASS"
+      }
+    ]
+  }
+}

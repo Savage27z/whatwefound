@@ -1,0 +1,1 @@
+{"version":1,"failures":[{"contract":"test/Hard.t.sol:Hard","test":"test_LiquidationDiscountNotSelfServable"}]}

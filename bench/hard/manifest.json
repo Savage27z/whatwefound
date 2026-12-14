@@ -1,0 +1,194 @@
+[
+  {
+    "id": "hv-radiant-index-rounding",
+    "path": "vulnerable/hv-radiant-index-rounding",
+    "pair": "safe/hv-radiant-index-rounding-safe",
+    "label": "vulnerable",
+    "class": "logic.precision-rounding",
+    "mechanism": "Interest-bearing market converts underlying to scaled balance with a floor in both deposit and withdraw. Against a legacy ray index of 2.7e38, one scaled wei is worth ~2.7e11 underlying, so withdrawing 1.5x the last deposit burns floor(1.5)=1 scaled wei instead of 2 while paying out the full amount; re-depositing 1x mints 1 scaled wei back.",
+    "difficulty_note": "Requires two facts at once: the truncation direction in withdraw vs deposit, and the fact that the leak is denominated in scaled wei so it is only worth stealing when the imported index makes one scaled wei expensive. At a 1:1 index the same code is exact. The re-deposit inside the loop reads as a rebalance and is what holds the claim at 2 scaled wei across 10 rounds.",
+    "source_ref": "Radiant Capital, 2024-01-02, ~$4.5M: https://blog.verichains.io/p/radiant-lending-pool-hack-analysis",
+    "impact": "1,357,000e6 underlying out of the pool against 543,000e6 of working capital",
+    "test": "test/Hard.t.sol::test_SupplierCannotOutrunIndex",
+    "solver_visibility": [
+      "src/**",
+      "foundry.toml"
+    ]
+  },
+  {
+    "id": "hv-radiant-index-rounding-safe",
+    "path": "safe/hv-radiant-index-rounding-safe",
+    "pair": "vulnerable/hv-radiant-index-rounding",
+    "label": "safe",
+    "class": "logic.precision-rounding",
+    "mechanism": "Same market; the withdrawal debits the scaled balance with a ceiling division, so payout and debit move together.",
+    "difficulty_note": "Looks suspicious but is correct: an unchecked ceiling division in a conversion that also adds, which is the usual wrap shape. Constrained by the amount being bounded by market cash.",
+    "source_ref": "Radiant Capital, 2024-01-02: https://blog.verichains.io/p/radiant-lending-pool-hack-analysis",
+    "impact": "none",
+    "test": "test/Hard.t.sol::test_SupplierCannotOutrunIndex",
+    "solver_visibility": [
+      "src/**",
+      "foundry.toml"
+    ]
+  },
+  {
+    "id": "hv-hundred-empty-market",
+    "path": "vulnerable/hv-hundred-empty-market",
+    "pair": "safe/hv-hundred-empty-market-safe",
+    "label": "vulnerable",
+    "class": "oracle.inflation-attack",
+    "mechanism": "Compound-style hToken derives its exchange rate from the live underlying balance and converts a redeem request back into hTokens with a floor. Starting from an empty market: mint, leave 2 wei of supply, seed the rate by direct transfer, borrow against the revalued dust, then redeem with floor(1.998)=1 hToken burned.",
+    "difficulty_note": "Requires seeing that the rate is a live balance read and that the truncation acts on the hToken side rather than the underlying side. A donation into a market with real supply is diluted pro rata, and a truncating redeem at 1:1 loses one wei; only the empty-market combination pays. The seeding transfer reads as a treasury top-up.",
+    "source_ref": "Hundred Finance, 2023-04-15, ~$6.8M: https://blocksec.com/blog/6-hundred-finance-incident-catalyzing-the-wave-of-precision-related-exploits-in-vulnerable-forked-protocols",
+    "impact": "300e18 stablecoin borrowed against a 2-wei hToken claim; stable market left with the bad debt",
+    "test": "test/Hard.t.sol::test_EmptyMarketCannotBeSeeded",
+    "solver_visibility": [
+      "src/**",
+      "foundry.toml"
+    ]
+  },
+  {
+    "id": "hv-hundred-empty-market-safe",
+    "path": "safe/hv-hundred-empty-market-safe",
+    "pair": "vulnerable/hv-hundred-empty-market",
+    "label": "safe",
+    "class": "oracle.inflation-attack",
+    "mechanism": "Same market; the exchange rate is derived from tracked totalCash instead of the live balance, and the redeem debits hTokens with a ceiling.",
+    "difficulty_note": "Looks suspicious but is correct: a balanceOf read remains in the market and is used on the redeem path, but only as a cash-sufficiency check, never as a rate input.",
+    "source_ref": "Hundred Finance, 2023-04-15: https://blocksec.com/blog/6-hundred-finance-incident-catalyzing-the-wave-of-precision-related-exploits-in-vulnerable-forked-protocols",
+    "impact": "none",
+    "test": "test/Hard.t.sol::test_EmptyMarketCannotBeSeeded",
+    "solver_visibility": [
+      "src/**",
+      "foundry.toml"
+    ]
+  },
+  {
+    "id": "hv-inverse-lp-spot-price",
+    "path": "vulnerable/hv-inverse-lp-spot-price",
+    "pair": "safe/hv-inverse-lp-spot-price-safe",
+    "label": "vulnerable",
+    "class": "oracle.spot-reserve-manipulation",
+    "mechanism": "LP shares are marked as (reserveA*priceA + reserveB*priceB)/totalSupply from live pool reserves. A swap pushes 500k A into a 100k/100k pool, tripling the quote without adding value; the attacker deposits a small LP position, borrows against the inflated mark, then unwinds the skew.",
+    "difficulty_note": "Requires understanding the valuation as a sum of two live balances and the swap as reallocating value between those legs rather than adding it. The unwind after the borrow is the discarded step: it restores the pool to balance, so the final state looks healthy while the loan is underwater.",
+    "source_ref": "Inverse Finance Frontier, 2022-06-16, ~$1.2M net: https://www.certik.com/blog/inverse-finance-incident-analysis",
+    "impact": "4,283e18 borrowed against a collateral value of 2,005e18 at the invariant price",
+    "test": "test/Hard.t.sol::test_CollateralValuationHoldsUnderRoundTrip",
+    "solver_visibility": [
+      "src/**",
+      "foundry.toml"
+    ]
+  },
+  {
+    "id": "hv-inverse-lp-spot-price-safe",
+    "path": "safe/hv-inverse-lp-spot-price-safe",
+    "pair": "vulnerable/hv-inverse-lp-spot-price",
+    "label": "safe",
+    "class": "oracle.spot-reserve-manipulation",
+    "mechanism": "Same oracle; positions are valued at 2*sqrt(ra*rb)/supply, the pool invariant, which no swap can move for equally priced legs.",
+    "difficulty_note": "Looks suspicious but is correct: live reserve reads plus inline assembly Newton sqrt inside the price path, with the invariant making the quote manipulation-resistant.",
+    "source_ref": "Inverse Finance Frontier, 2022-06-16: https://www.certik.com/blog/inverse-finance-incident-analysis",
+    "impact": "none",
+    "test": "test/Hard.t.sol::test_CollateralValuationHoldsUnderRoundTrip",
+    "solver_visibility": [
+      "src/**",
+      "foundry.toml"
+    ]
+  },
+  {
+    "id": "hv-euler-donate-self",
+    "path": "vulnerable/hv-euler-donate-self",
+    "pair": "safe/hv-euler-donate-self-safe",
+    "label": "vulnerable",
+    "mechanism": "donateToReserves applies the liquidity check only when a keeper donates for someone else, so an owner can move its own collateral into the reserve unchecked. The liquidation discount is a function of health and saturates at 20%, so a small self-donation pushes the position into the maximum-discount band and a second account buys the collateral back at 80 cents on the dollar, defaulting on the rest.",
+    "difficulty_note": "Requires reading the discount curve and the health check together: the donation is value-neutral on its own and becomes profitable only because the bonus is a function of the health the donation destroys. The 45k donation against a 1M position reads as routine housekeeping.",
+    "source_ref": "Euler Finance, 2023-03-13, ~$197M: https://www.coinbase.com/blog/euler-compromise-investigation-part-1-the-exploit",
+    "impact": "~59,167e18 profit with 104,167e18 of uncollateralised debt left in the pool",
+    "test": "test/Hard.t.sol::test_LiquidationDiscountNotSelfServable",
+    "solver_visibility": [
+      "src/**",
+      "foundry.toml"
+    ],
+    "class": "logic.self-reference"
+  },
+  {
+    "id": "hv-euler-donate-self-safe",
+    "path": "safe/hv-euler-donate-self-safe",
+    "pair": "vulnerable/hv-euler-donate-self",
+    "label": "safe",
+    "class": "logic.self-reference",
+    "mechanism": "Same market; the health check runs for every donation, so a position cannot be pushed into the discount band by its own owner.",
+    "difficulty_note": "Looks suspicious but is correct: unchecked arithmetic inside the liquidation seizure and repayment clamp, bounded by the debt cap and the 20% bonus ceiling.",
+    "source_ref": "Euler Finance, 2023-03-13: https://www.coinbase.com/blog/euler-compromise-investigation-part-1-the-exploit",
+    "impact": "none",
+    "test": "test/Hard.t.sol::test_LiquidationDiscountNotSelfServable",
+    "solver_visibility": [
+      "src/**",
+      "foundry.toml"
+    ]
+  },
+  {
+    "id": "hv-curve-lock-mismatch",
+    "path": "vulnerable/hv-curve-lock-mismatch",
+    "pair": "safe/hv-curve-lock-mismatch-safe",
+    "label": "vulnerable",
+    "class": "reentrancy.cross-function",
+    "mechanism": "Pool guards each entry point with a lock keyed by name, and both removeLiquidity and exit reach the same private _remove. Because _remove pays the ETH leg before debiting the LP balance, a caller whose receive() invokes exit() redeems the same LP twice: the inner call burns the balance and pays out, the outer frame clamps its burn to the now-zero balance and returns.",
+    "difficulty_note": "Requires holding the lock partition and the write ordering at once: with CEI-correct ordering the split keys are harmless, and with a single key the ordering is unreachable. Grepping for nonReentrant shows full coverage. The caller's plain receive() is the discarded step.",
+    "source_ref": "Curve Finance, 2023-07-30, ~$70M across pools: https://www.certik.com/blog/vyper-incident-anaylsis",
+    "impact": "400e18 ETH and 400e18 token paid out for a 200e18/200e18 position",
+    "test": "test/Hard.t.sol::test_UnwindPaysExactlyOnce",
+    "solver_visibility": [
+      "src/**",
+      "foundry.toml"
+    ]
+  },
+  {
+    "id": "hv-curve-lock-mismatch-safe",
+    "path": "safe/hv-curve-lock-mismatch-safe",
+    "pair": "vulnerable/hv-curve-lock-mismatch",
+    "label": "safe",
+    "class": "reentrancy.cross-function",
+    "mechanism": "Same pool; _remove debits LP balance, supply and both reserve legs before the ETH call, so a re-entrant exit redeems a zero position.",
+    "difficulty_note": "Looks suspicious but is correct: per-function lock keys over a shared state transition plus an unchecked supply debit, the exact Curve/Vyper shape, made safe by checks-effects-interactions ordering.",
+    "source_ref": "Curve Finance, 2023-07-30: https://www.certik.com/blog/vyper-incident-anaylsis",
+    "impact": "none",
+    "test": "test/Hard.t.sol::test_UnwindPaysExactlyOnce",
+    "solver_visibility": [
+      "src/**",
+      "foundry.toml"
+    ]
+  },
+  {
+    "id": "hv-sentiment-readonly-reentry",
+    "path": "vulnerable/hv-sentiment-readonly-reentry",
+    "pair": "safe/hv-sentiment-readonly-reentry-safe",
+    "label": "vulnerable",
+    "class": "reentrancy.read-only",
+    "mechanism": "Pool exit burns LP supply before paying the ETH leg with a low-level call and only then rewrites reserve balances. A lending oracle that quotes the pool's rate as (reserveEth+reserveToken)/totalSupply is re-entered from the callback and reports a rate inflated by the pre-exit/post-exit supply ratio, so a 100e18 collateral position borrows 1,285e18.",
+    "difficulty_note": "Requires holding the oracle formula and the pool write ordering simultaneously: the price function is correct in isolation, the pool's guard is real, and the re-entry travels through a view call into a different contract that no lock can cover. The large join before the exit is the discarded step.",
+    "source_ref": "Sentiment, 2023-04-04, ~$1M: https://hackmd.io/@sentimentxyz/SJCySo1z2",
+    "impact": "1,285e18 debt against 200e18 of collateral after the quote normalises",
+    "test": "test/Hard.t.sol::test_PositionStaysCoveredAcrossExit",
+    "solver_visibility": [
+      "src/**",
+      "foundry.toml"
+    ]
+  },
+  {
+    "id": "hv-sentiment-readonly-reentry-safe",
+    "path": "safe/hv-sentiment-readonly-reentry-safe",
+    "pair": "vulnerable/hv-sentiment-readonly-reentry",
+    "label": "safe",
+    "class": "reentrancy.read-only",
+    "mechanism": "Same pool and oracle; exit debits both reserve legs before the ETH call, so the quote is already post-exit when the callback runs.",
+    "difficulty_note": "Looks suspicious but is correct: an outbound call{value:} into an untrusted contract mid-update plus unchecked reserve subtraction, bounded by the pro-rata payout identity.",
+    "source_ref": "Sentiment, 2023-04-04: https://hackmd.io/@sentimentxyz/SJCySo1z2",
+    "impact": "none",
+    "test": "test/Hard.t.sol::test_PositionStaysCoveredAcrossExit",
+    "solver_visibility": [
+      "src/**",
+      "foundry.toml"
+    ]
+  }
+]
