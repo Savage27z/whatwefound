@@ -25,4 +25,14 @@ The check that matters is the direction: rounding the burn up makes the payout
 and the debit move together, so the deposit/withdraw loop in the test nets a loss
 of one scaled wei per pass instead of a gain.
 
+## Additional hardening
+
+Both conversions are now ceilings. `scaledForBorrow` books the debt a borrow
+creates, on the same round-up as `scaledForWithdraw`: a floor there would let
+`amount * RAY / liquidityIndex` round a whole borrow to zero scaled wei at a
+coarse index, so the debt would never be recorded and the capacity check would
+never shrink. `repay` is booked in the matching unit — a full repayment clears
+the whole scaled debt, a partial one clears only the scaled wei it pays for — so
+the aggregate never runs ahead of what has been repaid.
+
 `forge test --root safe/hv-radiant-index-rounding-safe` passes.

@@ -30,6 +30,22 @@ unchanged by any swap regardless of how far the reserves are skewed. The
 assembly loop terminates because `y` decreases monotonically towards
 `floor(sqrt(x))`, and the `case 0` branch removes the division by zero.
 
+The quote has one formula and no branch:
+
+```solidity
+return (2 * _sqrt(ra * rb) * _sqrt(pa * pb)) / supply;
+```
+
+That is `2 * sqrt(ra*rb*pa*pb) / supply`, the pool's fair value in A terms, split
+into two square roots to stay inside `uint256`. Each leg's price enters as a
+constant factor, so no reserve total is ever priced at face value, and it holds
+for any pair of prices — the earlier `pa == pb` special case left a linear
+reserve-sum fallback that a swap could still move whenever the two legs were
+priced differently. For `pa == pb` it reduces to the previous answer.
+
+`Market.withdrawCollateral` also checks the position after the debit, so the LP
+that backs a borrow cannot be withdrawn and abandoned.
+
 The test still performs the full skew/unwind round trip; the borrow is simply
 sized off the invariant, so the position can never exceed its true collateral
 value.

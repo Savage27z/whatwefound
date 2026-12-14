@@ -91,9 +91,14 @@ contract Pool {
         uint256 tokOut = (amount * reserveToken) / supply;
         require(balanceOf[msg.sender] >= amount, "lp");
 
+        // The LP balance and the reserves are both debited before the ETH leg
+        // goes out, so a re-entrant entry point prices the caller's remaining
+        // shares against reserves that already paid for this one.
         balanceOf[msg.sender] -= amount;
         unchecked {
             totalSupply -= amount;
+            reserveEth -= ethOut;
+            reserveToken -= tokOut;
         }
 
         (bool ok,) = msg.sender.call{value: ethOut}("");

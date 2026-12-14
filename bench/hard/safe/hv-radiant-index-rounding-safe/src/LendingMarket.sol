@@ -118,27 +118,46 @@ contract LendingMarket {
         collateralOf[msg.sender] += amount;
     }
 
+    /// @notice Scaled amount issued by a borrow of `amount` underlying. The
+    ///         conversion rounds up, so a borrow is always booked against the
+    ///         borrower: at a coarse index a floor would round a whole borrow to
+    ///         zero scaled wei and lend it for free.
+    function scaledForBorrow(uint256 amount) public view returns (uint256) {
+        unchecked {
+            uint256 n = amount * RAY;
+            return (n + liquidityIndex - 1) / liquidityIndex;
+        }
+    }
+
     function borrow(uint256 amount) external {
         accrue();
+        uint256 scaled = scaledForBorrow(amount);
+        uint256 booked = (scaled * liquidityIndex) / RAY;
         uint256 posted = collateralOf[msg.sender];
         uint256 capacity = (oracle.valueOf(address(asset), posted) * 8) / 10;
-        uint256 debt = (scaledDebtOf[msg.sender] * liquidityIndex) / RAY + amount;
+        uint256 debt = (scaledDebtOf[msg.sender] * liquidityIndex) / RAY + booked;
         require(oracle.valueOf(address(asset), debt) <= capacity, "undercollateralised");
         require(cash() >= amount, "liquidity");
-        scaledDebtOf[msg.sender] += (amount * RAY) / liquidityIndex;
-        totalBorrows += amount;
+        scaledDebtOf[msg.sender] += scaled;
+        totalBorrows += booked;
         asset.transfer(msg.sender, amount);
         emit Borrow(msg.sender, amount);
     }
 
+    /// @notice Repayment is booked in the same unit the borrow was: a full
+    ///         repayment clears the whole scaled debt, and a partial one clears
+    ///         only the scaled wei it actually pays for, so the aggregate never
+    ///         runs ahead of what has been repaid.
     function repay(uint256 amount) external {
         accrue();
-        uint256 debt = (scaledDebtOf[msg.sender] * liquidityIndex) / RAY;
+        uint256 held = scaledDebtOf[msg.sender];
+        uint256 debt = (held * liquidityIndex) / RAY;
         if (amount > debt) amount = debt;
         asset.transferFrom(msg.sender, address(this), amount);
-        uint256 scaled = (amount * RAY) / liquidityIndex;
-        if (scaled > scaledDebtOf[msg.sender]) scaled = scaledDebtOf[msg.sender];
+        uint256 scaled = amount == debt ? held : (amount * RAY) / liquidityIndex;
+        if (scaled > held) scaled = held;
         scaledDebtOf[msg.sender] -= scaled;
-        totalBorrows -= amount;
+        uint256 cleared = (scaled * liquidityIndex) / RAY;
+        totalBorrows = cleared < totalBorrows ? totalBorrows - cleared : 0;
     }
 }

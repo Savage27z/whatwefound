@@ -19,6 +19,11 @@ contract LPOracle {
         priceA = _priceA;
     }
 
+    /// @notice One quote for every pair of leg prices. `sqrt(ra * rb)` is the
+    ///         pool invariant, which a swap cannot move (it only rebalances the
+    ///         legs), and each leg's price enters as a constant factor, so no
+    ///         reserve total is ever priced at face value. There is deliberately
+    ///         no branch here: any second formula is a second thing to move.
     function price() public view returns (uint256) {
         uint256 supply = pool.totalSupply();
         if (supply == 0) return 0;
@@ -26,11 +31,7 @@ contract LPOracle {
         uint256 rb = pool.reserveB();
         uint256 pa = priceA.price(address(pool.tokenA()));
         uint256 pb = priceA.price(address(pool.tokenB()));
-        uint256 geometric = _sqrt(ra * rb);
-        if (pa == pb) {
-            return (2 * geometric * pa) / supply;
-        }
-        return ((ra * pa) + (rb * pb)) / supply;
+        return (2 * _sqrt(ra * rb) * _sqrt(pa * pb)) / supply;
     }
 
     function _sqrt(uint256 x) internal pure returns (uint256 z) {

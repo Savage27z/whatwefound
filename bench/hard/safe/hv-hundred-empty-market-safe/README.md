@@ -26,4 +26,11 @@ redeem, but it never enters the rate, so the empty-market sequence in the test
 leaves the borrower with a 2-wei claim on 2 wei of tracked cash and the borrow is
 rejected.
 
+## Additional hardening
+
+`redeemUnderlying` asks the comptroller after the debit
+(`borrowAllowed(address(this), msg.sender, 0)`), so collateral cannot be redeemed
+out from under an open borrow. `repayBorrowBehalf` credits `totalCash` like
+`repayBorrow` does, so a repayment made on someone else's behalf is not orphaned.
+
 `forge test --root safe/hv-hundred-empty-market-safe` passes.

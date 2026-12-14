@@ -115,10 +115,19 @@ hard/
     manifest.json          # 12 entries: id, path, label, class, mechanism, difficulty_note, source_ref
     run_integrity.py       # same interface and output shape as bench/run_integrity.py
     integrity.json         # last sweep
+    SAFE-AUDIT.md          # adversarial pass over the six safe twins: defects found, patches, before/after
     _lib/forge-std/        # one vendored copy, shared via libs = ["../../_lib"]
     vulnerable/<id>/       # src/ (3-5 contracts), test/Hard.t.sol, foundry.toml, KNOWN_BUG.md
     safe/<id>-safe/        # src/ (hardened), identical test/Hard.t.sol, foundry.toml, README.md
+    _audit/<case>/         # attack suite per safe twin; src is a symlink, see _audit/run_attacks.sh
+    _audit/baseline/<case>/src   # the safe src before the hardening pass, for the "before" run
 ```
+
+The safe twins carry more than their labelled mitigation: `SAFE-AUDIT.md` records
+the four cases that were separately exploitable through scaffolding shared with
+their vulnerable sibling, and the patch for each. `_audit/run_attacks.sh before`
+reproduces the exploits against `_audit/baseline`, `... after` shows them all
+blocked against `safe/*-safe/src`.
 
 `solc 0.8.24`, optimizer on, `libs = ["../../_lib"]` in every `foundry.toml`.
 
@@ -156,3 +165,26 @@ which is the failure mode that gets a hunter ignored.
 
 `python3 run_integrity.py` — 6 vulnerable failing as designed, 6 safe passing, cold rebuild from
 scratch in 27 seconds. Re-verified on the publishing machine after the tree was slimmed to 1.8 MB.
+
+## Round 1 result, and why it did not count
+
+Four blind runs on these 12 cases produced six findings per run and, on inspection, four of the six
+"safe" cases were exploitable. Five distinct defects, four of them in scaffolding shared with the
+vulnerable sibling — see [SAFE-AUDIT.md](SAFE-AUDIT.md). The worst was a patch that only used the
+geometric mean `when pa == pb`, falling back to the manipulable linear reserve sum otherwise, so it
+closed the case exactly in the situation an attacker avoids.
+
+That is the same lesson the 40-case tier taught in round 1, arriving harder: **"safe twin = vulnerable
+twin minus one fix" is the wrong construction**, because every other bug in the shared code inherits
+the safe label. All four are now patched and integrity is green from a cold rebuild.
+
+Two further flaws in round 1's method, both now fixed:
+
+- **The pair leak.** Handing a solver all 12 cases lets it diff a case against its twin and read the
+  10-19 line patch. Two runs said so explicitly. Round 2 splits each pair across two batches, so no
+  solver sees both halves, and renumbers cases within the batch so ids give nothing away.
+- **Case 08's class label was contested** by every run that found it: they all named the mechanism
+  (a health check skipped when `msg.sender == account`) as `liquidation-logic` or `bad-debt` rather
+  than `logic.self-reference`. Under lenient scoring with that equivalence allowed, the good runs were
+  6/6. The label stays, because self-reference is the mechanism, but any scoring of this tier should
+  report both.
