@@ -1,12 +1,12 @@
 {
-  "records": 2509,
-  "incidents": 1155,
-  "findings": 1354,
-  "loss_usd": 150555657752.01,
+  "records": 2601,
+  "incidents": 1173,
+  "findings": 1428,
+  "loss_usd": 150555827752.01,
   "by_class": [
     [
       "access.missing-modifier",
-      178
+      186
     ],
     [
       "logic.accounting-error",
@@ -22,19 +22,19 @@
     ],
     [
       "infra.key-compromise",
-      96
+      97
     ],
     [
       "access.role-bypass",
-      89
+      90
+    ],
+    [
+      "infra.supply-chain",
+      81
     ],
     [
       "crypto.zk-verifier-bug",
       74
-    ],
-    [
-      "infra.supply-chain",
-      70
     ],
     [
       "design.incentive-mismatch",
@@ -53,16 +53,24 @@
       61
     ],
     [
+      "ai.prompt-injection",
+      56
+    ],
+    [
+      "access.callback-auth-missing",
+      54
+    ],
+    [
       "logic.state-machine",
       53
     ],
     [
-      "access.callback-auth-missing",
-      52
-    ],
-    [
       "dos.griefing",
       47
+    ],
+    [
+      "ai.tool-trust",
+      44
     ],
     [
       "oracle.cross-market-price",
@@ -102,14 +110,14 @@
     ],
     [
       "web.authz-confusion",
-      31
-    ],
-    [
-      "logic.replay-duplicate",
-      31
+      33
     ],
     [
       "crypto.sig-verification-skip",
+      32
+    ],
+    [
+      "logic.replay-duplicate",
       31
     ],
     [
@@ -122,10 +130,6 @@
     ],
     [
       "logic.share-price-manipulation",
-      30
-    ],
-    [
-      "ai.prompt-injection",
       30
     ],
     [
@@ -149,10 +153,6 @@
       23
     ],
     [
-      "ai.tool-trust",
-      23
-    ],
-    [
       "access.owner-takeover",
       22
     ],
@@ -169,16 +169,16 @@
       21
     ],
     [
-      "design.auction-failure",
-      20
-    ],
-    [
       "access.signature-replay",
-      20
+      21
     ],
     [
       "web.leaked-credentials",
-      19
+      20
+    ],
+    [
+      "design.auction-failure",
+      20
     ],
     [
       "access.permit-frontrun",
@@ -261,8 +261,16 @@
       10
     ],
     [
+      "web.path-traversal",
+      9
+    ],
+    [
       "access.tx-origin",
       9
+    ],
+    [
+      "web.cloud-storage-exposure",
+      8
     ],
     [
       "logic.self-reference",
@@ -275,14 +283,6 @@
     [
       "flashloan.governance",
       7
-    ],
-    [
-      "web.cloud-storage-exposure",
-      6
-    ],
-    [
-      "web.path-traversal",
-      6
     ],
     [
       "solana.missing-signer",
@@ -298,6 +298,14 @@
     ],
     [
       "web.otp-bypass",
+      5
+    ],
+    [
+      "web.session-fixation",
+      5
+    ],
+    [
+      "web.idor",
       5
     ],
     [
@@ -321,7 +329,7 @@
       4
     ],
     [
-      "web.session-fixation",
+      "web.ssrf",
       4
     ],
     [
@@ -337,20 +345,16 @@
       4
     ],
     [
-      "web.idor",
+      "solana.cpi-signer",
       3
     ],
     [
-      "solana.cpi-signer",
+      "web.oauth",
       3
     ],
     [
       "substrate.weight-fee",
       2
-    ],
-    [
-      "web.ssrf",
-      1
     ],
     [
       "web.subdomain-takeover",
@@ -365,30 +369,42 @@
       1
     ],
     [
-      "web.oauth",
+      "web.deserialization",
+      1
+    ],
+    [
+      "web.cache-poisoning",
+      1
+    ],
+    [
+      "web.file-upload",
+      1
+    ],
+    [
+      "web.race-condition",
       1
     ]
   ],
   "by_chain": [
     [
       "ethereum",
-      1308
+      1314
     ],
     [
       "bsc",
       433
     ],
     [
+      "off-chain",
+      425
+    ],
+    [
       "arbitrum",
       422
     ],
     [
-      "off-chain",
-      343
-    ],
-    [
       "base",
-      266
+      276
     ],
     [
       "polygon",
@@ -526,19 +542,19 @@
     ],
     [
       "2024",
-      417
+      421
     ],
     [
       "2025",
-      386
+      459
     ],
     [
       "2026",
-      451
+      466
     ]
   ],
   "replay": {
-    "not-applicable": 1555,
+    "not-applicable": 1647,
     "unverified": 898,
     "ran": 56
   }
