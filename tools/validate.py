@@ -11,6 +11,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAX = {c["id"] for c in json.load(open(os.path.join(ROOT, "schema/taxonomy.json")))["classes"]}
+_VOCAB = json.load(open(os.path.join(ROOT, "schema/vocab.json")))
+SEV = set(_VOCAB["severity"])
+PTS = set(_VOCAB["protocol_type"])
 
 REQUIRED = [
     "id", "kind", "title", "date", "chain", "attack_class", "impact_class",
@@ -56,6 +59,11 @@ def check(r):
     bad = [c for c in r.get("impact_class") or [] if c not in IMPACTS]
     if bad:
         errs.append(f"bad impact {bad}")
+    if r.get("severity") is not None and r["severity"] not in SEV:
+        errs.append(f"bad severity {r.get('severity')!r}")
+    bad = [p for p in r.get("protocol_type") or [] if p not in PTS]
+    if bad:
+        errs.append(f"bad protocol_type {bad}")
     ac = r.get("attack_class")
     if ac not in TAX:
         errs.append(f"unknown attack_class {ac!r}")

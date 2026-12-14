@@ -15,6 +15,7 @@ produced it is next to each row.
 | `knowledge/programs.jsonl` | **382 rows, 350 state a critical payout** | every row carries a `url`, a `source` and a `status` from the 2026-12-14 refresh; the count is rows, not distinct protocols - a few programs list on two platforms (Uniswap on both its own page and Cantina) |
 | `knowledge/audit-findings-index.jsonl.gz` | 23,625 indexed audit findings (5 MB) | `tools/ingest_findings.py`; `class_guess` is a regex heuristic |
 | `knowledge/stats.json` | regenerated stats | `tools/corpus.py stats` |
+| `schema/vocab.json` | closed vocabulary for `severity` and `protocol_type` | `tools/normalize_vocab.py` applies the aliases, `tools/validate.py` enforces them |
 
 ## Tooling (the part that makes it usable by an agent)
 
@@ -67,9 +68,13 @@ Supporting evidence lives in `poc/replay/`:
    2021-07-15 ~$5M and 2021-07-22 ~$8M events). The mechanics are identical, the losses are not.
 3. **`class_guess` in the audit-findings index is a regex heuristic**, not a judgement. Treat it as a
    filter, not a fact. Only `knowledge/records.jsonl` carries human-reviewed class assignments.
-4. **QA pass 1 found a 6.4% error rate on a 48-record sample** (3 wrong loss figures). The corrections
-   are in `qa/corrections.jsonl` and were applied mechanically by `tools/repair.py`. A larger
-   150-record second pass is running; its output will land in `qa/` when it does.
+4. **Two QA passes have now run.** Pass 1 found 3 wrong loss figures in a 48-record sample. Pass 2
+   ([qa/QA-V2-REPORT.md](qa/QA-V2-REPORT.md)) re-verified 150 records and confirmed **4 field errors
+   out of 154 (2.6%, Wilson CI 1.0-6.5%)**, residual duplication **0.94%** rather than the 6.4% pass 1
+   suggested. All four are applied, through `qa/corrections.jsonl` so they survive every re-merge.
+   The report's other findings are structural and are listed in it rather than buried: 20 confirmed
+   dead reference URLs (0.65%), 651 month-only dates, 236 bare-domain citations, 240 incidents that
+   assert `loss-of-funds` with `loss_usd: null`, and 285 ids that carry a year but no month.
 5. **Non-EVM coverage is thinner than EVM**: Solana (203) and Sui (39) are real, but CosmWasm, TON,
    Near and Starknet are being added now.
 6. **`not-applicable` is the largest replay bucket.** That is honest, not laziness: most of this corpus
