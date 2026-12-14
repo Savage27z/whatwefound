@@ -35,6 +35,7 @@ behind each and for the honest list of what is still weak.
 | `schema/` | the closed taxonomy, the vocabulary, and the JSON schema every record satisfies |
 | `mcp/corpus_server.py` | the corpus as an MCP server (stdio or Streamable HTTP), so an autonomous engine's workers can query it as tools instead of shelling out |
 | `tools/` | query, validate, normalise, merge, repair, report, ingest and `hunt.py` (turns the corpus into a goal graph for a live target) CLIs |
+| `engine/` | **[docs/engine.md](docs/engine.md)** — the loop with an evidence standard: a SQLite goal graph plus a verifier that only calls a claim real when the *claimed fix* stops the exploit |
 
 ## Use it
 

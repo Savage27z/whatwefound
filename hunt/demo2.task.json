@@ -1,0 +1,6 @@
+{
+  "target": "/workspace/whatwefound/bench/vulnerable/defi-2022-01-decimal-mismatch-oracle",
+  "protocol_type": "lending",
+  "chain": "ethereum",
+  "against": ""
+}
