@@ -1,8 +1,8 @@
 {
-  "records": 1510,
-  "incidents": 907,
-  "findings": 603,
-  "loss_usd": 105301955361.01001,
+  "records": 1598,
+  "incidents": 937,
+  "findings": 661,
+  "loss_usd": 105310306852.01001,
   "by_class": [
     [
       "access.missing-modifier",
@@ -34,7 +34,11 @@
     ],
     [
       "access.role-bypass",
-      35
+      44
+    ],
+    [
+      "access.callback-auth-missing",
+      36
     ],
     [
       "logic.state-machine",
@@ -61,6 +65,10 @@
       30
     ],
     [
+      "access.unprotected-init",
+      29
+    ],
+    [
       "design.incentive-mismatch",
       29
     ],
@@ -69,12 +77,8 @@
       28
     ],
     [
-      "access.unprotected-init",
-      27
-    ],
-    [
-      "access.callback-auth-missing",
-      25
+      "crypto.sig-verification-skip",
+      28
     ],
     [
       "reentrancy.cei-violation",
@@ -105,16 +109,36 @@
       20
     ],
     [
+      "crypto.domain-separation",
+      20
+    ],
+    [
       "oracle.inflation-attack",
       20
     ],
     [
-      "crypto.sig-verification-skip",
-      18
+      "access.upgrade-authorization",
+      19
+    ],
+    [
+      "access.signature-replay",
+      19
     ],
     [
       "logic.liquidation-logic",
       18
+    ],
+    [
+      "access.permit-frontrun",
+      16
+    ],
+    [
+      "crypto.ecdsa-malleability",
+      16
+    ],
+    [
+      "access.proxy-storage-collision",
+      16
     ],
     [
       "oracle.decimal-mismatch",
@@ -133,10 +157,6 @@
       14
     ],
     [
-      "crypto.domain-separation",
-      13
-    ],
-    [
       "logic.collateral-valuation",
       13
     ],
@@ -146,10 +166,6 @@
     ],
     [
       "flashloan.capital-amplification",
-      12
-    ],
-    [
-      "access.signature-replay",
       12
     ],
     [
@@ -185,10 +201,6 @@
       10
     ],
     [
-      "crypto.ecdsa-malleability",
-      9
-    ],
-    [
       "bridge.mint-authorization",
       9
     ],
@@ -205,6 +217,10 @@
       9
     ],
     [
+      "access.tx-origin",
+      8
+    ],
+    [
       "reentrancy.callback-hook",
       8
     ],
@@ -217,15 +233,7 @@
       8
     ],
     [
-      "access.proxy-storage-collision",
-      8
-    ],
-    [
       "solana.account-confusion",
-      8
-    ],
-    [
-      "access.upgrade-authorization",
       8
     ],
     [
@@ -238,10 +246,6 @@
     ],
     [
       "flashloan.governance",
-      6
-    ],
-    [
-      "access.permit-frontrun",
       6
     ],
     [
@@ -293,10 +297,6 @@
       3
     ],
     [
-      "access.tx-origin",
-      2
-    ],
-    [
       "move.capability-leak",
       2
     ],
@@ -316,11 +316,19 @@
   "by_chain": [
     [
       "ethereum",
-      760
+      833
     ],
     [
       "bsc",
-      257
+      324
+    ],
+    [
+      "arbitrum",
+      152
+    ],
+    [
+      "other",
+      141
     ],
     [
       "off-chain",
@@ -331,28 +339,20 @@
       117
     ],
     [
-      "arbitrum",
-      93
-    ],
-    [
-      "other",
-      83
-    ],
-    [
       "polygon",
-      47
+      107
+    ],
+    [
+      "base",
+      102
+    ],
+    [
+      "optimism",
+      100
     ],
     [
       "bitcoin",
       45
-    ],
-    [
-      "base",
-      43
-    ],
-    [
-      "optimism",
-      40
     ],
     [
       "cosmos",
@@ -360,7 +360,7 @@
     ],
     [
       "avalanche",
-      22
+      23
     ],
     [
       "sui",
@@ -368,7 +368,7 @@
     ],
     [
       "fantom",
-      12
+      13
     ],
     [
       "polkadot",
@@ -380,7 +380,7 @@
     ],
     [
       "scroll",
-      8
+      9
     ],
     [
       "aptos",
@@ -388,22 +388,22 @@
     ],
     [
       "gnosis",
-      5
+      6
     ],
     [
       "zksync",
-      5
+      6
     ],
     [
       "starknet",
       5
     ],
     [
-      "blast",
-      3
+      "linea",
+      4
     ],
     [
-      "linea",
+      "blast",
       3
     ],
     [
@@ -438,7 +438,7 @@
     ],
     [
       "2018",
-      23
+      24
     ],
     [
       "2019",
@@ -446,36 +446,36 @@
     ],
     [
       "2020",
-      35
+      38
     ],
     [
       "2021",
-      113
+      128
     ],
     [
       "2022",
-      228
+      259
     ],
     [
       "2023",
-      358
+      378
     ],
     [
       "2024",
-      246
+      250
     ],
     [
       "2025",
-      319
+      324
     ],
     [
       "2026",
-      152
+      161
     ]
   ],
   "replay": {
-    "not-applicable": 875,
-    "unverified": 587,
+    "not-applicable": 934,
+    "unverified": 616,
     "ran": 48
   }
 }

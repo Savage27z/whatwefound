@@ -1,9 +1,9 @@
 # Corpus report
 
-- records: **1435** (835 incidents, 600 findings)
-- tracked losses: **$96,457,181,574**
-- replay status: not-applicable 843, unverified 521, ran 71
-- confidence: high 806, medium 514, low 115
+- records: **1516** (858 incidents, 658 findings)
+- tracked losses: **$96,463,572,065**
+- replay status: not-applicable 902, unverified 543, ran 71
+- confidence: high 887, medium 513, low 116
 
 ## Where the money actually went, by attack class
 
@@ -17,9 +17,9 @@
 | `infra.supply-chain` | 32 | $2,316,630,000 |
 | `logic.bad-debt` | 5 | $1,651,600,000 |
 | `bridge.validator-compromise` | 5 | $1,107,600,000 |
-| `access.role-bypass` | 32 | $773,340,897 |
+| `access.role-bypass` | 41 | $773,815,869 |
 | `oracle.spot-reserve-manipulation` | 94 | $653,320,302 |
-| `access.delegatecall-injection` | 9 | $643,322,004 |
+| `access.delegatecall-injection` | 8 | $643,322,004 |
 | `crypto.merkle-forgery` | 7 | $571,060,000 |
 | `infra.multisig-compromise` | 7 | $465,900,000 |
 | `logic.precision-rounding` | 31 | $441,346,000 |
@@ -28,7 +28,7 @@
 | `crypto.zk-verifier-bug` | 74 | $326,390,000 |
 | `logic.integer-overflow` | 28 | $305,612,500 |
 | `logic.accounting-error` | 95 | $286,495,141 |
-| `reentrancy.cei-violation` | 21 | $237,997,700 |
+| `reentrancy.cei-violation` | 20 | $237,545,700 |
 | `logic.liquidation-logic` | 17 | $224,308,000 |
 | `access.missing-modifier` | 135 | $212,945,728 |
 | `bridge.message-spoofing` | 5 | $208,468,000 |
@@ -44,29 +44,29 @@
 
 | chain | records | tracked loss |
 |---|---:|---:|
-| ethereum | 706 | $15,307,420,232 |
-| bsc | 241 | $2,957,016,783 |
+| ethereum | 775 | $15,311,740,232 |
+| bsc | 307 | $2,957,585,274 |
+| arbitrum | 145 | $428,704,584 |
+| other | 137 | $24,530,830,835 |
 | off-chain | 120 | $15,668,890,333 |
 | solana | 113 | $4,755,387,505 |
-| arbitrum | 86 | $428,354,584 |
-| other | 79 | $24,530,830,835 |
+| polygon | 101 | $2,846,085,705 |
+| base | 100 | $83,391,842 |
+| optimism | 93 | $91,955,000 |
 | bitcoin | 44 | $7,520,223,333 |
-| polygon | 43 | $2,845,633,705 |
-| base | 41 | $83,041,842 |
-| optimism | 33 | $91,605,000 |
 | cosmos | 30 | $20,074,260,000 |
-| avalanche | 21 | $121,989,423 |
+| avalanche | 22 | $121,989,423 |
 | sui | 14 | $226,500,000 |
+| fantom | 11 | $85,516,667 |
 | polkadot | 11 | $1,250,000 |
 | tron | 11 | $1,569,233,333 |
-| fantom | 10 | $85,516,667 |
-| scroll | 8 | $3,440,000 |
+| scroll | 9 | $3,440,000 |
 | aptos | 8 | - |
-| zksync | 5 | $7,193,000 |
+| zksync | 6 | $7,193,000 |
+| gnosis | 5 | $47,340,000 |
 | starknet | 5 | $22,670,000 |
-| gnosis | 4 | $47,340,000 |
+| linea | 4 | $13,720,000 |
 | blast | 3 | $68,775,000 |
-| linea | 3 | $13,720,000 |
 | near | 2 | $19,690,000 |
 | mantle | 1 | $7,200,000 |
 
@@ -79,19 +79,19 @@
 | 2014 | 2 |
 | 2016 | 2 |
 | 2017 | 6 |
-| 2018 | 19 |
+| 2018 | 20 |
 | 2019 | 16 |
-| 2020 | 30 |
-| 2021 | 101 |
-| 2022 | 211 |
-| 2023 | 346 |
-| 2024 | 233 |
-| 2025 | 316 |
-| 2026 | 151 |
+| 2020 | 33 |
+| 2021 | 116 |
+| 2022 | 239 |
+| 2023 | 362 |
+| 2024 | 237 |
+| 2025 | 321 |
+| 2026 | 160 |
 
 ## Thin classes (fewer than 3 records)
 
-`access.tx-origin`, `solana.cpi-signer`, `move.capability-leak`, `move.resource-abuse`, `substrate.weight-fee`
+`solana.cpi-signer`, `move.capability-leak`, `move.resource-abuse`, `substrate.weight-fee`
 
 ## Most expensive single records
 
