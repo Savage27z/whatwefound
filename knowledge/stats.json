@@ -1,8 +1,8 @@
 {
-  "records": 2162,
-  "incidents": 1062,
-  "findings": 1100,
-  "loss_usd": 108827483814.01001,
+  "records": 2238,
+  "incidents": 1080,
+  "findings": 1158,
+  "loss_usd": 109282880752.01001,
   "by_class": [
     [
       "access.missing-modifier",
@@ -10,11 +10,11 @@
     ],
     [
       "logic.accounting-error",
-      135
+      142
     ],
     [
       "oracle.spot-reserve-manipulation",
-      113
+      114
     ],
     [
       "logic.invariant-broken",
@@ -22,7 +22,7 @@
     ],
     [
       "infra.key-compromise",
-      81
+      86
     ],
     [
       "crypto.zk-verifier-bug",
@@ -30,35 +30,35 @@
     ],
     [
       "access.role-bypass",
-      62
-    ],
-    [
-      "logic.reward-debt-mismatch",
-      58
+      67
     ],
     [
       "logic.precision-rounding",
-      56
+      61
     ],
     [
-      "design.incentive-mismatch",
-      50
-    ],
-    [
-      "access.callback-auth-missing",
-      50
+      "logic.reward-debt-mismatch",
+      60
     ],
     [
       "oracle.stale-price",
-      48
+      57
     ],
     [
-      "dos.griefing",
-      44
+      "design.incentive-mismatch",
+      51
+    ],
+    [
+      "access.callback-auth-missing",
+      51
     ],
     [
       "logic.state-machine",
-      42
+      49
+    ],
+    [
+      "dos.griefing",
+      45
     ],
     [
       "infra.supply-chain",
@@ -66,18 +66,22 @@
     ],
     [
       "oracle.cross-market-price",
-      38
+      39
     ],
     [
       "oracle.decimal-mismatch",
-      37
+      38
     ],
     [
       "logic.integer-overflow",
-      34
+      36
     ],
     [
       "access.unprotected-init",
+      36
+    ],
+    [
+      "reentrancy.cross-function",
       34
     ],
     [
@@ -85,31 +89,35 @@
       34
     ],
     [
-      "reentrancy.cross-function",
-      33
+      "logic.missing-slippage",
+      32
     ],
     [
       "logic.liquidation-logic",
+      32
+    ],
+    [
+      "logic.replay-duplicate",
       31
     ],
     [
       "crypto.sig-verification-skip",
-      30
+      31
     ],
     [
       "ai.prompt-injection",
       30
     ],
     [
-      "logic.replay-duplicate",
-      28
-    ],
-    [
       "logic.fee-on-transfer",
       28
     ],
     [
-      "logic.missing-slippage",
+      "logic.share-price-manipulation",
+      28
+    ],
+    [
+      "oracle.inflation-attack",
       28
     ],
     [
@@ -117,20 +125,16 @@
       27
     ],
     [
-      "logic.share-price-manipulation",
-      27
-    ],
-    [
       "access.upgrade-authorization",
       25
     ],
     [
-      "oracle.inflation-attack",
+      "logic.collateral-valuation",
       25
     ],
     [
       "bridge.message-spoofing",
-      24
+      25
     ],
     [
       "bridge.calldata-validation",
@@ -141,7 +145,7 @@
       23
     ],
     [
-      "logic.collateral-valuation",
+      "mev.sandwich",
       22
     ],
     [
@@ -149,7 +153,7 @@
       21
     ],
     [
-      "mev.sandwich",
+      "crypto.domain-separation",
       21
     ],
     [
@@ -157,24 +161,24 @@
       20
     ],
     [
-      "crypto.domain-separation",
+      "access.signature-replay",
       20
     ],
     [
-      "access.signature-replay",
-      20
+      "bridge.mint-authorization",
+      19
     ],
     [
       "access.permit-frontrun",
       18
     ],
     [
-      "bridge.mint-authorization",
+      "solana.account-confusion",
       18
     ],
     [
-      "solana.account-confusion",
-      18
+      "access.proxy-storage-collision",
+      17
     ],
     [
       "crypto.weak-randomness",
@@ -185,7 +189,7 @@
       16
     ],
     [
-      "access.proxy-storage-collision",
+      "design.liquidity-crisis",
       16
     ],
     [
@@ -197,8 +201,8 @@
       14
     ],
     [
-      "design.liquidity-crisis",
-      13
+      "logic.off-by-one",
+      14
     ],
     [
       "bridge.message-replay",
@@ -206,10 +210,6 @@
     ],
     [
       "reentrancy.read-only",
-      13
-    ],
-    [
-      "logic.off-by-one",
       13
     ],
     [
@@ -316,43 +316,43 @@
   "by_chain": [
     [
       "ethereum",
-      1128
+      1185
     ],
     [
       "bsc",
-      414
+      420
     ],
     [
       "arbitrum",
-      371
+      378
     ],
     [
       "base",
-      244
+      247
     ],
     [
       "polygon",
       220
     ],
     [
+      "optimism",
+      216
+    ],
+    [
       "off-chain",
       210
     ],
     [
-      "optimism",
-      210
-    ],
-    [
       "other",
-      201
+      206
     ],
     [
       "solana",
-      196
+      206
     ],
     [
       "avalanche",
-      111
+      112
     ],
     [
       "bitcoin",
@@ -360,15 +360,15 @@
     ],
     [
       "sui",
-      39
+      40
     ],
     [
       "cosmos",
-      31
+      34
     ],
     [
       "gnosis",
-      23
+      26
     ],
     [
       "fantom",
@@ -387,23 +387,23 @@
       17
     ],
     [
-      "tron",
-      14
+      "linea",
+      16
     ],
     [
-      "linea",
-      13
+      "tron",
+      14
     ],
     [
       "zksync",
       11
     ],
     [
-      "blast",
-      5
+      "mantle",
+      8
     ],
     [
-      "mantle",
+      "blast",
       5
     ],
     [
@@ -412,7 +412,7 @@
     ],
     [
       "near",
-      3
+      4
     ],
     [
       "ton",
@@ -458,32 +458,32 @@
     ],
     [
       "2021",
-      163
+      168
     ],
     [
       "2022",
-      341
+      349
     ],
     [
       "2023",
-      438
+      451
     ],
     [
       "2024",
-      311
+      345
     ],
     [
       "2025",
-      358
+      364
     ],
     [
       "2026",
-      417
+      427
     ]
   ],
   "replay": {
-    "not-applicable": 1283,
-    "unverified": 831,
+    "not-applicable": 1357,
+    "unverified": 833,
     "ran": 48
   }
 }
