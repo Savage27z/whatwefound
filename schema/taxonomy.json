@@ -808,6 +808,236 @@
    "asks": [
     "Is the upgrade authorised by the package's own cap?"
    ]
+  },
+  {
+   "id": "web.idor",
+   "name": "IDOR / BOLA: object reference without ownership check",
+   "grep": [
+    "object id"
+   ],
+   "asks": [
+    "Does the handler check that the caller owns the object it names?"
+   ]
+  },
+  {
+   "id": "web.ssrf",
+   "name": "SSRF: server-side request with attacker-controlled target",
+   "grep": [
+    "url="
+   ],
+   "asks": [
+    "Can the caller steer the destination, scheme, or redirect chain?"
+   ]
+  },
+  {
+   "id": "web.authz-confusion",
+   "name": "Authorization confusion (authZ vs authN, tenant mixup)",
+   "grep": [
+    "role"
+   ],
+   "asks": [
+    "Is the permission check applied to the object, the tenant and the action?"
+   ]
+  },
+  {
+   "id": "web.otp-bypass",
+   "name": "OTP / 2FA verification bypass",
+   "grep": [
+    "otp"
+   ],
+   "asks": [
+    "Does the server verify, or only the client?"
+   ]
+  },
+  {
+   "id": "web.password-reset",
+   "name": "Password reset / recovery flow poisoning",
+   "grep": [
+    "reset"
+   ],
+   "asks": [
+    "Is the token bound to the user and single-use?"
+   ]
+  },
+  {
+   "id": "web.session-fixation",
+   "name": "Session fixation / token lifetime",
+   "grep": [
+    "session"
+   ],
+   "asks": [
+    "Does login rotate the session identifier?"
+   ]
+  },
+  {
+   "id": "web.jwt",
+   "name": "JWT handling (alg, kid, claim confusion)",
+   "grep": [
+    "jwt"
+   ],
+   "asks": [
+    "Is the algorithm pinned and the signature verified server-side?"
+   ]
+  },
+  {
+   "id": "web.oauth",
+   "name": "OAuth/OIDC redirect and state handling",
+   "grep": [
+    "redirect_uri"
+   ],
+   "asks": [
+    "Is redirect_uri exact-matched and state/PKCE enforced?"
+   ]
+  },
+  {
+   "id": "web.graphql",
+   "name": "GraphQL authorization and batching",
+   "grep": [
+    "__schema"
+   ],
+   "asks": [
+    "Is every field authorized, and is batching rate-limited?"
+   ]
+  },
+  {
+   "id": "web.cache-poisoning",
+   "name": "Web cache poisoning/deception",
+   "grep": [
+    "X-Forwarded"
+   ],
+   "asks": [
+    "Does an unkeyed input reach the cached response?"
+   ]
+  },
+  {
+   "id": "web.crlf-header-injection",
+   "name": "CRLF / header injection",
+   "grep": [
+    "%0d%0a"
+   ],
+   "asks": [
+    "Does user input reach a header or cookie value?"
+   ]
+  },
+  {
+   "id": "web.host-header-injection",
+   "name": "Host header injection",
+   "grep": [
+    "X-Forwarded-Host"
+   ],
+   "asks": [
+    "Is the host trusted for links, redirects or reset emails?"
+   ]
+  },
+  {
+   "id": "web.request-smuggling",
+   "name": "HTTP request smuggling / desync",
+   "grep": [
+    "Transfer-Encoding"
+   ],
+   "asks": [
+    "Do front-end and back-end agree on message framing?"
+   ]
+  },
+  {
+   "id": "web.path-traversal",
+   "name": "Path traversal / arbitrary file read",
+   "grep": [
+    "../"
+   ],
+   "asks": [
+    "Is the resolved path contained within the intended root?"
+   ]
+  },
+  {
+   "id": "web.file-upload",
+   "name": "File upload restriction bypass",
+   "grep": [
+    "Content-Type"
+   ],
+   "asks": [
+    "Is the type validated server-side and served safely?"
+   ]
+  },
+  {
+   "id": "web.ssti",
+   "name": "Server-side template injection",
+   "grep": [
+    "{{"
+   ],
+   "asks": [
+    "Is user input rendered as a template?"
+   ]
+  },
+  {
+   "id": "web.deserialization",
+   "name": "Insecure deserialization",
+   "grep": [
+    "unserialize"
+   ],
+   "asks": [
+    "Can attacker data reach a deserializer with gadgets?"
+   ]
+  },
+  {
+   "id": "web.subdomain-takeover",
+   "name": "Subdomain takeover",
+   "grep": [
+    "CNAME"
+   ],
+   "asks": [
+    "Does a dangling DNS record point at a claimable resource?"
+   ]
+  },
+  {
+   "id": "web.cloud-storage-exposure",
+   "name": "Cloud storage / bucket exposure",
+   "grep": [
+    "s3.amazonaws.com"
+   ],
+   "asks": [
+    "Is the bucket listable or writable?"
+   ]
+  },
+  {
+   "id": "web.leaked-credentials",
+   "name": "Leaked secrets in JS, config or repos",
+   "grep": [
+    "apiKey"
+   ],
+   "asks": [
+    "Are secrets shipped to the client or committed?"
+   ]
+  },
+  {
+   "id": "web.mass-assignment",
+   "name": "Mass assignment / over-posting",
+   "grep": [
+    "role"
+   ],
+   "asks": [
+    "Can a client set fields it should not?"
+   ]
+  },
+  {
+   "id": "web.business-logic",
+   "name": "Business-logic abuse (coupons, refunds, quantity, state)",
+   "grep": [
+    "quantity"
+   ],
+   "asks": [
+    "Does the server re-validate the economic constraints?"
+   ]
+  },
+  {
+   "id": "web.race-condition",
+   "name": "Race condition / TOCTOU on server state",
+   "grep": [
+    "limit"
+   ],
+   "asks": [
+    "Can two concurrent requests both pass the check?"
+   ]
   }
  ]
 }

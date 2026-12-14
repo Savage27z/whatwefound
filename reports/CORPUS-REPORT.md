@@ -10,16 +10,16 @@
 | class | records | tracked loss |
 |---|---:|---:|
 | `logic.self-reference` | 7 | $48,008,532,000 |
-| `infra.key-compromise` | 76 | $11,478,280,000 |
+| `infra.key-compromise` | 72 | $11,478,280,000 |
 | `design.liquidity-crisis` | 12 | $10,200,000,000 |
 | `design.incentive-mismatch` | 32 | $10,161,019,362 |
 | `crypto.weak-randomness` | 13 | $3,792,571,470 |
-| `infra.supply-chain` | 41 | $2,316,630,000 |
+| `infra.supply-chain` | 32 | $2,316,630,000 |
 | `bridge.validator-compromise` | 15 | $1,721,468,000 |
 | `logic.bad-debt` | 6 | $1,651,600,000 |
 | `bridge.mint-authorization` | 16 | $1,135,920,000 |
 | `bridge.message-spoofing` | 16 | $1,003,908,000 |
-| `access.role-bypass` | 57 | $794,045,869 |
+| `access.role-bypass` | 44 | $794,045,869 |
 | `access.delegatecall-injection` | 8 | $643,322,004 |
 | `oracle.spot-reserve-manipulation` | 101 | $630,630,302 |
 | `crypto.merkle-forgery` | 8 | $571,060,000 |
@@ -33,12 +33,12 @@
 | `logic.integer-overflow` | 29 | $305,703,000 |
 | `reentrancy.cei-violation` | 21 | $237,545,700 |
 | `logic.liquidation-logic` | 24 | $224,308,000 |
-| `access.missing-modifier` | 158 | $219,102,587 |
+| `access.missing-modifier` | 141 | $219,102,587 |
 | `oracle.stale-price` | 46 | $188,148,555 |
 | `logic.reward-debt-mismatch` | 50 | $162,463,868 |
 | `logic.unchecked-return` | 16 | $157,734,355 |
 | `reentrancy.cross-function` | 25 | $150,359,259 |
-| `access.owner-takeover` | 18 | $142,278,600 |
+| `access.owner-takeover` | 15 | $142,278,600 |
 
 ## By chain
 
@@ -92,7 +92,7 @@
 
 ## Thin classes (fewer than 3 records)
 
-`solana.cpi-signer`, `substrate.weight-fee`, `move.arithmetic`, `move.visibility`, `move.hot-potato`, `move.upgrade-cap`
+`solana.cpi-signer`, `substrate.weight-fee`, `move.arithmetic`, `move.visibility`, `move.hot-potato`, `move.upgrade-cap`, `web.oauth`, `web.file-upload`, `web.ssti`, `web.mass-assignment`
 
 ## Most expensive single records
 
