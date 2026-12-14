@@ -95,3 +95,57 @@ verifier --localize                 -> poe 3, localized to price()
 verifier --target <safe twin>       -> poe 0, not-reproduced
 cli init/plan/next/verify/report    -> 6 goals, 36 intents, 1 POE 4 finding, 5 unclosed goals
 ```
+
+---
+
+## The worker: how the loop runs without a person in it
+
+`engine/worker.py` is the missing piece between planning and reporting. It takes the open intents,
+hands one at a time to **whatever brain you give it**, and then does the only thing that matters — it
+verifies the answer before a finding is allowed to exist.
+
+The brain is any command that reads a prompt on stdin and prints JSON:
+
+```bash
+python3 engine/worker.py --task vault-01 --cmd 'my-agent.sh' --max 5
+python3 engine/worker.py --task vault-01 --cmd 'llm --model x --prompt-file {prompt}'
+```
+
+The engine contains no model on purpose. Wire it to an agent, a CLI model, or an ARTEX worker and the
+verification gate comes for free.
+
+### What it accepts, and what it throws away
+
+The worker either writes a test that fails because the exploit works, or says it could not. Three
+outcomes, demonstrated end to end with the mock workers in `examples/mock-workers/`:
+
+```
+$ engine/worker.py --cmd 'sh examples/mock-workers/refuter.sh' --max 1
+[oracle.stale-price] refuted: the market reads one feed and both legs use the same price...
+
+$ engine/worker.py --cmd 'sh examples/mock-workers/bluffer.sh' --max 1
+[oracle.stale-price] localized POE 3
+accepted 0, killed 1
+
+$ engine/worker.py --cmd 'sh examples/mock-workers/claimant.sh' --max 1
+[oracle.decimal-mismatch] attributed POE 4
+accepted 1, killed 0
+```
+
+The middle line is the important one. The bluffer described a plausible bug, and the engine found a
+real defect in the gap it pointed at — but could not attribute it to the class claimed, so it was
+killed rather than forwarded. **A killed claim costs one verification run, not a submission and not a
+reputation.** That is the whole reason the loop is worth automating: the expensive failure in a bounty
+is not the bug you missed, it is the wrong bug you sent.
+
+Then:
+
+```
+POE 4 [REPORTABLE]      oracle.decimal-mismatch: price() hardcodes 1e10 against an 18-decimal feed
+POE 3 [not attributable] oracle.stale-price: price ignores updatedAt
+
+NOT ASSESSED - no probe produced a conclusion (2): oracle.decimal-mismatch, oracle.cross-market-price
+```
+
+The last block is the honesty rule doing its job: two goals produced no conclusion, and they are printed
+as holes rather than omitted. A run that leaves half its goals untouched has measured nothing.
