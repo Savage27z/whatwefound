@@ -94,3 +94,19 @@ To produce a real baseline: run a solver over all 40 cases (corpus hidden),
 collect one findings JSON per case, and score with `score.py`. Do it twice — once
 with `records.jsonl` available to the solver and once without — and compare
 recall/precision/fpr.
+
+## Verified from a fresh clone (2026-12-14)
+
+The benchmark was cloned from the public remote into an empty directory and run with no network
+(`forge test --offline`), to prove that what is published is what runs:
+
+```
+$ git clone https://git.capy.ai/Savage27z/whatwefound.git /tmp/clonetest
+$ cd /tmp/clonetest/bench/vulnerable/defi-2016-06-dao-reentrancy && forge test --offline
+[FAIL: attacker extracted protocol funds via reentrancy: 1000000000000000000 != 0] test_AttackBlocked()
+$ cd /tmp/clonetest/bench/safe/defi-2016-06-dao-reentrancy-patched && forge test --offline
+Suite result: ok. 1 passed; 0 failed; 0 skipped
+```
+
+Vendored `forge-std` is tracked as ordinary files, not a submodule, so no `forge install` step and no
+network are required.
