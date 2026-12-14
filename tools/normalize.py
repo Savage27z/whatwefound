@@ -38,7 +38,12 @@ CLASS_ALIAS = {
     "design.economic": "design.incentive-mismatch",
     "solana.pda": "solana.pda-collision",
     "solana.type-cosplay": "solana.type-cosplay",
+    "logic.arbitrary-call": "access.delegatecall-injection",
+    "logic.msg-sender-spoofing": "access.missing-modifier",
+    "logic.unchecked-call": "logic.unchecked-return",
+    "oracle.price-manipulation": "oracle.spot-reserve-manipulation",
 }
+KIND_ALIAS = {"incident-family": "incident", "family": "incident", "audit": "finding", "contest": "finding"}
 
 
 def norm(r):
@@ -67,6 +72,9 @@ def norm(r):
     r["secondary_classes"] = sorted(set(sec))
     if drop:
         r["tags"] = sorted(set((r.get("tags") or []) + [d for d in drop]))
+    if r.get("kind") in KIND_ALIAS:
+        r["tags"] = sorted(set((r.get("tags") or []) + [r["kind"]]))
+        r["kind"] = KIND_ALIAS[r["kind"]]
     r["impact_class"] = sorted(set(r.get("impact_class") or []))
     rep = r.get("replay") or {}
     if isinstance(rep.get("verified"), bool):

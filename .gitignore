@@ -1,0 +1,5 @@
+*.zip
+.DS_Store
+harness/*/cache/
+harness/*/out/
+harness/*/broadcast/

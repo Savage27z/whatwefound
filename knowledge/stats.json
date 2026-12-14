@@ -1,20 +1,20 @@
 {
-  "records": 1375,
-  "incidents": 772,
+  "records": 1464,
+  "incidents": 861,
   "findings": 603,
-  "loss_usd": 105203952125.98001,
+  "loss_usd": 105219630051.01001,
   "by_class": [
     [
       "access.missing-modifier",
-      95
-    ],
-    [
-      "logic.accounting-error",
-      88
+      127
     ],
     [
       "oracle.spot-reserve-manipulation",
-      87
+      102
+    ],
+    [
+      "logic.accounting-error",
+      94
     ],
     [
       "crypto.zk-verifier-bug",
@@ -26,23 +26,23 @@
     ],
     [
       "logic.invariant-broken",
-      46
+      48
     ],
     [
       "logic.reward-debt-mismatch",
-      38
+      45
+    ],
+    [
+      "access.role-bypass",
+      35
+    ],
+    [
+      "logic.state-machine",
+      34
     ],
     [
       "logic.precision-rounding",
       34
-    ],
-    [
-      "access.role-bypass",
-      34
-    ],
-    [
-      "logic.state-machine",
-      33
     ],
     [
       "infra.supply-chain",
@@ -53,23 +53,27 @@
       31
     ],
     [
-      "ai.prompt-injection",
+      "logic.integer-overflow",
       30
     ],
     [
-      "logic.integer-overflow",
-      28
+      "ai.prompt-injection",
+      30
     ],
     [
       "design.incentive-mismatch",
       28
     ],
     [
-      "reentrancy.cross-function",
-      25
+      "access.unprotected-init",
+      26
     ],
     [
-      "access.unprotected-init",
+      "reentrancy.cross-function",
+      26
+    ],
+    [
+      "access.callback-auth-missing",
       24
     ],
     [
@@ -81,35 +85,35 @@
       22
     ],
     [
+      "logic.fee-on-transfer",
+      21
+    ],
+    [
       "logic.missing-slippage",
       21
     ],
     [
-      "logic.fee-on-transfer",
-      20
-    ],
-    [
-      "access.callback-auth-missing",
-      20
-    ],
-    [
       "oracle.stale-price",
-      19
+      20
+    ],
+    [
+      "logic.share-price-manipulation",
+      20
     ],
     [
       "oracle.inflation-attack",
-      19
+      20
     ],
     [
       "logic.replay-duplicate",
-      18
+      19
     ],
     [
       "logic.liquidation-logic",
       18
     ],
     [
-      "logic.share-price-manipulation",
+      "crypto.sig-verification-skip",
       17
     ],
     [
@@ -121,15 +125,19 @@
       15
     ],
     [
-      "crypto.sig-verification-skip",
+      "access.owner-takeover",
       15
     ],
     [
       "crypto.weak-randomness",
+      14
+    ],
+    [
+      "crypto.domain-separation",
       13
     ],
     [
-      "access.owner-takeover",
+      "logic.collateral-valuation",
       13
     ],
     [
@@ -137,19 +145,15 @@
       13
     ],
     [
-      "crypto.domain-separation",
-      12
-    ],
-    [
-      "logic.collateral-valuation",
-      12
-    ],
-    [
       "access.signature-replay",
       12
     ],
     [
       "infra.multisig-compromise",
+      11
+    ],
+    [
+      "access.delegatecall-injection",
       11
     ],
     [
@@ -177,10 +181,6 @@
       9
     ],
     [
-      "access.delegatecall-injection",
-      9
-    ],
-    [
       "flashloan.capital-amplification",
       9
     ],
@@ -194,6 +194,10 @@
     ],
     [
       "oracle.cross-market-price",
+      9
+    ],
+    [
+      "crypto.merkle-forgery",
       9
     ],
     [
@@ -221,10 +225,6 @@
       8
     ],
     [
-      "crypto.merkle-forgery",
-      8
-    ],
-    [
       "access.upgrade-authorization",
       8
     ],
@@ -237,11 +237,11 @@
       7
     ],
     [
-      "access.permit-frontrun",
-      7
+      "flashloan.governance",
+      6
     ],
     [
-      "flashloan.governance",
+      "access.permit-frontrun",
       6
     ],
     [
@@ -316,11 +316,11 @@
   "by_chain": [
     [
       "ethereum",
-      718
+      747
     ],
     [
       "bsc",
-      199
+      240
     ],
     [
       "off-chain",
@@ -331,12 +331,12 @@
       117
     ],
     [
-      "other",
-      83
+      "arbitrum",
+      87
     ],
     [
-      "arbitrum",
-      80
+      "other",
+      83
     ],
     [
       "bitcoin",
@@ -344,10 +344,14 @@
     ],
     [
       "polygon",
-      44
+      45
     ],
     [
       "optimism",
+      39
+    ],
+    [
+      "base",
       39
     ],
     [
@@ -355,12 +359,8 @@
       30
     ],
     [
-      "base",
-      29
-    ],
-    [
       "avalanche",
-      18
+      20
     ],
     [
       "sui",
@@ -466,7 +466,7 @@
     ],
     [
       "2025",
-      223
+      312
     ],
     [
       "2026",
@@ -475,6 +475,6 @@
   ],
   "replay": {
     "not-applicable": 875,
-    "unverified": 500
+    "unverified": 589
   }
 }
