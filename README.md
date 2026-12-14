@@ -10,6 +10,12 @@ auditor) can do three things with any single record:
 Every record answers the same questions in the same order, so the corpus can be queried, filtered,
 embedded and extended without a human in the loop. **Agents start at [AGENTS.md](AGENTS.md).**
 
+**Current size:** 2,599 records (1,113 incidents, 1,486 findings) covering 103 attack classes
+across 40+ chains, $101.2bn of recorded losses, 95 bounty programs, 77 Semgrep rules, 30 invariant
+suites, 4 runnable Foundry harnesses, and 86 exploits replayed against live forks. Every one of
+those numbers is computed by a tool in `tools/` — see [MANIFEST.md](MANIFEST.md) for the command
+behind each and for the honest list of what is still weak.
+
 ## What's inside
 
 | path | contents |
@@ -22,8 +28,8 @@ embedded and extended without a human in the loop. **Agents start at [AGENTS.md]
 | `detectors/semgrep/` | 77 Semgrep rules across 30 classes |
 | `detectors/invariants/` | 30 Foundry invariant skeletons |
 | `harness/` | 4 verified Foundry invariant-fuzzing projects (lending, ERC-4626, AMM, staking) with deliberate-bug demos |
-| `manual/` | 15 protocol playbooks, 20 attack trees, triage discipline, property-first paragraphs |
-| `intel/` | field notes: hunter feeds, a property-driven audit harness, an OTP-bypass catalogue, a tool reference |
+| `manual/` | 19 documents: 14 protocol playbooks, 20 attack trees, triage discipline, property-first paragraphs, report craft |
+| `intel/` | 6 field-note documents: hunter feeds with stated coverage limits, a property-driven audit harness, an OTP-bypass catalogue, a tool reference |
 | `qa/` | the fact-check layer: report, applied corrections, quarantine, repair log |
 | `reports/` | corpus report and a single-file browsable HTML index |
 | `schema/` | the closed taxonomy and the JSON schema every record satisfies |
