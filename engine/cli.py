@@ -55,7 +55,7 @@ def cmd_plan(a):
     recs = [json.loads(l) for l in open(os.path.join(ROOT, "knowledge/records.jsonl"))]
     pts = {p.strip() for p in (t.get("protocol_type") or "").split(",") if p.strip()}
     chains = {c.strip() for c in (t.get("chain") or "").split(",") if c.strip()}
-    p = hunt.plan(recs, pts, chains, a.top)
+    p = hunt.plan(recs, pts, chains, a.top, task=a.task)
     if not p:
         sys.exit("no corpus records match that protocol type / chain")
     st = db()
@@ -67,7 +67,8 @@ def cmd_plan(a):
     st.close()
     print(f"{len(p['goals'])} goals planned from {p['pool_size']} matching records")
     for g in p["goals"]:
-        print(f"  {g['priority']:>8.2f}  {g['class']}")
+        print(f"  {g['priority']:>8.2f}  {g['class']}"
+          f"{'' if not g.get('affinity') else '  (task match %.2f)' % g['affinity']}")
 
 
 def cmd_next(a):

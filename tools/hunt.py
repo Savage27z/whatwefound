@@ -55,6 +55,43 @@ def score_class(recs, cls, source_only):
     return s
 
 
+STOPWORDS = frozenset((
+    "the", "and", "for", "with", "that", "this", "from", "into", "than", "then", "they",
+    "them", "their", "there", "here", "have", "has", "had", "was", "were", "are", "is",
+    "does", "did", "can", "could", "should", "would", "will", "must", "any", "all", "not",
+    "but", "its", "our", "you", "your", "how", "why", "when", "what", "which", "who",
+    "one", "two", "per", "via", "use", "used", "using", "get", "got", "make", "made",
+))
+
+
+def task_tokens(task):
+    """Words a hunter typed to describe the thesis. Used to steer the ranking."""
+    return {w for w in re.findall(r"[a-z][a-z0-9_]{2,}", (task or "").lower())
+            if w not in STOPWORDS}
+
+
+RECORD_TEXT_FIELDS = ("title", "attack_class", "root_cause", "vulnerable_pattern", "fix")
+
+
+def affinity(recs, toks):
+    """Best share of the task's vocabulary that any precedent for a class also uses.
+
+    A class whose precedents literally describe the thesis should outrank a class that is
+    merely common for this protocol type: the task text is the cheapest relevance signal
+    the hunter gives us, and dropping it made every task on one protocol type plan alike.
+    """
+    if not toks:
+        return 0.0
+    best = 0.0
+    for r in recs:
+        blob = " ".join(str(r.get(k) or "") for k in RECORD_TEXT_FIELDS)
+        blob += " " + " ".join(str(t) for t in (r.get("tags") or []))
+        hit = len(toks & task_tokens(blob)) / len(toks)
+        if hit > best:
+            best = hit
+    return best
+
+
 def relevant(records, protocol_types, chains):
     out = []
     for r in records:
@@ -68,11 +105,25 @@ def relevant(records, protocol_types, chains):
     return out
 
 
-def plan(records, protocol_types, chains, top, source_only=True):
+TASK_MATCH_FLOOR = 0.2
+
+
+def plan(records, protocol_types, chains, top, source_only=True, task=""):
     pool = relevant(records, protocol_types, chains)
     if not pool:
         print("no records match that protocol type / chain combination", file=sys.stderr)
         return None
+    toks = task_tokens(task)
+    # The structural filter is a strong prior but a poor fence: a randomness class that no
+    # maintained record carries on this chain is still the right class for "reveal arrives
+    # before the open". Admit records whose own text matches the thesis strongly, whatever
+    # their protocol type or chain, so the task's words can reach the classes they name.
+    seen = {r["id"] for r in pool}
+    for r in records:
+        if r["id"] in seen or affinity([r], toks) < TASK_MATCH_FLOOR:
+            continue
+        pool.append(r)
+        seen.add(r["id"])
     by_class = {}
     for r in pool:
         by_class.setdefault(r["attack_class"], []).append(r)
@@ -91,7 +142,9 @@ def plan(records, protocol_types, chains, top, source_only=True):
             intents.append({"kind": "question", "probe": q, "establishes": "precondition confirmed"})
         goals.append({
             "class": cls,
-            "priority": round(score_class(recs, cls, source_only), 2),
+            "priority": round(score_class(recs, cls, source_only)
+                              * (1.0 + 4.0 * affinity(recs, toks)), 2),
+            "affinity": round(affinity(recs, toks), 2),
             "precedents": [r["id"] for r in recs[:5]],
             "occurrences": len(recs),
             "worst_loss_usd": best.get("loss_usd"),
@@ -181,6 +234,8 @@ def main():
     ap.add_argument("--top", type=int, default=12)
     ap.add_argument("--out", default="hunt")
     ap.add_argument("--corpus", default=os.path.join(ROOT, "knowledge/records.jsonl"))
+    ap.add_argument("--task", default="",
+                    help="the thesis in words; its vocabulary steers which classes rank first")
     ap.add_argument("--record", dest="verdicts")
     args = ap.parse_args()
 
@@ -194,7 +249,7 @@ def main():
     records = load_records(args.corpus)
     pts = {p.strip() for p in args.protocol_type.split(",") if p.strip()}
     chains = {c.strip() for c in args.chain.split(",") if c.strip()}
-    plan_obj = plan(records, pts, chains, args.top)
+    plan_obj = plan(records, pts, chains, args.top, task=args.task)
     if not plan_obj:
         sys.exit(1)
     plan_obj["target"] = os.path.abspath(args.target)
