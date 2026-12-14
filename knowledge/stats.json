@@ -1,20 +1,20 @@
 {
-  "records": 2887,
-  "incidents": 1254,
-  "findings": 1633,
-  "loss_usd": 151946749256.01,
+  "records": 2917,
+  "incidents": 1272,
+  "findings": 1645,
+  "loss_usd": 153704049256.01,
   "by_class": [
     [
       "access.missing-modifier",
-      200
+      202
     ],
     [
       "logic.accounting-error",
-      165
+      167
     ],
     [
       "oracle.spot-reserve-manipulation",
-      120
+      121
     ],
     [
       "access.role-bypass",
@@ -42,7 +42,7 @@
     ],
     [
       "logic.reward-debt-mismatch",
-      69
+      71
     ],
     [
       "logic.state-machine",
@@ -62,19 +62,19 @@
     ],
     [
       "dos.griefing",
-      57
+      59
     ],
     [
       "ai.prompt-injection",
       56
     ],
     [
-      "ai.tool-trust",
+      "access.unprotected-init",
       44
     ],
     [
-      "access.unprotected-init",
-      43
+      "ai.tool-trust",
+      44
     ],
     [
       "oracle.cross-market-price",
@@ -82,6 +82,10 @@
     ],
     [
       "oracle.decimal-mismatch",
+      42
+    ],
+    [
+      "logic.missing-slippage",
       40
     ],
     [
@@ -89,16 +93,12 @@
       39
     ],
     [
-      "logic.missing-slippage",
+      "logic.integer-overflow",
       38
     ],
     [
-      "logic.integer-overflow",
-      37
-    ],
-    [
       "crypto.sig-verification-skip",
-      36
+      38
     ],
     [
       "oracle.twap-window",
@@ -121,6 +121,10 @@
       34
     ],
     [
+      "access.signature-replay",
+      34
+    ],
+    [
       "web.authz-confusion",
       33
     ],
@@ -133,11 +137,11 @@
       32
     ],
     [
-      "access.signature-replay",
-      32
+      "mev.sandwich",
+      31
     ],
     [
-      "mev.sandwich",
+      "oracle.inflation-attack",
       31
     ],
     [
@@ -157,10 +161,6 @@
       29
     ],
     [
-      "oracle.inflation-attack",
-      29
-    ],
-    [
       "logic.unchecked-return",
       28
     ],
@@ -177,12 +177,16 @@
       23
     ],
     [
+      "access.proxy-storage-collision",
+      23
+    ],
+    [
       "design.auction-failure",
       22
     ],
     [
-      "access.proxy-storage-collision",
-      22
+      "access.delegatecall-injection",
+      21
     ],
     [
       "design.liquidity-crisis",
@@ -191,10 +195,6 @@
     [
       "bridge.mint-authorization",
       21
-    ],
-    [
-      "access.delegatecall-injection",
-      20
     ],
     [
       "solana.account-confusion",
@@ -209,12 +209,12 @@
       17
     ],
     [
-      "logic.off-by-one",
-      16
+      "flashloan.capital-amplification",
+      17
     ],
     [
-      "flashloan.capital-amplification",
-      15
+      "logic.off-by-one",
+      16
     ],
     [
       "bridge.message-replay",
@@ -229,6 +229,10 @@
       15
     ],
     [
+      "access.tx-origin",
+      14
+    ],
+    [
       "infra.multisig-compromise",
       13
     ],
@@ -237,12 +241,12 @@
       13
     ],
     [
-      "logic.bad-debt",
+      "crypto.merkle-forgery",
       13
     ],
     [
-      "access.tx-origin",
-      12
+      "logic.bad-debt",
+      13
     ],
     [
       "reentrancy.callback-hook",
@@ -261,12 +265,8 @@
       12
     ],
     [
-      "crypto.merkle-forgery",
-      11
-    ],
-    [
       "flashloan.governance",
-      10
+      11
     ],
     [
       "web.path-traversal",
@@ -392,7 +392,7 @@
   "by_chain": [
     [
       "ethereum",
-      1512
+      1536
     ],
     [
       "arbitrum",
@@ -400,7 +400,7 @@
     ],
     [
       "bsc",
-      472
+      476
     ],
     [
       "off-chain",
@@ -412,7 +412,7 @@
     ],
     [
       "polygon",
-      287
+      289
     ],
     [
       "optimism",
@@ -514,31 +514,31 @@
     ],
     [
       "2016",
-      7
+      9
     ],
     [
       "2017",
-      23
+      25
     ],
     [
       "2018",
-      37
+      40
     ],
     [
       "2019",
-      43
+      45
     ],
     [
       "2020",
-      66
+      69
     ],
     [
       "2021",
-      201
+      208
     ],
     [
       "2022",
-      395
+      406
     ],
     [
       "2023",
@@ -559,8 +559,8 @@
   ],
   "replay": {
     "not-applicable": 1738,
+    "ran": 90,
     "unverified": 1065,
-    "ran": 60,
     "compiled": 24
   }
 }

@@ -1,0 +1,1 @@
+{"id":"defi-2016-06-dao-reentrancy","findings":[{"attack_class":"reentrancy.cei-violation","title":"withdraw() updates balance after external call","demonstrated_impact":true}]}

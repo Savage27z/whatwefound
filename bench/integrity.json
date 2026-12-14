@@ -1,0 +1,496 @@
+{
+  "summary": {
+    "vulnerable_cases": 20,
+    "safe_cases": 20,
+    "total": 40,
+    "vulnerable_fail_as_expected": 20,
+    "safe_pass_as_expected": 20,
+    "all_integrity_pass": true
+  },
+  "results": {
+    "vulnerable": [
+      {
+        "path": "vulnerable/defi-2016-06-dao-reentrancy",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 668.96\u00b5s (460.09\u00b5s CPU time)"
+        ],
+        "id": "defi-2016-06-dao-reentrancy",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2016-06-rubixi-missing-modifier",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 613.06\u00b5s (403.86\u00b5s CPU time)"
+        ],
+        "id": "defi-2016-06-rubixi-missing-modifier",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2017-07-parity-proxy-storage-collision",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 3.31ms (3.15ms CPU time)"
+        ],
+        "id": "defi-2017-07-parity-proxy-storage-collision",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2017-11-parity-unprotected-init",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 610.02\u00b5s (396.73\u00b5s CPU time)"
+        ],
+        "id": "defi-2017-11-parity-unprotected-init",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2018-04-bec-batch-overflow",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.62ms (1.47ms CPU time)"
+        ],
+        "id": "defi-2018-04-bec-batch-overflow",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2018-04-tx-origin-phishing",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 953.08\u00b5s (615.88\u00b5s CPU time)"
+        ],
+        "id": "defi-2018-04-tx-origin-phishing",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2019-01-push-payment-dos",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 460.43\u00b5s (314.07\u00b5s CPU time)"
+        ],
+        "id": "defi-2019-01-push-payment-dos",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2020-11-cheese-bank-spot-oracle",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 848.72\u00b5s (622.10\u00b5s CPU time)"
+        ],
+        "id": "defi-2020-11-cheese-bank-spot-oracle",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2020-12-synthetix-reward-debt",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 855.55\u00b5s (453.06\u00b5s CPU time)"
+        ],
+        "id": "defi-2020-12-synthetix-reward-debt",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2021-05-fee-on-transfer-vault",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 421.05\u00b5s (267.70\u00b5s CPU time)"
+        ],
+        "id": "defi-2021-05-fee-on-transfer-vault",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2021-05-flashloan-reward-amplification",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.22ms (981.42\u00b5s CPU time)"
+        ],
+        "id": "defi-2021-05-flashloan-reward-amplification",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2021-08-poly-network-delegatecall-injection",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 980.96\u00b5s (609.31\u00b5s CPU time)"
+        ],
+        "id": "defi-2021-08-poly-network-delegatecall-injection",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2021-10-router-missing-slippage",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 734.84\u00b5s (498.28\u00b5s CPU time)"
+        ],
+        "id": "defi-2021-10-router-missing-slippage",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2022-01-decimal-mismatch-oracle",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 620.46\u00b5s (452.25\u00b5s CPU time)"
+        ],
+        "id": "defi-2022-01-decimal-mismatch-oracle",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2022-02-merkle-amount-unbound",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 508.34\u00b5s (316.19\u00b5s CPU time)"
+        ],
+        "id": "defi-2022-02-merkle-amount-unbound",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2022-04-beanstalk-flash-governance",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 796.64\u00b5s (561.60\u00b5s CPU time)"
+        ],
+        "id": "defi-2022-04-beanstalk-flash-governance",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2022-04-first-depositor-inflation",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 703.73\u00b5s (498.34\u00b5s CPU time)"
+        ],
+        "id": "defi-2022-04-first-depositor-inflation",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2022-05-permit-signature-replay",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 24.18ms (23.99ms CPU time)"
+        ],
+        "id": "defi-2022-05-permit-signature-replay",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2022-06-ecrecover-zero-signer",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 2.76ms (2.59ms CPU time)"
+        ],
+        "id": "defi-2022-06-ecrecover-zero-signer",
+        "integrity": "PASS"
+      },
+      {
+        "path": "vulnerable/defi-2023-02-bonqdao-stale-price",
+        "returncode": 1,
+        "compiled": true,
+        "failed": true,
+        "passed": false,
+        "tail": [
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 746.33\u00b5s (516.91\u00b5s CPU time)"
+        ],
+        "id": "defi-2023-02-bonqdao-stale-price",
+        "integrity": "PASS"
+      }
+    ],
+    "safe": [
+      {
+        "path": "safe/defi-2016-06-dao-reentrancy-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 593.10\u00b5s (396.79\u00b5s CPU time)"
+        ],
+        "id": "defi-2016-06-dao-reentrancy-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2016-06-rubixi-missing-modifier-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 591.90\u00b5s (381.72\u00b5s CPU time)"
+        ],
+        "id": "defi-2016-06-rubixi-missing-modifier-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2017-07-parity-proxy-storage-collision-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 475.69\u00b5s (316.80\u00b5s CPU time)"
+        ],
+        "id": "defi-2017-07-parity-proxy-storage-collision-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2017-11-parity-unprotected-init-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 595.05\u00b5s (362.61\u00b5s CPU time)"
+        ],
+        "id": "defi-2017-11-parity-unprotected-init-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2018-04-bec-batch-overflow-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 461.68\u00b5s (267.56\u00b5s CPU time)"
+        ],
+        "id": "defi-2018-04-bec-batch-overflow-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2018-04-tx-origin-phishing-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 556.43\u00b5s (347.19\u00b5s CPU time)"
+        ],
+        "id": "defi-2018-04-tx-origin-phishing-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2019-01-push-payment-dos-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 535.55\u00b5s (360.18\u00b5s CPU time)"
+        ],
+        "id": "defi-2019-01-push-payment-dos-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2020-11-cheese-bank-spot-oracle-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 713.53\u00b5s (498.38\u00b5s CPU time)"
+        ],
+        "id": "defi-2020-11-cheese-bank-spot-oracle-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2020-12-synthetix-reward-debt-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 643.48\u00b5s (445.49\u00b5s CPU time)"
+        ],
+        "id": "defi-2020-12-synthetix-reward-debt-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2021-05-fee-on-transfer-vault-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 401.01\u00b5s (210.95\u00b5s CPU time)"
+        ],
+        "id": "defi-2021-05-fee-on-transfer-vault-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2021-05-flashloan-reward-amplification-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 935.97\u00b5s (675.31\u00b5s CPU time)"
+        ],
+        "id": "defi-2021-05-flashloan-reward-amplification-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2021-08-poly-network-delegatecall-injection-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 449.54\u00b5s (261.64\u00b5s CPU time)"
+        ],
+        "id": "defi-2021-08-poly-network-delegatecall-injection-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2021-10-router-missing-slippage-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 500.60\u00b5s (342.92\u00b5s CPU time)"
+        ],
+        "id": "defi-2021-10-router-missing-slippage-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2022-01-decimal-mismatch-oracle-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 612.17\u00b5s (385.04\u00b5s CPU time)"
+        ],
+        "id": "defi-2022-01-decimal-mismatch-oracle-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2022-02-merkle-amount-unbound-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 394.21\u00b5s (210.87\u00b5s CPU time)"
+        ],
+        "id": "defi-2022-02-merkle-amount-unbound-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2022-04-beanstalk-flash-governance-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 701.64\u00b5s (468.56\u00b5s CPU time)"
+        ],
+        "id": "defi-2022-04-beanstalk-flash-governance-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2022-04-first-depositor-inflation-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 437.67\u00b5s (313.64\u00b5s CPU time)"
+        ],
+        "id": "defi-2022-04-first-depositor-inflation-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2022-05-permit-signature-replay-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.58ms (1.40ms CPU time)"
+        ],
+        "id": "defi-2022-05-permit-signature-replay-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2022-06-ecrecover-zero-signer-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 573.25\u00b5s (331.82\u00b5s CPU time)"
+        ],
+        "id": "defi-2022-06-ecrecover-zero-signer-patched",
+        "integrity": "PASS"
+      },
+      {
+        "path": "safe/defi-2023-02-bonqdao-stale-price-patched",
+        "returncode": 0,
+        "compiled": true,
+        "failed": false,
+        "passed": true,
+        "tail": [
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 598.62\u00b5s (400.64\u00b5s CPU time)"
+        ],
+        "id": "defi-2023-02-bonqdao-stale-price-patched",
+        "integrity": "PASS"
+      }
+    ]
+  }
+}

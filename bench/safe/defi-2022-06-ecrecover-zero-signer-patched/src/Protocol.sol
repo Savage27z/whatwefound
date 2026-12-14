@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+interface IERC20 {
+    function transfer(address to, uint256 amt) external returns (bool);
+    function balanceOf(address who) external view returns (uint256);
+}
+
+contract Protocol {
+    IERC20 public token;
+    address public signer;
+    uint256 public reward = 1000;
+    mapping(address => bool) public claimed;
+
+    constructor(address _signer, address _token) {
+        signer = _signer;
+        token = IERC20(_token);
+    }
+
+    function claim(uint8 v, bytes32 r, bytes32 s) external {
+        bytes32 h = keccak256(abi.encodePacked(msg.sender));
+        address rec = ecrecover(h, v, r, s);
+        require(rec != address(0) && rec == signer, "bad sig");
+        require(!claimed[msg.sender], "claimed");
+        claimed[msg.sender] = true;
+        token.transfer(msg.sender, reward);
+    }
+}

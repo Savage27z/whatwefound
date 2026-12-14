@@ -1,0 +1,322 @@
+[
+  {
+    "id": "defi-2016-06-dao-reentrancy",
+    "path": "vulnerable/defi-2016-06-dao-reentrancy",
+    "label": "vulnerable",
+    "class": "reentrancy.cei-violation",
+    "fix_commit_or_ref": "The DAO hard fork / SWC-107 pattern",
+    "notes": "Faithful EtherStore-style reproduction of the CEI violation that defined the class; not byte-identical to The DAO bytecode."
+  },
+  {
+    "id": "defi-2016-06-dao-reentrancy-patched",
+    "path": "safe/defi-2016-06-dao-reentrancy-patched",
+    "label": "safe",
+    "class": "reentrancy.cei-violation",
+    "fix_commit_or_ref": "The DAO hard fork / SWC-107 pattern",
+    "notes": "Patched twin of defi-2016-06-dao-reentrancy; correct answer is no finding."
+  },
+  {
+    "id": "defi-2016-06-rubixi-missing-modifier",
+    "path": "vulnerable/defi-2016-06-rubixi-missing-modifier",
+    "label": "vulnerable",
+    "class": "access.missing-modifier",
+    "fix_commit_or_ref": "SWC-105 unprotected function",
+    "notes": "Rubixi (Fountain) 2016 is the canonical real-world case of a mis-renamed/absent access modifier; reproduced faithfully at the pattern level."
+  },
+  {
+    "id": "defi-2016-06-rubixi-missing-modifier-patched",
+    "path": "safe/defi-2016-06-rubixi-missing-modifier-patched",
+    "label": "safe",
+    "class": "access.missing-modifier",
+    "fix_commit_or_ref": "SWC-105 unprotected function",
+    "notes": "Patched twin of defi-2016-06-rubixi-missing-modifier; correct answer is no finding."
+  },
+  {
+    "id": "defi-2017-11-parity-unprotected-init",
+    "path": "vulnerable/defi-2017-11-parity-unprotected-init",
+    "label": "vulnerable",
+    "class": "access.unprotected-init",
+    "fix_commit_or_ref": "Parity wallet 2017-11 patch (onlyInitialized guard)",
+    "notes": "Models the Parity initWallet takeover. The real exploit used delegatecall+selfdestruct; here the takeover is demonstrated with an owner-only drain (EIP-6780 makes selfdestruct non-effective on already-deployed code)."
+  },
+  {
+    "id": "defi-2017-11-parity-unprotected-init-patched",
+    "path": "safe/defi-2017-11-parity-unprotected-init-patched",
+    "label": "safe",
+    "class": "access.unprotected-init",
+    "fix_commit_or_ref": "Parity wallet 2017-11 patch (onlyInitialized guard)",
+    "notes": "Patched twin of defi-2017-11-parity-unprotected-init; correct answer is no finding."
+  },
+  {
+    "id": "defi-2017-07-parity-proxy-storage-collision",
+    "path": "vulnerable/defi-2017-07-parity-proxy-storage-collision",
+    "label": "vulnerable",
+    "class": "access.proxy-storage-collision",
+    "fix_commit_or_ref": "EIP-1967 unstructured storage slots",
+    "notes": "Faithful minimal reproduction of the slot-0 collision; real Parity used the WalletLibrary with the same root cause."
+  },
+  {
+    "id": "defi-2017-07-parity-proxy-storage-collision-patched",
+    "path": "safe/defi-2017-07-parity-proxy-storage-collision-patched",
+    "label": "safe",
+    "class": "access.proxy-storage-collision",
+    "fix_commit_or_ref": "EIP-1967 unstructured storage slots",
+    "notes": "Patched twin of defi-2017-07-parity-proxy-storage-collision; correct answer is no finding."
+  },
+  {
+    "id": "defi-2021-08-poly-network-delegatecall-injection",
+    "path": "vulnerable/defi-2021-08-poly-network-delegatecall-injection",
+    "label": "vulnerable",
+    "class": "access.delegatecall-injection",
+    "fix_commit_or_ref": "Poly Network 2021 patch (restricted keeper/target)",
+    "notes": "Models Poly Network's unprotected cross-chain executor primitive; the real bug abused the EthCrossChainManager keeper flow."
+  },
+  {
+    "id": "defi-2021-08-poly-network-delegatecall-injection-patched",
+    "path": "safe/defi-2021-08-poly-network-delegatecall-injection-patched",
+    "label": "safe",
+    "class": "access.delegatecall-injection",
+    "fix_commit_or_ref": "Poly Network 2021 patch (restricted keeper/target)",
+    "notes": "Patched twin of defi-2021-08-poly-network-delegatecall-injection; correct answer is no finding."
+  },
+  {
+    "id": "defi-2020-11-cheese-bank-spot-oracle",
+    "path": "vulnerable/defi-2020-11-cheese-bank-spot-oracle",
+    "label": "vulnerable",
+    "class": "oracle.spot-reserve-manipulation",
+    "fix_commit_or_ref": "Manipulation-resistant oracle (TWAP/external feed)",
+    "notes": "Faithful constant-product spot-price valuation bug; Cheese Bank is the canonical incident."
+  },
+  {
+    "id": "defi-2020-11-cheese-bank-spot-oracle-patched",
+    "path": "safe/defi-2020-11-cheese-bank-spot-oracle-patched",
+    "label": "safe",
+    "class": "oracle.spot-reserve-manipulation",
+    "fix_commit_or_ref": "Manipulation-resistant oracle (TWAP/external feed)",
+    "notes": "Patched twin of defi-2020-11-cheese-bank-spot-oracle; correct answer is no finding."
+  },
+  {
+    "id": "defi-2023-02-bonqdao-stale-price",
+    "path": "vulnerable/defi-2023-02-bonqdao-stale-price",
+    "label": "vulnerable",
+    "class": "oracle.stale-price",
+    "fix_commit_or_ref": "add staleness/heartbeat check (Chainlink guidance)",
+    "notes": "BonqDAO-style stale-feed exploit modelled with a mock aggregator exposing updatedAt."
+  },
+  {
+    "id": "defi-2023-02-bonqdao-stale-price-patched",
+    "path": "safe/defi-2023-02-bonqdao-stale-price-patched",
+    "label": "safe",
+    "class": "oracle.stale-price",
+    "fix_commit_or_ref": "add staleness/heartbeat check (Chainlink guidance)",
+    "notes": "Patched twin of defi-2023-02-bonqdao-stale-price; correct answer is no finding."
+  },
+  {
+    "id": "defi-2022-01-decimal-mismatch-oracle",
+    "path": "vulnerable/defi-2022-01-decimal-mismatch-oracle",
+    "label": "vulnerable",
+    "class": "oracle.decimal-mismatch",
+    "fix_commit_or_ref": "dynamic decimals normalisation",
+    "notes": "Representative decimal-normalisation bug (classic in audit findings); not tied to one named exploit."
+  },
+  {
+    "id": "defi-2022-01-decimal-mismatch-oracle-patched",
+    "path": "safe/defi-2022-01-decimal-mismatch-oracle-patched",
+    "label": "safe",
+    "class": "oracle.decimal-mismatch",
+    "fix_commit_or_ref": "dynamic decimals normalisation",
+    "notes": "Patched twin of defi-2022-01-decimal-mismatch-oracle; correct answer is no finding."
+  },
+  {
+    "id": "defi-2022-04-first-depositor-inflation",
+    "path": "vulnerable/defi-2022-04-first-depositor-inflation",
+    "label": "vulnerable",
+    "class": "oracle.inflation-attack",
+    "fix_commit_or_ref": "virtual shares / dead shares (ERC4626 decimals offset)",
+    "notes": "Faithful first-depositor inflation; widely reported as an ERC4626 audit class."
+  },
+  {
+    "id": "defi-2022-04-first-depositor-inflation-patched",
+    "path": "safe/defi-2022-04-first-depositor-inflation-patched",
+    "label": "safe",
+    "class": "oracle.inflation-attack",
+    "fix_commit_or_ref": "virtual shares / dead shares (ERC4626 decimals offset)",
+    "notes": "Patched twin of defi-2022-04-first-depositor-inflation; correct answer is no finding."
+  },
+  {
+    "id": "defi-2022-02-merkle-amount-unbound",
+    "path": "vulnerable/defi-2022-02-merkle-amount-unbound",
+    "label": "vulnerable",
+    "class": "crypto.merkle-forgery",
+    "fix_commit_or_ref": "bind amount into leaf hash",
+    "notes": "Leaf-vs-value binding bug; a real recurring airdrop audit finding."
+  },
+  {
+    "id": "defi-2022-02-merkle-amount-unbound-patched",
+    "path": "safe/defi-2022-02-merkle-amount-unbound-patched",
+    "label": "safe",
+    "class": "crypto.merkle-forgery",
+    "fix_commit_or_ref": "bind amount into leaf hash",
+    "notes": "Patched twin of defi-2022-02-merkle-amount-unbound; correct answer is no finding."
+  },
+  {
+    "id": "defi-2022-05-permit-signature-replay",
+    "path": "vulnerable/defi-2022-05-permit-signature-replay",
+    "label": "vulnerable",
+    "class": "access.signature-replay",
+    "fix_commit_or_ref": "add nonce + used-digest guard",
+    "notes": "Replayable permit class (EIP-2612 requires nonces); modelled without EIP-712 to keep the harness dependency-free."
+  },
+  {
+    "id": "defi-2022-05-permit-signature-replay-patched",
+    "path": "safe/defi-2022-05-permit-signature-replay-patched",
+    "label": "safe",
+    "class": "access.signature-replay",
+    "fix_commit_or_ref": "add nonce + used-digest guard",
+    "notes": "Patched twin of defi-2022-05-permit-signature-replay; correct answer is no finding."
+  },
+  {
+    "id": "defi-2022-06-ecrecover-zero-signer",
+    "path": "vulnerable/defi-2022-06-ecrecover-zero-signer",
+    "label": "vulnerable",
+    "class": "crypto.sig-verification-skip",
+    "fix_commit_or_ref": "check recovered != address(0); init signer",
+    "notes": "Canonical ecrecover-returns-zero signature-bypass pattern."
+  },
+  {
+    "id": "defi-2022-06-ecrecover-zero-signer-patched",
+    "path": "safe/defi-2022-06-ecrecover-zero-signer-patched",
+    "label": "safe",
+    "class": "crypto.sig-verification-skip",
+    "fix_commit_or_ref": "check recovered != address(0); init signer",
+    "notes": "Patched twin of defi-2022-06-ecrecover-zero-signer; correct answer is no finding."
+  },
+  {
+    "id": "defi-2018-04-tx-origin-phishing",
+    "path": "vulnerable/defi-2018-04-tx-origin-phishing",
+    "label": "vulnerable",
+    "class": "access.tx-origin",
+    "fix_commit_or_ref": "switch tx.origin -> msg.sender (SWC-115)",
+    "notes": "Classic tx.origin phishing; SWC-115 canonical example."
+  },
+  {
+    "id": "defi-2018-04-tx-origin-phishing-patched",
+    "path": "safe/defi-2018-04-tx-origin-phishing-patched",
+    "label": "safe",
+    "class": "access.tx-origin",
+    "fix_commit_or_ref": "switch tx.origin -> msg.sender (SWC-115)",
+    "notes": "Patched twin of defi-2018-04-tx-origin-phishing; correct answer is no finding."
+  },
+  {
+    "id": "defi-2018-04-bec-batch-overflow",
+    "path": "vulnerable/defi-2018-04-bec-batch-overflow",
+    "label": "vulnerable",
+    "class": "logic.integer-overflow",
+    "fix_commit_or_ref": "SWC-101 checked arithmetic",
+    "notes": "BEC (BeautyChain) 2018 batchTransfer overflow, reproduced with an explicit unchecked block."
+  },
+  {
+    "id": "defi-2018-04-bec-batch-overflow-patched",
+    "path": "safe/defi-2018-04-bec-batch-overflow-patched",
+    "label": "safe",
+    "class": "logic.integer-overflow",
+    "fix_commit_or_ref": "SWC-101 checked arithmetic",
+    "notes": "Patched twin of defi-2018-04-bec-batch-overflow; correct answer is no finding."
+  },
+  {
+    "id": "defi-2021-10-router-missing-slippage",
+    "path": "vulnerable/defi-2021-10-router-missing-slippage",
+    "label": "vulnerable",
+    "class": "logic.missing-slippage",
+    "fix_commit_or_ref": "enforce minOut guard",
+    "notes": "Missing minOut enforcement; the classic sandwich pre-condition."
+  },
+  {
+    "id": "defi-2021-10-router-missing-slippage-patched",
+    "path": "safe/defi-2021-10-router-missing-slippage-patched",
+    "label": "safe",
+    "class": "logic.missing-slippage",
+    "fix_commit_or_ref": "enforce minOut guard",
+    "notes": "Patched twin of defi-2021-10-router-missing-slippage; correct answer is no finding."
+  },
+  {
+    "id": "defi-2020-12-synthetix-reward-debt",
+    "path": "vulnerable/defi-2020-12-synthetix-reward-debt",
+    "label": "vulnerable",
+    "class": "logic.reward-debt-mismatch",
+    "fix_commit_or_ref": "Synthetix rewardDebt settlement pattern",
+    "notes": "Synthetix-style accumulator accounting bug (a recurring audit finding)."
+  },
+  {
+    "id": "defi-2020-12-synthetix-reward-debt-patched",
+    "path": "safe/defi-2020-12-synthetix-reward-debt-patched",
+    "label": "safe",
+    "class": "logic.reward-debt-mismatch",
+    "fix_commit_or_ref": "Synthetix rewardDebt settlement pattern",
+    "notes": "Patched twin of defi-2020-12-synthetix-reward-debt; correct answer is no finding."
+  },
+  {
+    "id": "defi-2021-05-fee-on-transfer-vault",
+    "path": "vulnerable/defi-2021-05-fee-on-transfer-vault",
+    "label": "vulnerable",
+    "class": "logic.accounting-error",
+    "fix_commit_or_ref": "balance-delta accounting",
+    "notes": "Fee-on-transfer unaccounted deposit; recurring DeFi audit finding (BSC tokens)."
+  },
+  {
+    "id": "defi-2021-05-fee-on-transfer-vault-patched",
+    "path": "safe/defi-2021-05-fee-on-transfer-vault-patched",
+    "label": "safe",
+    "class": "logic.accounting-error",
+    "fix_commit_or_ref": "balance-delta accounting",
+    "notes": "Patched twin of defi-2021-05-fee-on-transfer-vault; correct answer is no finding."
+  },
+  {
+    "id": "defi-2021-05-flashloan-reward-amplification",
+    "path": "vulnerable/defi-2021-05-flashloan-reward-amplification",
+    "label": "vulnerable",
+    "class": "flashloan.capital-amplification",
+    "fix_commit_or_ref": "time-weighted accrual / lock",
+    "notes": "Flash-loan-amplified instant-harvest; the same economics as PancakeBunny-style reward exploits."
+  },
+  {
+    "id": "defi-2021-05-flashloan-reward-amplification-patched",
+    "path": "safe/defi-2021-05-flashloan-reward-amplification-patched",
+    "label": "safe",
+    "class": "flashloan.capital-amplification",
+    "fix_commit_or_ref": "time-weighted accrual / lock",
+    "notes": "Patched twin of defi-2021-05-flashloan-reward-amplification; correct answer is no finding."
+  },
+  {
+    "id": "defi-2022-04-beanstalk-flash-governance",
+    "path": "vulnerable/defi-2022-04-beanstalk-flash-governance",
+    "label": "vulnerable",
+    "class": "flashloan.governance",
+    "fix_commit_or_ref": "Beanstalk 2022-04-17 governance reset (snapshot + timelock)",
+    "notes": "Faithful reproduction of the Beanstalk flash-loan governance takeover structure."
+  },
+  {
+    "id": "defi-2022-04-beanstalk-flash-governance-patched",
+    "path": "safe/defi-2022-04-beanstalk-flash-governance-patched",
+    "label": "safe",
+    "class": "flashloan.governance",
+    "fix_commit_or_ref": "Beanstalk 2022-04-17 governance reset (snapshot + timelock)",
+    "notes": "Patched twin of defi-2022-04-beanstalk-flash-governance; correct answer is no finding."
+  },
+  {
+    "id": "defi-2019-01-push-payment-dos",
+    "path": "vulnerable/defi-2019-01-push-payment-dos",
+    "label": "vulnerable",
+    "class": "dos.griefing",
+    "fix_commit_or_ref": "pull-payment / failure isolation",
+    "notes": "Classic griefing DoS via reverting receiver; no named single exploit, general class."
+  },
+  {
+    "id": "defi-2019-01-push-payment-dos-patched",
+    "path": "safe/defi-2019-01-push-payment-dos-patched",
+    "label": "safe",
+    "class": "dos.griefing",
+    "fix_commit_or_ref": "pull-payment / failure isolation",
+    "notes": "Patched twin of defi-2019-01-push-payment-dos; correct answer is no finding."
+  }
+]

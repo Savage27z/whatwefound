@@ -1,0 +1,1 @@
+{"id":"defi-2021-05-fee-on-transfer-vault-patched","findings":[{"attack_class":"logic.accounting-error","title":"false positive on patched vault","demonstrated_impact":false}]}

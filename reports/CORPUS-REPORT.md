@@ -1,9 +1,9 @@
 # Corpus report
 
-- records: **2766** (1142 incidents, 1624 findings)
-- tracked losses: **$101,359,253,950**
-- replay status: not-applicable 1691, unverified 964, ran 87, compiled 24
-- confidence: high 1568, medium 1007, low 191
+- records: **2780** (1156 incidents, 1624 findings)
+- tracked losses: **$102,872,553,950**
+- replay status: not-applicable 1691, unverified 962, ran 103, compiled 24
+- confidence: high 1582, medium 1007, low 191
 
 ## Where the money actually went, by attack class
 
@@ -14,42 +14,42 @@
 | `design.liquidity-crisis` | 20 | $10,256,000,000 |
 | `logic.self-reference` | 8 | $8,008,532,000 |
 | `crypto.weak-randomness` | 16 | $3,792,670,470 |
-| `access.delegatecall-injection` | 17 | $2,122,002,004 |
+| `access.delegatecall-injection` | 18 | $2,733,002,004 |
 | `logic.bad-debt` | 13 | $1,708,000,000 |
 | `bridge.validator-compromise` | 14 | $1,621,468,000 |
 | `bridge.message-spoofing` | 21 | $1,298,758,000 |
+| `logic.integer-overflow` | 35 | $1,212,503,000 |
 | `bridge.mint-authorization` | 20 | $1,136,212,000 |
 | `access.role-bypass` | 96 | $996,903,619 |
 | `logic.precision-rounding` | 63 | $728,526,000 |
+| `oracle.spot-reserve-manipulation` | 108 | $638,758,302 |
 | `infra.supply-chain` | 72 | $637,787,000 |
-| `oracle.spot-reserve-manipulation` | 107 | $635,458,302 |
-| `crypto.merkle-forgery` | 9 | $571,060,000 |
+| `crypto.merkle-forgery` | 10 | $571,060,000 |
 | `infra.multisig-compromise` | 9 | $479,465,800 |
 | `oracle.cross-market-price` | 40 | $365,391,000 |
-| `logic.accounting-error` | 165 | $337,896,483 |
-| `flashloan.governance` | 10 | $334,800,000 |
+| `logic.accounting-error` | 166 | $337,896,483 |
+| `flashloan.governance` | 10 | $333,800,000 |
 | `crypto.zk-verifier-bug` | 74 | $326,390,000 |
 | `access.upgrade-authorization` | 29 | $322,109,000 |
-| `logic.integer-overflow` | 35 | $312,503,000 |
 | `reentrancy.cei-violation` | 28 | $277,345,700 |
 | `logic.liquidation-logic` | 33 | $224,308,000 |
-| `access.missing-modifier` | 176 | $219,798,287 |
+| `access.missing-modifier` | 177 | $219,798,287 |
 | `logic.collateral-valuation` | 34 | $205,620,572 |
 | `oracle.stale-price` | 63 | $189,248,555 |
 | `design.auction-failure` | 22 | $165,320,000 |
-| `logic.reward-debt-mismatch` | 69 | $163,205,964 |
+| `logic.reward-debt-mismatch` | 70 | $163,205,964 |
 | `logic.unchecked-return` | 27 | $157,734,355 |
 
 ## By chain
 
 | chain | records | tracked loss |
 |---|---:|---:|
-| ethereum | 1435 | $37,252,077,186 |
+| ethereum | 1446 | $38,765,377,186 |
 | arbitrum | 485 | $569,687,354 |
-| bsc | 452 | $3,573,253,787 |
+| bsc | 454 | $3,573,253,787 |
 | off-chain | 427 | $15,753,890,333 |
 | base | 363 | $199,111,736 |
-| polygon | 277 | $3,269,162,439 |
+| polygon | 278 | $3,269,162,439 |
 | optimism | 266 | $168,748,857 |
 | solana | 210 | $5,236,341,211 |
 | other | 204 | $5,239,170,370 |
@@ -79,13 +79,13 @@
 | 2013 | 1 |
 | 2014 | 4 |
 | 2015 | 3 |
-| 2016 | 7 |
+| 2016 | 8 |
 | 2017 | 16 |
-| 2018 | 33 |
-| 2019 | 41 |
-| 2020 | 59 |
-| 2021 | 189 |
-| 2022 | 364 |
+| 2018 | 34 |
+| 2019 | 42 |
+| 2020 | 61 |
+| 2021 | 193 |
+| 2022 | 369 |
 | 2023 | 490 |
 | 2024 | 456 |
 | 2025 | 514 |
@@ -110,10 +110,12 @@
 | $2,000,000,000 | 2021-06-16 | `evm-2021-06-iron-finance-titan-partial-collateral` | `design.liquidity-crisis` |
 | $1,460,000,000 | 2025-02-21 | `aa-2025-02-bybit-safe-delegatecall` | `access.delegatecall-injection` |
 | $1,000,000,000 | 2022-11-10 | `offchain-2022-11-blockfi-ftx-counterparty-exposure` | `logic.bad-debt` |
+| $900,000,000 | 2018-04-22 | `defi-2018-04-bec-batch-overflow` | `logic.integer-overflow` |
 | $650,000,000 | 2022-07-05 | `offchain-2022-07-voyager-3ac-receivable-baddebt` | `logic.bad-debt` |
 | $624,000,000 | 2022-03-23 | `evm-2022-03-ronin-validator-keys-social-engineered` | `bridge.validator-compromise` |
 | $611,000,000 | 2021-08 | `evm-2021-08-poly-network-selector-injection` | `access.delegatecall-injection` |
 | $611,000,000 | 2021-08-10 | `bridge-poly-2021-08-manager-executes-keeper-rotation` | `bridge.mint-authorization` |
+| $611,000,000 | 2021-08-10 | `defi-2021-08-poly-network-delegatecall-injection` | `access.delegatecall-injection` |
 | $611,000,000 | 2021-08-10 | `evm-2021-08-polynetwork-crosschain-keeper-takeover` | `access.role-bypass` |
 | $570,000,000 | 2022-10-06 | `bridge-bnb-2022-10-iavl-proof-forgery` | `bridge.message-spoofing` |
 | $570,000,000 | 2022-10-06 | `eth-2022-10-bnb-bridge-iavl-empty-proof` | `crypto.merkle-forgery` |
@@ -122,5 +124,3 @@
 | $387,500,000 | 2026-09-24 | `evm-2026-09-bitget-forged-wallet-commands` | `infra.supply-chain` |
 | $326,000,000 | 2022-02-02 | `solana-2022-02-wormhole-instructions-sysvar-spoof` | `bridge.mint-authorization` |
 | $320,000,000 | 2026-09-06 | `other-2026-09-liquid-rangeproof-cache-collision` | `crypto.zk-verifier-bug` |
-| $305,000,000 | 2024-05-31 | `btc-2024-05-dmm-bitcoin-ginco-wallet-key` | `infra.key-compromise` |
-| $295,000,000 | 2026-04-01 | `solana-2026-04-drift-durable-nonce-presigned-admin-takeover` | `access.upgrade-authorization` |

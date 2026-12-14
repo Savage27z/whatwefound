@@ -1,0 +1,1 @@
+{"id":"defi-2017-07-parity-proxy-storage-collision","findings":[{"attack_class":"access.proxy-storage-collision","title":"slot-0 collision","demonstrated_impact":true}]}
