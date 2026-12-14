@@ -1,9 +1,9 @@
 # Corpus report
 
-- records: **2194** (1014 incidents, 1180 findings)
-- tracked losses: **$100,521,016,965**
-- replay status: not-applicable 1334, unverified 787, ran 73
-- confidence: high 1223, medium 809, low 162
+- records: **2203** (1015 incidents, 1188 findings)
+- tracked losses: **$100,568,516,965**
+- replay status: not-applicable 1334, unverified 788, ran 81
+- confidence: high 1223, medium 810, low 170
 
 ## Where the money actually went, by attack class
 
@@ -20,8 +20,8 @@
 | `bridge.message-spoofing` | 17 | $1,295,908,000 |
 | `bridge.mint-authorization` | 18 | $1,136,212,000 |
 | `access.role-bypass` | 55 | $782,445,869 |
-| `logic.precision-rounding` | 58 | $671,526,000 |
-| `access.delegatecall-injection` | 8 | $643,322,004 |
+| `logic.precision-rounding` | 59 | $719,026,000 |
+| `access.delegatecall-injection` | 9 | $643,322,004 |
 | `oracle.spot-reserve-manipulation` | 102 | $620,830,302 |
 | `crypto.merkle-forgery` | 8 | $571,060,000 |
 | `infra.multisig-compromise` | 9 | $479,465,800 |
@@ -33,24 +33,24 @@
 | `logic.integer-overflow` | 34 | $312,503,000 |
 | `reentrancy.cei-violation` | 24 | $269,545,700 |
 | `logic.liquidation-logic` | 32 | $224,308,000 |
-| `access.missing-modifier` | 143 | $219,102,587 |
+| `access.missing-modifier` | 145 | $219,102,587 |
 | `logic.collateral-valuation` | 34 | $205,620,572 |
 | `reentrancy.cross-function` | 27 | $192,359,259 |
-| `oracle.stale-price` | 59 | $188,148,555 |
+| `oracle.stale-price` | 60 | $188,148,555 |
 | `logic.reward-debt-mismatch` | 60 | $162,463,868 |
-| `logic.unchecked-return` | 19 | $157,734,355 |
+| `logic.unchecked-return` | 20 | $157,734,355 |
 
 ## By chain
 
 | chain | records | tracked loss |
 |---|---:|---:|
-| ethereum | 1171 | $36,558,233,037 |
+| ethereum | 1180 | $36,567,733,037 |
 | bsc | 405 | $3,587,463,608 |
-| arbitrum | 369 | $605,845,449 |
-| base | 246 | $186,999,461 |
-| polygon | 215 | $3,189,220,705 |
+| arbitrum | 370 | $615,345,449 |
+| base | 247 | $196,499,461 |
+| polygon | 216 | $3,198,720,705 |
 | off-chain | 210 | $15,718,890,333 |
-| optimism | 206 | $159,543,619 |
+| optimism | 207 | $169,043,619 |
 | other | 198 | $5,256,578,704 |
 | solana | 197 | $5,236,341,211 |
 | avalanche | 110 | $154,809,589 |
@@ -86,10 +86,10 @@
 | 2020 | 45 |
 | 2021 | 159 |
 | 2022 | 326 |
-| 2023 | 442 |
+| 2023 | 443 |
 | 2024 | 352 |
 | 2025 | 370 |
-| 2026 | 427 |
+| 2026 | 435 |
 
 ## Thin classes (fewer than 3 records)
 

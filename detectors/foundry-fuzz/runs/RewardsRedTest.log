@@ -1,0 +1,41 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 886.98ms
+Compiler run successful!
+{"timestamp":1797258212,"event":"failure","invariant":"invariant_rewards_backed","target":"test/Rewards.t.sol:RewardsRedTest","reason":"pool owes more than it holds: 87912000000000000310 > 1000000000000000000"}
+
+Ran 1 test for test/Rewards.t.sol:RewardsRedTest
+[FAIL: pool owes more than it holds: 1998000000000000000 > 1000000000000000000]
+	[Sequence] (original: 13, shrunk: 3)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Rewards.t.sol:RewardsHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=stake(uint256,uint256) args=[0, 4]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Rewards.t.sol:RewardsHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=warp(uint256) args=[2]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Rewards.t.sol:RewardsHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=stake(uint256,uint256) args=[1, 0]
+ invariant_rewards_backed() (runs: 1, calls: 13, reverts: 0)
+
+╭----------------+----------+-------+---------+----------╮
+| Contract       | Selector | Calls | Reverts | Discards |
++========================================================+
+| RewardsHandler | stake    | 4     | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| RewardsHandler | unstake  | 3     | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| RewardsHandler | warp     | 6     | 0       | 0        |
+╰----------------+----------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 33.61ms (31.91ms CPU time)
+
+Ran 1 test suite in 35.90ms (33.61ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Rewards.t.sol:RewardsRedTest
+[FAIL: pool owes more than it holds: 1998000000000000000 > 1000000000000000000]
+	[Sequence] (original: 13, shrunk: 3)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Rewards.t.sol:RewardsHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=stake(uint256,uint256) args=[0, 4]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Rewards.t.sol:RewardsHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=warp(uint256) args=[2]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Rewards.t.sol:RewardsHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=stake(uint256,uint256) args=[1, 0]
+ invariant_rewards_backed() (runs: 1, calls: 13, reverts: 0)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+
+Fuzz seed: 0x9eaecbe92a94f7a71d96995efe550c352c394bf9d8e963bcf55998b993fc6823 (use `--fuzz-seed` to reproduce)

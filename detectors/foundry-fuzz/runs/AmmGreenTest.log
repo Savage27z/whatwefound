@@ -1,0 +1,14 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/Amm.t.sol:AmmGreenTest
+[PASS] invariant_k_non_decreasing() (runs: 256, calls: 16384, reverts: 0)
+
+╭------------+----------+-------+---------+----------╮
+| Contract   | Selector | Calls | Reverts | Discards |
++====================================================+
+| AmmHandler | swap     | 16384 | 0       | 0        |
+╰------------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 355.98ms (354.97ms CPU time)
+
+Ran 1 test suite in 357.21ms (355.98ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

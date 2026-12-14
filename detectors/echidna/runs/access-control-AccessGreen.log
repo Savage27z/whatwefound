@@ -1,0 +1,16 @@
+[2026-12-14 14:23:00.83] Compiling `targets/Green.sol`... Done! (0.393174122s)
+Analyzing contract: /workspace/out/detectors/echidna/access-control/targets/Green.sol:AccessGreen
+[2026-12-14 14:23:01.22] Running slither on `targets/Green.sol`... Done! (0.573223759s)
+[2026-12-14 14:23:01.80] [Worker 0] Starting FuzzerAgent 0
+[2026-12-14 14:23:01.80] [Worker 1] Starting FuzzerAgent 1
+[2026-12-14 14:23:02.31] [Worker 1] Test limit reached. Stopping.
+[2026-12-14 14:23:02.32] [Worker 0] Test limit reached. Stopping.
+[2026-12-14 14:23:02.32] [status] tests: 0/1, fuzzing: 20000/20000, values: [], cov: 0, corpus: 0, gas/s: 485032478
+echidna_only_deployer_writes: passing
+
+Unique instructions: 0
+Unique codehashes: 0
+Corpus size: 0
+Seed: 1408876523364404609
+Total calls: 20000
+

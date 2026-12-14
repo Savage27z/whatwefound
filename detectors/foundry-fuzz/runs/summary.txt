@@ -1,0 +1,14 @@
+PROPERTY       VARIANT  VERDICT  COUNTEREXAMPLE
+------------------------------------------------------------------------------
+ERC4626        ERC4626Red FAIL     first-depositor attack profitable: 2 > 1]
+ERC4626        ERC4626Green PASS     none
+Lending        LendingRed FAIL     book insolvent: debt > collateral]
+Lending        LendingGreen PASS     none
+AMM            AmmRed   FAIL     k decreased: value leaked from the pool: 999999999999999999000000000000000000000000000000 < 10000000000000000000000000000000000000000
+AMM            AmmGreen PASS     none
+Rewards        RewardsRed FAIL     pool owes more than it holds: 1998000000000000000 > 1000000000000000000]
+Rewards        RewardsGreen PASS     none
+Access         AccessRed FAIL     non-deployer wrote privileged state]
+Access         AccessGreen PASS     none
+Oracle         OracleRed FAIL     stale price served to consumer]
+Oracle         OracleGreen PASS     none

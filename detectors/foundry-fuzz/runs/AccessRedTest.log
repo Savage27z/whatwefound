@@ -1,0 +1,33 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 811.56ms
+Compiler run successful!
+{"timestamp":1797258214,"event":"failure","invariant":"invariant_only_deployer_writes","target":"test/Access.t.sol:AccessRedTest","reason":"non-deployer wrote privileged state"}
+
+Ran 1 test for test/Access.t.sol:AccessRedTest
+[FAIL: non-deployer wrote privileged state]
+	[Sequence] (original: 1, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Access.t.sol:AccessHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=setFeeRecipient(uint256,address) args=[0, 0x0000000000000000000000000000000000000000]
+ invariant_only_deployer_writes() (runs: 1, calls: 1, reverts: 0)
+
+╭---------------+-----------------+-------+---------+----------╮
+| Contract      | Selector        | Calls | Reverts | Discards |
++==============================================================+
+| AccessHandler | setFeeRecipient | 1     | 0       | 0        |
+╰---------------+-----------------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 4.37ms (1.48ms CPU time)
+
+Ran 1 test suite in 12.54ms (4.37ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Access.t.sol:AccessRedTest
+[FAIL: non-deployer wrote privileged state]
+	[Sequence] (original: 1, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Access.t.sol:AccessHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=setFeeRecipient(uint256,address) args=[0, 0x0000000000000000000000000000000000000000]
+ invariant_only_deployer_writes() (runs: 1, calls: 1, reverts: 0)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+
+Fuzz seed: 0x82caa6262a6ffaed293e2d1fff409f33209967cf5b0c6a197170e90026140f85 (use `--fuzz-seed` to reproduce)

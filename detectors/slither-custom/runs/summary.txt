@@ -1,0 +1,18 @@
+DETECTOR                         VARIANT    RESULTS
+----------------------------------------------------------------
+dd-missing-access-control        Vulnerable 3 result(s)
+dd-missing-access-control        Safe       0 result(s)
+dd-unchecked-transfer            Vulnerable 1 result(s)
+dd-unchecked-transfer            Safe       0 result(s)
+dd-delegatecall-injection        Vulnerable 1 result(s)
+dd-delegatecall-injection        Safe       0 result(s)
+dd-tx-origin-auth                Vulnerable 1 result(s)
+dd-tx-origin-auth                Safe       0 result(s)
+dd-unprotected-initializer       Vulnerable 1 result(s)
+dd-unprotected-initializer       Safe       0 result(s)
+dd-missing-slippage              Vulnerable 1 result(s)
+dd-missing-slippage              Safe       0 result(s)
+dd-unsafe-approve                Vulnerable 1 result(s)
+dd-unsafe-approve                Safe       0 result(s)
+dd-reentrancy-no-cei             Vulnerable 1 result(s)
+dd-reentrancy-no-cei             Safe       0 result(s)

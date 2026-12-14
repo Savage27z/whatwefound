@@ -1,0 +1,51 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 865.50ms
+Compiler run successful!
+{"timestamp":1797258209,"event":"failure","invariant":"invariant_debt_covered","target":"test/Lending.t.sol:LendingRedTest","reason":"book insolvent: debt > collateral"}
+
+Ran 1 test for test/Lending.t.sol:LendingRedTest
+[FAIL: book insolvent: debt > collateral]
+	[Sequence] (original: 49, shrunk: 6)
+		sender=0x00000000000000000000000000000000000003Dc addr=[test/Lending.t.sol:LendingHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=faucet(uint256,uint256) args=[1, 420]
+		sender=0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f addr=[test/Lending.t.sol:LendingHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=depositCollateral(uint256,uint256) args=[1, 120]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Lending.t.sol:LendingHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=withdrawCollateral(uint256,uint256) args=[1, 22033518811 [2.203e10]]
+		sender=0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f addr=[test/Lending.t.sol:LendingHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=withdrawCollateral(uint256,uint256) args=[0, 0]
+		sender=0x00000000000000000000000000000000000A11cE addr=[test/Lending.t.sol:LendingHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=borrow(uint256,uint256) args=[1, 620179611549334253426704384 [6.201e26]]
+		sender=0x1b1e84c215Ce8cac70023E0DA609483fF4ba7bB9 addr=[test/Lending.t.sol:LendingHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=withdrawCollateral(uint256,uint256) args=[1913410965693758052700681409879071319052182351678309626330925521 [1.913e63], 3134942875640333159998004261801091660780 [3.134e39]]
+ invariant_debt_covered() (runs: 1, calls: 49, reverts: 0)
+
+╭----------------+--------------------+-------+---------+----------╮
+| Contract       | Selector           | Calls | Reverts | Discards |
++==================================================================+
+| LendingHandler | borrow             | 9     | 0       | 0        |
+|----------------+--------------------+-------+---------+----------|
+| LendingHandler | depositCollateral  | 10    | 0       | 0        |
+|----------------+--------------------+-------+---------+----------|
+| LendingHandler | faucet             | 8     | 0       | 0        |
+|----------------+--------------------+-------+---------+----------|
+| LendingHandler | repay              | 8     | 0       | 0        |
+|----------------+--------------------+-------+---------+----------|
+| LendingHandler | withdrawCollateral | 14    | 0       | 0        |
+╰----------------+--------------------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 438.67ms (436.41ms CPU time)
+
+Ran 1 test suite in 440.36ms (438.67ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Lending.t.sol:LendingRedTest
+[FAIL: book insolvent: debt > collateral]
+	[Sequence] (original: 49, shrunk: 6)
+		sender=0x00000000000000000000000000000000000003Dc addr=[test/Lending.t.sol:LendingHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=faucet(uint256,uint256) args=[1, 420]
+		sender=0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f addr=[test/Lending.t.sol:LendingHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=depositCollateral(uint256,uint256) args=[1, 120]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Lending.t.sol:LendingHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=withdrawCollateral(uint256,uint256) args=[1, 22033518811 [2.203e10]]
+		sender=0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f addr=[test/Lending.t.sol:LendingHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=withdrawCollateral(uint256,uint256) args=[0, 0]
+		sender=0x00000000000000000000000000000000000A11cE addr=[test/Lending.t.sol:LendingHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=borrow(uint256,uint256) args=[1, 620179611549334253426704384 [6.201e26]]
+		sender=0x1b1e84c215Ce8cac70023E0DA609483fF4ba7bB9 addr=[test/Lending.t.sol:LendingHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=withdrawCollateral(uint256,uint256) args=[1913410965693758052700681409879071319052182351678309626330925521 [1.913e63], 3134942875640333159998004261801091660780 [3.134e39]]
+ invariant_debt_covered() (runs: 1, calls: 49, reverts: 0)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+
+Fuzz seed: 0x6ad0a0d37209698169e823f9391ff79945957c013e4607f51ac5c797f2fc74b6 (use `--fuzz-seed` to reproduce)

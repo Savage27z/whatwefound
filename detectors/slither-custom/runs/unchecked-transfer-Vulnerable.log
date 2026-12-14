@@ -1,0 +1,12 @@
+$ slither --detect dd-unchecked-transfer examples/unchecked_transfer/Vulnerable.sol
+
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'solc --version' running
+'solc examples/unchecked_transfer/Vulnerable.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/workspace/out/detectors/slither/examples/unchecked_transfer' running
+INFO:Detectors:
+Detector: dd-unchecked-transfer
+PayoutRed.withdraw(uint256) (examples/unchecked_transfer/Vulnerable.sol#23-27) discards the ERC20 `transfer` return value of this call: token.transfer(msg.sender,amount) (examples/unchecked_transfer/Vulnerable.sol#26)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation
+INFO:Slither:examples/unchecked_transfer/Vulnerable.sol analyzed (2 contracts with 1 detectors), 1 result(s) found
+
+[exit=0]

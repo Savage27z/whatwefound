@@ -1,0 +1,2 @@
+[slither_analyzer.plugin]
+dd = dd_plugin:make_plugin

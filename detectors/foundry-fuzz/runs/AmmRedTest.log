@@ -1,0 +1,33 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 822.17ms
+Compiler run successful!
+{"timestamp":1797258211,"event":"failure","invariant":"invariant_k_non_decreasing","target":"test/Amm.t.sol:AmmRedTest","reason":"k decreased: value leaked from the pool: 999900000019999998999987500001249999999999609375 < 1000000000000000000000000000000000000000000000000"}
+
+Ran 1 test for test/Amm.t.sol:AmmRedTest
+[FAIL: k decreased: value leaked from the pool: 999999999999999999000000000000000000000000000000 < 1000000000000000000000000000000000000000000000000]
+	[Sequence] (original: 1, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Amm.t.sol:AmmHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=swap(uint256) args=[0]
+ invariant_k_non_decreasing() (runs: 1, calls: 1, reverts: 0)
+
+╭------------+----------+-------+---------+----------╮
+| Contract   | Selector | Calls | Reverts | Discards |
++====================================================+
+| AmmHandler | swap     | 1     | 0       | 0        |
+╰------------+----------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 3.84ms (2.38ms CPU time)
+
+Ran 1 test suite in 8.22ms (3.84ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Amm.t.sol:AmmRedTest
+[FAIL: k decreased: value leaked from the pool: 999999999999999999000000000000000000000000000000 < 1000000000000000000000000000000000000000000000000]
+	[Sequence] (original: 1, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Amm.t.sol:AmmHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=swap(uint256) args=[0]
+ invariant_k_non_decreasing() (runs: 1, calls: 1, reverts: 0)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+
+Fuzz seed: 0xf4266ccd2de674ee1272aa7690065386418dfcbd31dc15f9203ac25ed25d3949 (use `--fuzz-seed` to reproduce)

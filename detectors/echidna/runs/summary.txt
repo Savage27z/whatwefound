@@ -1,0 +1,14 @@
+SUITE                  TARGET VERDICT  CALLS
+------------------------------------------------------------
+erc4626-inflation      VaultRed FAIL     60
+erc4626-inflation      VaultGreen PASS     50040
+lending-solvency       LendingRed FAIL     80
+lending-solvency       LendingGreen PASS     20000
+amm-invariant          AmmRed FAIL     100
+amm-invariant          AmmGreen PASS     20000
+reward-accounting      RewardsRed FAIL     80
+reward-accounting      RewardsGreen PASS     20000
+access-control         AccessRed FAIL     40
+access-control         AccessGreen PASS     20000
+oracle-staleness       OracleRed FAIL     5880
+oracle-staleness       OracleGreen PASS     20000

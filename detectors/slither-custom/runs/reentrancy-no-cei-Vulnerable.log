@@ -1,0 +1,12 @@
+$ slither --detect dd-reentrancy-no-cei examples/reentrancy_no_cei/Vulnerable.sol
+
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'solc --version' running
+'solc examples/reentrancy_no_cei/Vulnerable.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/workspace/out/detectors/slither/examples/reentrancy_no_cei' running
+INFO:Detectors:
+Detector: dd-reentrancy-no-cei
+BankRed.withdraw() (examples/reentrancy_no_cei/Vulnerable.sol#12-18) writes `balances` after an external call and has no reentrancy guard: balances[msg.sender] = 0 (examples/reentrancy_no_cei/Vulnerable.sol#17)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation
+INFO:Slither:examples/reentrancy_no_cei/Vulnerable.sol analyzed (1 contracts with 1 detectors), 1 result(s) found
+
+[exit=0]

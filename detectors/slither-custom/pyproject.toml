@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dd-slither-detectors"
+version = "1.0.0"
+description = "Eight high-precision Slither detectors (access control, unchecked returns, delegatecall, tx.origin, initializers, slippage, approve, CEI)"
+requires-python = ">=3.9"
+dependencies = ["slither-analyzer>=0.10.0"]
+
+[project.entry-points."slither_analyzer.plugin"]
+dd = "dd_plugin:make_plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]

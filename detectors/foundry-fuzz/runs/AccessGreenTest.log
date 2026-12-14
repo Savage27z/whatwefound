@@ -1,0 +1,18 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/Access.t.sol:AccessGreenTest
+[PASS] invariant_only_deployer_writes() (runs: 256, calls: 16384, reverts: 16384)
+
+╭---------------+-----------------+-------+---------+----------╮
+| Contract      | Selector        | Calls | Reverts | Discards |
++==============================================================+
+| AccessHandler | setFeeBps       | 5511  | 5511    | 0        |
+|---------------+-----------------+-------+---------+----------|
+| AccessHandler | setFeeRecipient | 5431  | 5431    | 0        |
+|---------------+-----------------+-------+---------+----------|
+| AccessHandler | setPaused       | 5442  | 5442    | 0        |
+╰---------------+-----------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 193.34ms (192.38ms CPU time)
+
+Ran 1 test suite in 194.61ms (193.34ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

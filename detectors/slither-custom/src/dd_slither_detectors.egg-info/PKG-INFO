@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: dd-slither-detectors
+Version: 1.0.0
+Summary: Eight high-precision Slither detectors (access control, unchecked returns, delegatecall, tx.origin, initializers, slippage, approve, CEI)
+Requires-Python: >=3.9
+Requires-Dist: slither-analyzer>=0.10.0

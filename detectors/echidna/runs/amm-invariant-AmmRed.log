@@ -1,0 +1,30 @@
+[2026-12-14 14:22:51.22] Compiling `targets/Red.sol`... Done! (0.365193019s)
+Analyzing contract: /workspace/out/detectors/echidna/amm-invariant/targets/Red.sol:AmmRed
+[2026-12-14 14:22:51.58] Running slither on `targets/Red.sol`... Done! (0.567701463s)
+[2026-12-14 14:22:52.16] [Worker 0] Starting FuzzerAgent 0
+[2026-12-14 14:22:52.16] [Worker 1] Starting FuzzerAgent 1
+[2026-12-14 14:22:52.16] [Worker 1] Test echidna_k_non_decreasing falsified!
+  Call sequence:
+AmmRed.swapAForB(115792089237316195423570985008687907853269984665640563039457584007913129639936) Time delay: 431074 seconds Block delay: 12053
+
+[2026-12-14 14:22:52.16] [Worker 0] Test echidna_k_non_decreasing falsified!
+  Call sequence:
+AmmRed.swapAForB(45859477282002771731064129993825528096348720300636887533009149755758153503422) Time delay: 67960 seconds Block delay: 16089
+
+[2026-12-14 14:22:52.18] [Worker 1] Test limit reached. Stopping.
+[2026-12-14 14:22:52.65] [Worker 0] Test limit reached. Stopping.
+[2026-12-14 14:22:52.65] [status] tests: 1/1, fuzzing: 100/20000, values: [], cov: 0, corpus: 0, gas/s: 0
+echidna_k_non_decreasing: failed!💥  
+  Reason: ReturnFalse
+  Call sequence:
+    AmmRed.swapAForB(1)
+
+Traces: 
+
+
+Unique instructions: 0
+Unique codehashes: 0
+Corpus size: 0
+Seed: 1344807681760980205
+Total calls: 100
+

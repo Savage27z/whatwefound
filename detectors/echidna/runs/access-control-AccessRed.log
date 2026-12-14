@@ -1,0 +1,26 @@
+[2026-12-14 14:22:59.86] Compiling `targets/Red.sol`... Done! (0.401703578s)
+Analyzing contract: /workspace/out/detectors/echidna/access-control/targets/Red.sol:AccessRed
+[2026-12-14 14:23:00.27] Running slither on `targets/Red.sol`... Done! (0.519429382s)
+[2026-12-14 14:23:00.79] [Worker 0] Starting FuzzerAgent 0
+[2026-12-14 14:23:00.80] [Worker 1] Starting FuzzerAgent 1
+[2026-12-14 14:23:00.80] [Worker 1] Test echidna_only_deployer_writes falsified!
+  Call sequence:
+AccessRed.setPaused(true) Time delay: 444463 seconds Block delay: 46422
+
+[2026-12-14 14:23:00.81] [Worker 0] Test limit reached. Stopping.
+[2026-12-14 14:23:00.81] [Worker 1] Test limit reached. Stopping.
+[2026-12-14 14:23:00.81] [status] tests: 1/1, fuzzing: 40/20000, values: [], cov: 0, corpus: 0, gas/s: 0
+echidna_only_deployer_writes: failed!💥  
+  Reason: ReturnFalse
+  Call sequence:
+    AccessRed.setPaused(false)
+
+Traces: 
+
+
+Unique instructions: 0
+Unique codehashes: 0
+Corpus size: 0
+Seed: 7678580989706838183
+Total calls: 40
+

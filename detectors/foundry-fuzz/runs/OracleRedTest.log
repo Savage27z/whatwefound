@@ -1,0 +1,45 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 769.05ms
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/Oracle.t.sol:34:5:
+   |
+34 |     function invariant_no_stale_quote() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/Oracle.t.sol:51:5:
+   |
+51 |     function invariant_no_stale_quote() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+{"timestamp":1797258215,"event":"failure","invariant":"invariant_no_stale_quote","target":"test/Oracle.t.sol:OracleRedTest","reason":"stale price served to consumer"}
+
+Ran 1 test for test/Oracle.t.sol:OracleRedTest
+[FAIL: stale price served to consumer]
+	[Sequence] (original: 1, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Oracle.t.sol:OracleHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=warp(uint256) args=[3601]
+ invariant_no_stale_quote() (runs: 1, calls: 1, reverts: 0)
+
+╭---------------+----------+-------+---------+----------╮
+| Contract      | Selector | Calls | Reverts | Discards |
++=======================================================+
+| OracleHandler | warp     | 1     | 0       | 0        |
+╰---------------+----------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 5.35ms (4.37ms CPU time)
+
+Ran 1 test suite in 6.92ms (5.35ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Oracle.t.sol:OracleRedTest
+[FAIL: stale price served to consumer]
+	[Sequence] (original: 1, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Oracle.t.sol:OracleHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=warp(uint256) args=[3601]
+ invariant_no_stale_quote() (runs: 1, calls: 1, reverts: 0)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+
+Fuzz seed: 0x4508dbaaf84ab2ccb1c9f46042672f3d6016adb5e8b0e84d2b317c8cfe398fbf (use `--fuzz-seed` to reproduce)

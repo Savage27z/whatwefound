@@ -1,12 +1,12 @@
 {
-  "records": 2294,
-  "incidents": 1105,
-  "findings": 1189,
-  "loss_usd": 149591600752.01,
+  "records": 2307,
+  "incidents": 1110,
+  "findings": 1197,
+  "loss_usd": 150481200752.01,
   "by_class": [
     [
       "access.missing-modifier",
-      166
+      169
     ],
     [
       "logic.accounting-error",
@@ -14,7 +14,7 @@
     ],
     [
       "oracle.spot-reserve-manipulation",
-      113
+      114
     ],
     [
       "logic.invariant-broken",
@@ -22,7 +22,7 @@
     ],
     [
       "infra.key-compromise",
-      88
+      89
     ],
     [
       "crypto.zk-verifier-bug",
@@ -34,15 +34,15 @@
     ],
     [
       "logic.precision-rounding",
-      61
+      62
+    ],
+    [
+      "oracle.stale-price",
+      60
     ],
     [
       "logic.reward-debt-mismatch",
       60
-    ],
-    [
-      "oracle.stale-price",
-      59
     ],
     [
       "design.incentive-mismatch",
@@ -73,11 +73,11 @@
       38
     ],
     [
-      "logic.integer-overflow",
-      36
+      "access.unprotected-init",
+      37
     ],
     [
-      "access.unprotected-init",
+      "logic.integer-overflow",
       36
     ],
     [
@@ -93,12 +93,12 @@
       34
     ],
     [
-      "logic.liquidation-logic",
+      "logic.missing-slippage",
       33
     ],
     [
-      "logic.missing-slippage",
-      32
+      "logic.liquidation-logic",
+      33
     ],
     [
       "logic.replay-duplicate",
@@ -113,16 +113,16 @@
       30
     ],
     [
+      "reentrancy.cei-violation",
+      29
+    ],
+    [
       "logic.fee-on-transfer",
       29
     ],
     [
       "logic.share-price-manipulation",
       29
-    ],
-    [
-      "reentrancy.cei-violation",
-      28
     ],
     [
       "oracle.inflation-attack",
@@ -153,12 +153,12 @@
       22
     ],
     [
-      "crypto.domain-separation",
+      "logic.unchecked-return",
       21
     ],
     [
-      "logic.unchecked-return",
-      20
+      "crypto.domain-separation",
+      21
     ],
     [
       "design.liquidity-crisis",
@@ -229,11 +229,11 @@
       12
     ],
     [
-      "reentrancy.callback-hook",
-      10
+      "access.delegatecall-injection",
+      11
     ],
     [
-      "access.delegatecall-injection",
+      "reentrancy.callback-hook",
       10
     ],
     [
@@ -250,7 +250,7 @@
     ],
     [
       "access.tx-origin",
-      8
+      9
     ],
     [
       "logic.self-reference",
@@ -316,7 +316,7 @@
   "by_chain": [
     [
       "ethereum",
-      1236
+      1248
     ],
     [
       "bsc",
@@ -324,19 +324,19 @@
     ],
     [
       "arbitrum",
-      380
+      381
     ],
     [
       "base",
-      248
+      249
     ],
     [
       "polygon",
-      223
+      224
     ],
     [
       "optimism",
-      216
+      217
     ],
     [
       "off-chain",
@@ -348,7 +348,7 @@
     ],
     [
       "other",
-      206
+      207
     ],
     [
       "avalanche",
@@ -442,7 +442,7 @@
     ],
     [
       "2017",
-      16
+      17
     ],
     [
       "2018",
@@ -454,7 +454,7 @@
     ],
     [
       "2020",
-      50
+      51
     ],
     [
       "2021",
@@ -462,11 +462,11 @@
     ],
     [
       "2022",
-      354
+      355
     ],
     [
       "2023",
-      463
+      465
     ],
     [
       "2024",
@@ -478,12 +478,12 @@
     ],
     [
       "2026",
-      430
+      438
     ]
   ],
   "replay": {
     "not-applicable": 1373,
-    "unverified": 873,
-    "ran": 48
+    "unverified": 878,
+    "ran": 56
   }
 }

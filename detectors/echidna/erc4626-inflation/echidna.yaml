@@ -1,0 +1,6 @@
+testMode: property
+testLimit: 50000
+seqLen: 30
+shrinkLimit: 500
+prefix: "echidna_"
+coverage: false

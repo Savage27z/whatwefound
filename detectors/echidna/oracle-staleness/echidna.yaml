@@ -1,0 +1,7 @@
+testMode: property
+testLimit: 20000
+seqLen: 20
+prefix: "echidna_"
+coverage: false
+maxTimeDelay: 7200
+maxBlockDelay: 50
