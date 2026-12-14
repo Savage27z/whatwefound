@@ -62,7 +62,8 @@ def cmd_plan(a):
     for g in p["goals"]:
         gid = st.add_goal(a.task, g["class"], g["priority"], g["why"], g)
         for it in g["intents"]:
-            st.add_intent(gid, it["kind"], it["probe"], it["establishes"])
+            key = f"{a.task}|{g['class']}|{it['kind']}|{it['probe'].lower().strip()}"
+            st.add_intent(gid, it["kind"], it["probe"], it["establishes"], key=key)
     st.close()
     print(f"{len(p['goals'])} goals planned from {p['pool_size']} matching records")
     for g in p["goals"]:
@@ -89,7 +90,16 @@ def cmd_verify(a):
         st.add_goal(a.task, a.class_name, a.priority or 0.0, "created by verify")
     st.add_fact(gid, None, f"{a.title}: {v['status']}", json.dumps(v["evidence"])[:4000],
                 "observed" if v["poe"] >= 2 else "claimed")
-    fid = st.add_finding(gid, a.title, a.class_name, v["poe"], v["status"], v)
+    fingerprint = a.fingerprint or f"{a.class_name}|{os.path.basename(os.path.abspath(target))}|{v.get('localized_function') or '?'}"
+    binding = {}
+    if a.block:
+        binding["block"] = a.block
+    if a.chain:
+        binding["chain"] = a.chain
+    if a.contract:
+        binding["contract"] = a.contract
+    fid = st.add_finding(gid, a.title, a.class_name, v["poe"], v["status"], v, fingerprint=fingerprint,
+                         tvl_at_risk=a.tvl, binding=binding)
     if v["poe"] >= 4:
         st.close_goal(gid, "met")
     st.close()
@@ -98,6 +108,23 @@ def cmd_verify(a):
     if v["localized_function"]:
         print(f"  causal function: {v['localized_function']}()")
     return 0 if v["poe"] >= 3 else 2
+
+
+def cmd_refute(a):
+    """Record that a hypothesis was tested and did not hold, with what was run.
+
+    This is the outcome most hypotheses have, and the one a goal graph without a refuted state
+    cannot express - which is how a task ends up with every goal open and nothing to do.
+    """
+    st = db()
+    gid = f"g:{a.task}:{a.class_name}"
+    if not st.db.execute("SELECT 1 FROM goal WHERE id=?", (gid,)).fetchone():
+        st.add_goal(a.task, a.class_name, a.priority or 0.0, "created by refute")
+    st.add_fact(gid, None, f"{a.class_name} refuted: {a.reason}", a.method or "", "observed")
+    st.close_goal(gid, "refuted", reason=a.reason,
+                  evidence={"method": a.method, "why": a.reason})
+    st.close()
+    print(f"goal {a.class_name} refuted: {a.reason}")
 
 
 def cmd_report(a):
@@ -110,11 +137,22 @@ def cmd_report(a):
                 "real defect, class not attributed - do not send it under this class" if f["poe"] == 3
                 else "spike only")
         print(f"POE {f['poe']} [{mark}] {f['cls']}: {f['title']}")
-    un = st.uncovered_goals(a.task)
-    if un:
-        print(f"\n{len(un)} goals never closed - an unrun goal is not an absence of the bug:")
-        for g in un:
-            print(f"  {g['cls']}")
+    ab = st.absence(a.task)
+    print()
+    if ab["refuted"]:
+        print(f"tested and refuted ({len(ab['refuted'])}): {', '.join(ab['refuted'])}")
+    if ab["exhausted"]:
+        print(f"attempt cap reached, no answer ({len(ab['exhausted'])}): {', '.join(ab['exhausted'])}")
+    if ab["stalled"]:
+        print(f"STALLED - open, no work queued, task is neither progressing nor finished "
+              f"({len(ab['stalled'])}): {', '.join(ab['stalled'])}")
+    if ab["not_assessed"]:
+        print(f"NOT ASSESSED - no probe produced a conclusion ({len(ab['not_assessed'])}): "
+              f"{', '.join(ab['not_assessed'])}")
+    for s2, n in (("findings", "findings"),):
+        pass
+    print()
+    print("Neither stalled nor not-assessed goals are absences of the bug. They are holes in the run.")
     if a.out:
         json.dump({"summary": s, "findings": st.findings(a.task),
                    "unclosed_goals": [g["cls"] for g in un]}, open(a.out, "w"), indent=2)
@@ -161,7 +199,15 @@ def main():
     p.add_argument("--test", required=True); p.add_argument("--target"); p.add_argument("--against")
     p.add_argument("--localize", action="store_true"); p.add_argument("--priority", type=float)
     p.add_argument("--patch", help="the claimed fix as a diff; POE 4 only if this alone stops the exploit")
+    p.add_argument("--tvl", type=float, help="value at risk reachable by the demonstrated call path")
+    p.add_argument("--chain"); p.add_argument("--block"); p.add_argument("--contract")
+    p.add_argument("--fingerprint", help="root-cause identity; duplicate findings merge on it")
     p.set_defaults(fn=cmd_verify)
+
+    p = sub.add_parser("refute"); p.add_argument("--task", required=True)
+    p.add_argument("--class", dest="class_name", required=True); p.add_argument("--reason", required=True)
+    p.add_argument("--method", default=""); p.add_argument("--priority", type=float)
+    p.set_defaults(fn=cmd_refute)
 
     p = sub.add_parser("report"); p.add_argument("--task", required=True); p.add_argument("--out")
     p.set_defaults(fn=cmd_report)

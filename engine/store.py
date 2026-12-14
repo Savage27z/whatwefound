@@ -16,11 +16,13 @@ import time
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS goal (
   id TEXT PRIMARY KEY, task TEXT, cls TEXT, priority REAL, state TEXT DEFAULT 'open',
-  why TEXT, payload TEXT, created REAL);
+  why TEXT, payload TEXT, created REAL, closed_reason TEXT, closed_evidence TEXT);
 
 CREATE TABLE IF NOT EXISTS intent (
   id TEXT PRIMARY KEY, goal TEXT, kind TEXT, probe TEXT, state TEXT DEFAULT 'open',
-  created REAL, detail TEXT);
+  created REAL, detail TEXT, key TEXT, attempts INTEGER DEFAULT 0);
+
+CREATE UNIQUE INDEX IF NOT EXISTS intent_key ON intent(key) WHERE key IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS fact (
   id TEXT PRIMARY KEY, goal TEXT, intent TEXT, summary TEXT, detail TEXT,
@@ -28,7 +30,8 @@ CREATE TABLE IF NOT EXISTS fact (
 
 CREATE TABLE IF NOT EXISTS finding (
   id TEXT PRIMARY KEY, goal TEXT, title TEXT, cls TEXT, poe INTEGER DEFAULT 0,
-  status TEXT DEFAULT 'claimed', evidence TEXT, created REAL);
+  status TEXT DEFAULT 'claimed', evidence TEXT, created REAL,
+  fingerprint TEXT, tvl_at_risk REAL, binding TEXT);
 
 CREATE TABLE IF NOT EXISTS edge (
   src TEXT, dst TEXT, kind TEXT);
@@ -63,11 +66,25 @@ class Store:
             (gid, task, cls, priority, gid, why, json.dumps(payload or {}), time.time()))
         return gid
 
-    def add_intent(self, goal, kind, probe, detail=""):
-        iid = f"i:{goal}:{abs(hash((kind, probe))) % 10**10}"
-        self.db.execute("INSERT OR IGNORE INTO intent(id,goal,kind,probe,state,created,detail) "
-                        "VALUES(?,?,?,?, 'open', ?, ?)", (iid, goal, kind, probe, time.time(), detail))
+    def add_intent(self, goal, kind, probe, detail="", key=None):
+        """`key` is the structural identity of the probe: class|function|target|method.
+
+        It exists because a lexical fingerprint is defeated by paraphrase. "fuzz withdraw() for
+        reentrancy" and "fuzz withdraw() for reentrancy with a callback" are the same experiment,
+        and a system that dispatches both pays for it twice.
+        """
+        probe_norm = " ".join(probe.lower().split())
+        iid = f"i:{goal}:{abs(hash((kind, probe_norm))) % 10**10}"
+        self.db.execute(
+            "INSERT OR IGNORE INTO intent(id,goal,kind,probe,state,created,detail,key) "
+            "VALUES(?,?,?,?, 'open', ?, ?, ?)",
+            (iid, goal, kind, probe, time.time(), detail, key))
         self.db.execute("INSERT OR IGNORE INTO edge(src,dst,kind) VALUES(?,?, 'spawns')", (goal, iid))
+        if key:
+            n = self.db.execute("SELECT COUNT(*) c FROM intent WHERE key=?", (key,)).fetchone()["c"]
+            if n > 1:
+                self.db.execute("UPDATE intent SET state='duplicate' WHERE key=? AND id<>? "
+                                "AND state='open'", (key, iid))
         return iid
 
     def add_fact(self, goal, intent, summary, detail="", confidence="observed"):
@@ -79,21 +96,57 @@ class Store:
         self.db.execute("INSERT OR IGNORE INTO edge(src,dst,kind) VALUES(?,?, 'derived_from')", (fid, goal))
         return fid
 
-    def add_finding(self, goal, title, cls, poe, status, evidence):
-        fid = f"x:{goal}:{abs(hash(title)) % 10**10}"
-        self.db.execute("INSERT OR REPLACE INTO finding(id,goal,title,cls,poe,status,evidence,created) "
-                        "VALUES(?,?,?,?,?,?,?,?)", (fid, goal, title, cls, poe, status,
-                                                    json.dumps(evidence), time.time()))
+    def add_finding(self, goal, title, cls, poe, status, evidence, fingerprint=None,
+                    tvl_at_risk=None, binding=None):
+        """Merge by root-cause fingerprint rather than by title.
+
+        The same reentrancy reported three times destroys triage trust, and title matching does not
+        catch it: three differently-worded titles are one defect. The fingerprint is
+        class|contract|function|invariant.
+        """
+        if fingerprint:
+            prior = self.db.execute("SELECT id FROM finding WHERE fingerprint=? AND poe>=?",
+                                    (fingerprint, poe)).fetchone()
+            if prior:
+                return prior["id"]
+        fid = f"x:{goal}:{abs(hash((fingerprint or title))) % 10**10}"
+        self.db.execute(
+            "INSERT OR REPLACE INTO finding(id,goal,title,cls,poe,status,evidence,created,"
+            "fingerprint,tvl_at_risk,binding) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+            (fid, goal, title, cls, poe, status, json.dumps(evidence), time.time(),
+             fingerprint, tvl_at_risk, json.dumps(binding or {})))
         self.db.execute("INSERT OR IGNORE INTO edge(src,dst,kind) VALUES(?,?, 'proves')", (fid, goal))
         return fid
 
     # --- state -----------------------------------------------------------------
-    def close_goal(self, gid, state):
-        assert state in ("met", "exhausted", "blocked"), state
-        self.db.execute("UPDATE goal SET state=? WHERE id=?", (state, gid))
+    def close_goal(self, gid, state, reason=None, evidence=None):
+        """`refuted` is a first-class outcome.
+
+        Most hypotheses in a bounty are negative, and a system that cannot record "tested, not
+        present, here is what I ran" leaves every negative goal open forever - which is how a task
+        ends up running with no work left and looking healthy.
+        """
+        assert state in ("met", "refuted", "exhausted", "blocked"), state
+        self.db.execute("UPDATE goal SET state=?, closed_reason=?, closed_evidence=? WHERE id=?",
+                        (state, reason, json.dumps(evidence or {}) if evidence else None, gid))
+
+    MAX_ATTEMPTS = 3
 
     def close_intent(self, iid, state="done"):
         self.db.execute("UPDATE intent SET state=? WHERE id=?", (state, iid))
+
+    def attempt(self, iid):
+        """Count an attempt and retire the intent once it has been retried past the cap.
+
+        ARTEX states 'probe at most 3 times' in the prompt. A prompt is not an enforcement
+        mechanism, so this is a row update.
+        """
+        self.db.execute("UPDATE intent SET attempts=attempts+1 WHERE id=?", (iid,))
+        row = self.db.execute("SELECT attempts FROM intent WHERE id=?", (iid,)).fetchone()
+        if row and row["attempts"] >= self.MAX_ATTEMPTS:
+            self.db.execute("UPDATE intent SET state='exhausted' WHERE id=?", (iid,))
+            return False
+        return True
 
     def goals(self, task, state="open"):
         q = "SELECT * FROM goal WHERE task=?" + (" AND state=?" if state else "")
@@ -115,6 +168,46 @@ class Store:
         """Goals with no finding and no closing reason - the ones that were never actually settled."""
         return [g for g in self.goals(task, None) if g["state"] == "open"]
 
+    def absence(self, task):
+        """Separate the four ways a goal can be missing an answer.
+
+        Collapsing them into "unconfirmed" is how a gap disappears from a report: a goal nobody
+        looked at and a goal tested and refuted are opposite facts, and a stalled goal is worse
+        than either because it looks like work in progress.
+        """
+        out = {"not_assessed": [], "refuted": [], "stalled": [], "exhausted": [], "met": []}
+        intents = {i["goal"]: i for i in self.open_intents(task)}
+        for g in self.goals(task, None):
+            cls = g["cls"]
+            if g["state"] == "met":
+                out["met"].append(cls)
+            elif g["state"] == "refuted":
+                out["refuted"].append(cls)
+            elif g["state"] == "exhausted":
+                out["exhausted"].append(cls)
+            elif g["state"] == "open":
+                n = self.db.execute("SELECT COUNT(*) c FROM intent WHERE goal=? AND state!='open'",
+                                    (g["id"],)).fetchone()["c"]
+                total = self.db.execute("SELECT COUNT(*) c FROM intent WHERE goal=?",
+                                        (g["id"],)).fetchone()["c"]
+                if total == 0 or n == 0:
+                    out["not_assessed"].append(cls)
+                elif g["id"] not in intents:
+                    out["stalled"].append(cls)
+                else:
+                    out["not_assessed"].append(cls)
+        return out
+
+    def stalled(self, task):
+        """Goals that are open with no open intents - the silent-zombie condition.
+
+        A task in this state is not progressing and not finished. Reporting it is the difference
+        between a run that failed and a run that looks fine.
+        """
+        open_goals = {g["id"] for g in self.goals(task, "open")}
+        busy = {i["goal"] for i in self.open_intents(task)}
+        return [g["cls"] for g in self.goals(task, "open") if g["id"] not in busy]
+
     def summary(self, task):
         g = self.goals(task, None)
         found = self.findings(task)
@@ -124,6 +217,8 @@ class Store:
             "goals_open": sum(1 for x in g if x["state"] == "open"),
             "goals_met": sum(1 for x in g if x["state"] == "met"),
             "goals_exhausted": sum(1 for x in g if x["state"] == "exhausted"),
+            "goals_refuted": sum(1 for x in g if x["state"] == "refuted"),
+            "goals_stalled": len(self.stalled(task)),
             "intents": self.db.execute(
                 "SELECT COUNT(*) c FROM intent i JOIN goal g ON g.id=i.goal WHERE g.task=?", (task,)
             ).fetchone()["c"],

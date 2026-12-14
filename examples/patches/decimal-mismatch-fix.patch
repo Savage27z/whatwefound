@@ -1,0 +1,13 @@
+--- a/src/Protocol.sol	2026-12-14 15:27:42.786499641 +0000
++++ b/src/Protocol.sol	2026-12-14 15:27:42.834499602 +0000
+@@ -29,7 +29,9 @@
+ 
+     function price() public view returns (uint256) {
+         (, int256 ans, , , ) = feed.latestRoundData();
+-        return uint256(ans) * PRICE_SCALE;
++        uint8 d = feed.decimals();
++        if (d < 18) return uint256(ans) * (10 ** (18 - d));
++        return uint256(ans) / (10 ** (d - 18));
+     }
+ 
+     function deposit(uint256 amt) external {

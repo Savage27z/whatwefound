@@ -36,6 +36,7 @@ behind each and for the honest list of what is still weak.
 | `mcp/corpus_server.py` | the corpus as an MCP server (stdio or Streamable HTTP), so an autonomous engine's workers can query it as tools instead of shelling out |
 | `tools/` | query, validate, normalise, merge, repair, report, ingest and `hunt.py` (turns the corpus into a goal graph for a live target) CLIs |
 | `engine/` | **[docs/engine.md](docs/engine.md)** — the loop with an evidence standard: a SQLite goal graph plus a verifier that only calls a claim real when the *claimed fix* stops the exploit |
+| `study/` | **[ARTEX studied](study/README.md)** — 1,600 lines of source reading on how an autonomous pentest engine actually works, how good it is, where its evidence model breaks on smart contracts, and what this repo does instead |
 
 ## Use it
 

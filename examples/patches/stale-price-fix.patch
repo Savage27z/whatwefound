@@ -1,0 +1,12 @@
+--- a/src/Protocol.sol	2026-12-14 15:27:42.786499641 +0000
++++ b/src/Protocol.sol	2026-12-14 15:27:42.834499602 +0000
+@@ -28,7 +28,8 @@
+     }
+ 
+     function price() public view returns (uint256) {
+-        (, int256 ans, , , ) = feed.latestRoundData();
++        (, int256 ans, , uint256 updatedAt, ) = feed.latestRoundData();
++        require(block.timestamp - updatedAt <= 1 hours, "stale answer");
+         return uint256(ans) * PRICE_SCALE;
+     }
+ 
