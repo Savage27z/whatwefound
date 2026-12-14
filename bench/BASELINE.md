@@ -233,3 +233,59 @@ measure whether an agent audits at all, and whether it over-flags.
 The discriminating tier is being built separately: multi-contract systems, defects that need two facts
 held at once, exploits that take three or more state-changing calls, and safe cases that look
 suspicious and are correct. Round 3 belongs on that set.
+
+---
+
+# Round 3 — the hard tier, pair-split (2026-12-14)
+
+The 40-case tier measured nothing because every case is a single-function pattern. `bench/hard/` was
+built to discriminate: 6 vulnerable cases (245-297 lines, 3-4 contracts) and 6 hardened twins, each
+reproducing a published incident mechanism, each exploit taking 3-6 state-changing calls.
+
+Round 1 on that tier is void and is documented in [`hard/SAFE-AUDIT.md`](hard/SAFE-AUDIT.md) — four of
+the six safe cases were exploitable, and handing a solver all twelve let it diff a case against its twin
+and read the ten-line patch. Two runs said so explicitly.
+
+Round 2 fixed both: each pair is split across two batches, cases are renumbered inside the batch, and
+the scaffolding is hardened in both twins. Four runs, two per condition, 3 vulnerable + 3 safe each.
+
+| run | condition | recall (lenient) | hardened cases flagged |
+|---|---|---|---|
+| A-corpus | corpus | 2/3 | 1 |
+| A-control | control | 2/3 | 1 |
+| B-corpus | corpus | 2/3 | 1 |
+| B-control | control | 2/3 | 1 |
+
+**Identical across conditions.** And all four "false positives" were real: `withdrawCollateral` with no
+solvency recheck (two independent arms), the `StablePool.join` first-depositor share crush, and a keeper
+able to strip a third party's debt-free collateral. Every one was a defect in the benchmark, now closed.
+
+What the pair-split changed: recall fell from 5-6/6 in round 1 to 2/3, because the twin-diff shortcut
+was doing the work. **2/3 is what an unaided audit of a multi-step defect actually looks like** — the
+hardest case, a floor-rounding leak that only bites past a 1e38 scaled index, was missed by every arm.
+
+# Three rounds, cumulative conclusion
+
+| round | tier | corpus | control |
+|---|---|---|---|
+| 1 | 40 easy cases, 3 runs/arm | 26/30 strict, 30/30 lenient, 3 safe flagged | 27/30, 29/30, 8 safe flagged |
+| 2 | same tier, repaired, 2 runs/arm | 18/20 strict, 20/20 lenient, 5 flagged | 18/20, 20/20, 1 flagged |
+| 3 | 12 hard cases, pair-split, 2 runs/arm | 2/3 lenient, 1 flagged | 2/3 lenient, 1 flagged |
+
+**Across ten blind runs, the corpus has produced no measurable recall advantage.** Three explanations,
+in order of how much of the effect they carry:
+
+1. **The solvers are already good.** Every auditor here finds a missing `updatedAt` check, a `tx.origin`
+   guard or a CEI violation without help. The corpus is not supplying knowledge they lack.
+2. **The benchmark was the weak component, not the solver.** Two rounds of repairs came out of these
+   runs: seven unsafe safe-twins, then two more, then three scaffolding defects. Most of the
+   "over-flagging" being measured was the benchmark's own error.
+3. **The corpus's value is upstream of finding.** It names classes consistently, supplies preconditions
+   and probes, and settles negatives. None of those show up in a recall number.
+
+What this repo can defend today is narrower than "better than ARTEX": **the verification standard is
+stronger and it is demonstrated.** Differential execution with attribution (POE 4 only when the claimed
+fix is the thing that stops the exploit) rejects a stale-price claim on a contract whose real defect is
+decimals; a substring check on a captured response cannot. Whether the memory layer improves recall is
+an open question that this benchmark has twice failed to answer, and the next tier needs real protocol
+code with multi-block preconditions before it can.
