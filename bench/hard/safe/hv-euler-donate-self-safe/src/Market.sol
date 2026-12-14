@@ -86,10 +86,10 @@ contract Market {
 
     /// @notice Housekeeping entry point: move unneeded collateral out of a
     ///         position and into the protocol reserve. Keepers may do this for
-    ///         any account; the account itself is trusted to size its own
-    ///         donation.
+    ///         any account that carries a borrow to keep covered; the account
+    ///         itself is trusted to size its own donation.
     function donateToReserves(address account, uint256 amount) external {
-        require(msg.sender == account || isKeeper[msg.sender], "not authorised");
+        require(msg.sender == account || (isKeeper[msg.sender] && debtOf[account] != 0), "not authorised");
         require(collateralOf[account] >= amount, "collateral");
         collateralOf[account] -= amount;
         reserves.park(account, amount);

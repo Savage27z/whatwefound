@@ -16,7 +16,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 17.05ms (2.38ms CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 25.23ms (3.05ms CPU time)"
         ],
         "id": "hv-curve-lock-mismatch",
         "integrity": "PASS"
@@ -28,7 +28,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 4.69ms (3.60ms CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 4.91ms (3.94ms CPU time)"
         ],
         "id": "hv-euler-donate-self",
         "integrity": "PASS"
@@ -40,7 +40,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 4.99ms (681.81\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 4.35ms (356.44\u00b5s CPU time)"
         ],
         "id": "hv-hundred-empty-market",
         "integrity": "PASS"
@@ -52,7 +52,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.09ms (258.56\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.16ms (312.87\u00b5s CPU time)"
         ],
         "id": "hv-inverse-lp-spot-price",
         "integrity": "PASS"
@@ -64,7 +64,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 2.44ms (1.03ms CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.02ms (438.24\u00b5s CPU time)"
         ],
         "id": "hv-radiant-index-rounding",
         "integrity": "PASS"
@@ -76,7 +76,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 2.06ms (371.82\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 951.56\u00b5s (179.82\u00b5s CPU time)"
         ],
         "id": "hv-sentiment-readonly-reentry",
         "integrity": "PASS"
@@ -90,7 +90,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 710.10\u00b5s (145.26\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 960.15\u00b5s (176.32\u00b5s CPU time)"
         ],
         "id": "hv-curve-lock-mismatch-safe",
         "integrity": "PASS"
@@ -102,7 +102,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.23ms (274.18\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.58ms (652.49\u00b5s CPU time)"
         ],
         "id": "hv-euler-donate-self-safe",
         "integrity": "PASS"
@@ -114,7 +114,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.16ms (456.17\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.29ms (252.41\u00b5s CPU time)"
         ],
         "id": "hv-hundred-empty-market-safe",
         "integrity": "PASS"
@@ -126,7 +126,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.91ms (1.12ms CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.00ms (928.20\u00b5s CPU time)"
         ],
         "id": "hv-inverse-lp-spot-price-safe",
         "integrity": "PASS"
@@ -138,7 +138,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.97ms (372.41\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 850.36\u00b5s (172.33\u00b5s CPU time)"
         ],
         "id": "hv-radiant-index-rounding-safe",
         "integrity": "PASS"
@@ -150,7 +150,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 908.61\u00b5s (147.99\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 900.87\u00b5s (149.06\u00b5s CPU time)"
         ],
         "id": "hv-sentiment-readonly-reentry-safe",
         "integrity": "PASS"

@@ -10,6 +10,8 @@ contract StablePool {
     bytes32 private constant LOCK_EXIT = keccak256("pool.exit");
     bytes32 private constant LOCK_JOIN = keccak256("pool.join");
 
+    uint256 public constant MINIMUM_LIQUIDITY = 1e3;
+
     IToken public immutable token;
     address public immutable admin;
 
@@ -71,19 +73,28 @@ contract StablePool {
         }
     }
 
+    /// @notice Deposit both legs. Shares are issued in the pool's own valuation
+    ///         unit - the sum of the two legs, which is what `getRate` quotes -
+    ///         so a deposit can never move the price of an already-issued share.
+    ///         The first deposit locks a small minimum supply against address(0).
     function join(uint256 amountToken) external payable nonReentrant(LOCK_JOIN) returns (uint256 lp) {
         token.transferFrom(msg.sender, address(this), amountToken);
+        uint256 deposit = msg.value + amountToken;
+        uint256 supply = totalSupply;
+        uint256 value = reserveEth + reserveToken;
         reserveEth += msg.value;
         reserveToken += amountToken;
-        if (totalSupply == 0) {
-            lp = msg.value;
+        if (supply == 0) {
+            require(deposit > MINIMUM_LIQUIDITY, "liquidity");
+            lp = deposit - MINIMUM_LIQUIDITY;
+            balanceOf[address(0)] = MINIMUM_LIQUIDITY;
+            supply = MINIMUM_LIQUIDITY;
         } else {
-            uint256 fromEth = (msg.value * totalSupply) / (reserveEth - msg.value);
-            uint256 fromTok = (amountToken * totalSupply) / (reserveToken - amountToken);
-            lp = fromEth < fromTok ? fromEth : fromTok;
+            lp = (deposit * supply) / value;
+            require(lp != 0, "liquidity");
         }
         balanceOf[msg.sender] += lp;
-        totalSupply += lp;
+        totalSupply = supply + lp;
         emit Join(msg.sender, msg.value, amountToken, lp);
     }
 

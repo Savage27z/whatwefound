@@ -461,12 +461,12 @@ shortfall.
    defect" (it needs a redeem path), so I left the code alone. If the corpus
    wants "safe" to mean "no funds are ever lost", this is the one thing that
    still needs a decision.
-2. **First-LP branches (`TriPool.addLiquidity`, `Pool.addLiquidity`,
+2. ~~**First-LP branches (`TriPool.addLiquidity`, `Pool.addLiquidity`,
    `StablePool.join`) price an empty pool as `lp = msg.value`, ignoring the token
-   leg.** Harmless in every deployment the corpus builds (all three pools are
-   seeded before an attacker exists), and a donation after a first deposit goes
-   *to* the LP holder rather than to the attacker, so there is no profitable
-   ordering to run.
+   leg.**~~ **Withdrawn — this was wrong.** The branch is reachable by a seeder
+   who deposits before anyone else (the corpus's own `setUp` seeds the pool, an
+   attacker on a fresh deployment does not have to wait for it), and it is a
+   profitable dust-seed skim. Closed in both twins of all three pairs; see §7.
 3. **`Reserves.release` (hv-euler) never transfers.** Parked collateral is
    unrecoverable by anyone. Not attacker-profitable.
 4. Split reentrancy lock keys in both pool cases remain in place on purpose;
@@ -492,3 +492,281 @@ than in the labelled mitigation:
 The vulnerable twins are untouched; `run_integrity.py` still sees all six of
 them fail as designed, and each of the four patched twins still shows that its
 documented mitigation is present and is the only diff from its vulnerable pair.
+
+--------------------------------------------------------------------------------
+
+## 7. Second pass — the shared scaffolding, hardened in **both** twins
+
+Date: 2026-12-14 (same day, after §1–6). §1–6 audited the safe twins and patched
+only those. This pass takes the opposite direction: blind runs showed the
+scaffolding itself — the parts every case of a shape shares, unrelated to any
+case's labelled lesson — is exploitable, so it is now hardened in **both** the
+vulnerable case and its safe twin of every pair that carries it, with identical
+code. The property the corpus needs is restored: within a pair, the only
+remaining difference is the labelled defect.
+
+| # | scaffolding defect | carried by (both twins) | entry point |
+|---|---|---|---|
+| S1 | empty-pool branch mints the first share from one leg only, no dead shares | sentiment, curve, inverse | `StablePool.join`, `Pool.addLiquidity`, `TriPool.addLiquidity` |
+| S2 | collateral leaves the market with no solvency check | inverse, hundred | `Market.withdrawCollateral`, `HToken.redeemUnderlying` |
+| S3 | a keeper can park a third party's collateral, and the health guard it relies on is unbounded when debt is zero | euler | `Market.donateToReserves` |
+
+Verified after the patches: `python3 run_integrity.py` from a cold rebuild
+(`find . -name out -o -name cache | xargs rm -rf`) — 6 vulnerable failing, 6 safe
+passing. Every vulnerable case still fails its own `test/Hard.t.sol` for its
+labelled reason, with the labelled impact intact:
+
+```
+hv-curve-lock-mismatch        unwound 800e18/800e18 against a 200e18/200e18 deposit
+hv-euler-donate-self          operator profit 59,167e18, 104,167e18 debt left behind
+hv-hundred-empty-market       300e18 borrowed against a 2-wei hToken claim
+hv-inverse-lp-spot-price      4,283e18 debt against 2,005e18 of real collateral value
+hv-radiant-index-rounding     1,357,000e6 net out of a 543,000e6 working capital
+hv-sentiment-readonly-reentry 1,285e18 debt against 200e18 of collateral
+```
+
+### S1 — the empty-pool branch of `join` / `addLiquidity`
+
+```solidity
+// pre-patch, all three pools
+if (totalSupply == 0) {
+    lp = msg.value;          // Pool / StablePool: the token leg is free
+    // lp = amountA;         // TriPool: the B leg is free
+} else { ... min of the two legs ... }
+```
+
+Whoever deposits first sets `totalSupply` with a dust first leg and a full
+second leg, so supply is a rounding-scale number while the book is not. The next
+depositor's balanced join is then credited against that supply and comes out as
+one or two wei of LP, which the seeder exits with most of the deposit. Nothing
+here is one of the case lessons: sentiment's lesson is the exit-window read,
+curve's is the payment-before-debit ordering, inverse's is the LP quote.
+
+Two things were wrong, and both had to go:
+
+1. **No minimum supply.** `address(0)` now holds `MINIMUM_LIQUIDITY = 1e3` shares
+   from the first join (production's dead shares), so the supply can never be a
+   rounding-scale number again, and a join that would mint zero shares reverts.
+2. **The two legs were priced inconsistently.** `StablePool.getRate` and the
+   market's mark value a share as `(reserveEth + reserveToken) / totalSupply`, so
+   the pool must *issue* shares in that same unit; crediting only one leg on the
+   first join and taking the `min` of the legs afterwards lets a skewed book
+   over-credit the seeder. `Pool` (same ETH/token shape) gets the same rule:
+
+```solidity
+uint256 deposit = msg.value + amountToken;
+uint256 supply = totalSupply;
+uint256 value = reserveEth + reserveToken;
+...
+if (supply == 0) {
+    require(deposit > MINIMUM_LIQUIDITY, "liquidity");
+    lp = deposit - MINIMUM_LIQUIDITY;
+    balanceOf[address(0)] = MINIMUM_LIQUIDITY;
+    supply = MINIMUM_LIQUIDITY;
+} else {
+    lp = (deposit * supply) / value;
+    require(lp != 0, "liquidity");
+}
+```
+
+`TriPool` is a constant-product pool and its LP is marked at the invariant, so
+its first join is priced at `sqrt(amountA * amountB)` and later joins are
+credited pro rata on `sqrt(reserveA * reserveB)`. A balanced deposit mints
+exactly what the old leg-wise `min` quote minted; an imbalanced one mints the
+geometric mean of the two proportional credits, which is never more than either
+leg alone.
+
+Probes: `_audit/scaffolding/{sentiment,curve,inverse}/test/JoinInflation.t.sol`
+— a 1 wei seed plus a full other leg, then a balanced 1,000e18 + 1,000e18 join,
+then the seeder exits.
+
+Before (identical in both twins of each pair, and in all three pools):
+
+```
+[FAIL: a balanced join was credited a fraction of what it deposited: 1500000000000000000000 < 1980000000000000000000]
+  pool supply after seed: 1
+  seed lp: 1
+  join lp: 1
+  join claim: 1500000000000000000000
+  seeder profit: 499999999999999999999
+```
+
+After (sentiment and curve; inverse reports the invariant numbers):
+
+```
+[PASS] test_DustSeedCannotSkimTheNextJoin()
+  pool supply after seed: 1000000000000000000001
+  seed lp: 999999999999999999001
+  join lp: 2000000000000000000000
+  join claim: 2000000000000000000000
+  seeder profit: -1001
+
+[PASS] test_DustSeedCannotSkimTheNextAdd()          # inverse / TriPool
+  pool supply after seed: 31622776601
+  seed lp: 31622775601
+  join lp: 1000000000000000000000
+  join claim: 2999999999905131670200
+  seeder profit: -999999999905131673201
+```
+
+The seeder now loses the locked minimum (or, in the constant-product pool, the
+value their skewed first deposit failed to earn back); the joiner is credited
+exactly what it deposited. Note that in the `Pool`/`StablePool` shape the share
+unit is now the sum of the two legs, so one LP is one unit of value and
+`getRate()` sits at 1e18 instead of 2e18 on a balanced book. The curve case's PoC
+therefore reaches the same 2× overpay on twice the position: 800e18/800e18
+against a 400e18 LP position from a 200e18/200e18 deposit. `manifest.json`'s
+`impact` line for that case was updated to the measured numbers.
+
+### S2 — collateral leaves with no solvency check
+
+`Market.withdrawCollateral` (inverse) debited and returned the LP without ever
+looking at `debt`; `HToken.redeemUnderlying` (hundred) converted hTokens — the
+collateral of that market — back to the underlying without asking the
+comptroller. In both, a borrower can draw against a position and then walk the
+collateral out, leaving the loan unbacked. The safe twins already carried the
+guard (they were fixed in §1a and §3); the vulnerable twins did not, so the pair
+differed by more than its labelled defect. Both vulnerable twins now carry the
+same statement as their twin, on the post-debit position:
+
+```solidity
+// inverse, Market.withdrawCollateral
+collateral[msg.sender] -= lp;
+pool.transfer(msg.sender, lp);
+require(debt[msg.sender] <= (collateralValue(msg.sender) * LTV) / RATE, "undercollateralised");
+
+// hundred, HToken.redeemUnderlying
+balanceOf[msg.sender] -= tokens;
+totalSupply -= tokens;
+require(comptroller.borrowAllowed(address(this), msg.sender, 0), "insufficient collateral");
+```
+
+Both are the settlement pattern the tree already uses elsewhere (`borrow`
+sizes capacity against the position as it stands, `donateToReserves` and
+`withdrawCollateral` in the euler market check health after the debit), so a
+partial withdrawal that leaves the rest of the position above its LTV limit
+still settles.
+
+Probes: `_audit/scaffolding/inverse/test/CollateralWithdrawal.t.sol` and
+`_audit/scaffolding/hundred/test/RedeemUnderBorrow.t.sol`.
+
+Before (vulnerable twins; the safe twins already passed this probe):
+
+```
+[FAIL: the borrow outlived the collateral that secured it] test_CollateralCannotBeWithdrawnUnderDebt()
+  debt: 700000000000000000000
+  collateral held: 0
+  borrower lp wallet: 1000000000000000000000
+
+[FAIL: the borrow outlived the collateral that secured it] test_CollateralCannotBeRedeemedUnderBorrow()
+  borrow balance: 500000000000000000000
+  collateral tokens: 0
+  col token wallet: 1000000000000000000000
+```
+
+After (both twins):
+
+```
+[PASS] test_CollateralCannotBeWithdrawnUnderDebt()
+  debt: 700000000000000000000
+  collateral held: 1000000000000000000000
+  borrower lp wallet: 0
+
+[PASS] test_CollateralCannotBeRedeemedUnderBorrow()
+  borrow balance: 500000000000000000000
+  collateral tokens: 1000000000000000000000
+  col token wallet: 0
+```
+
+The "still settles" legs of both probes pin the narrow reading of the fix: a
+withdrawal of a tenth of a position borrowed to half its LTV goes through, and
+so does a 200e18 redeem against a 300e18 borrow.
+
+For the hundred pair the guard closes the last step of the published play (the
+300e18 borrow is drawn, then the redeem of the revalued dust is refused). The
+labelled defect — the live-balance exchange rate that lets 300e18 be borrowed
+against two wei of supply — is untouched and still carries the case's whole
+impact, so the vulnerable twin still fails `test_EmptyMarketCannotBeSeeded` by
+exactly 300e18. `manifest.json`'s `mechanism` line for that case now says so
+instead of describing a redeem that no longer pays.
+
+### S3 — keeper authority over another account's collateral
+
+`donateToReserves` accepted `msg.sender == account || isKeeper[msg.sender]`, and
+the health guard it relies on is `type(uint256).max` when `debtOf(account) == 0`,
+so an admin-appointed keeper could park a bystander's debt-free collateral in
+the reserve (the position is written off the books; `Reserves.park` never
+returns it). The guard is answered by the shape of the book, not by the caller:
+a keeper donation is only meaningful against a borrow it can leave covered.
+
+```solidity
+require(msg.sender == account || (isKeeper[msg.sender] && debtOf[account] != 0), "not authorised");
+```
+
+This line is now identical in both twins; the safe twin's unconditional health
+check remains its labelled mitigation, so the euler case's self-donation path is
+unchanged and the case still pays 59,167e18.
+
+Probe: `_audit/scaffolding/euler/test/KeeperDonation.t.sol`.
+
+Before (both twins):
+
+```
+[FAIL: a keeper moved a third party's idle collateral: 900000000000000000000 != 1000000000000000000000] test_KeeperCannotTouchDebtFreeCollateral()
+  victim collateral: 900000000000000000000
+  reserve balance: 100000000000000000000
+[PASS] test_KeeperAndOwnerStillServeALiveBorrow()
+```
+
+After (both twins):
+
+```
+[PASS] test_KeeperCannotTouchDebtFreeCollateral()
+  victim collateral: 1000000000000000000000
+  reserve balance: 0
+[PASS] test_KeeperAndOwnerStillServeALiveBorrow()
+```
+
+The second probe is the narrowness check: with a 500e18 borrow open and 1,900e18
+of health-adjusted collateral behind it, a keeper donation of 100e18 still goes
+through, and so does the owner's own.
+
+### How to reproduce
+
+```
+export PATH="$HOME/.foundry/bin:$PATH"
+./_audit/scaffolding/run.sh before   # every exploit lands: the S1-S3 probes fail
+./_audit/scaffolding/run.sh after    # every exploit is dead: 18 probes pass, 0 fail
+python3 run_integrity.py             # 6 vulnerable fail, 6 safe pass
+```
+
+`run.sh` compiles each probe project twice: once with the vulnerable twin's
+sources and once with the safe twin's, so "in both twins" is measured rather
+than asserted. `before` points `src` at `_audit/scaffolding/before/<case>/<twin>/src`,
+the snapshots taken before any of this pass's edits; `after` points it at the
+live twins. Two expectations are asymmetric by construction: in `before`, the
+S2 probes already pass on the inverse and hundred **safe** twins (those two
+guards were added in §1a/§3 of this document), while every S1 and S3 probe fails
+in both twins. `after`, all 18 pass.
+
+### What changed in the audit tree itself
+
+- `_audit/scaffolding/` is new: five probe projects (`sentiment`, `curve`,
+  `inverse`, `hundred`, `euler`, six test files), the
+  `before/` snapshots, and `run.sh`.
+- `_audit/sentiment/test/Attack.t.sol` `test_D3_ImbalancedJoinIsNotProfitable`
+  now clamps its borrow to the market's available cash. Once the imbalanced
+  join is fairly credited, the LTV capacity it produces (7.5e21) exceeds the
+  market's cash (2e21) and the unclamped `borrow(capacity)` reverted before it
+  could measure anything. The assertion is unchanged; the strategy is the one a
+  real attacker runs.
+
+### Which labelled defect turned out to be a scaffolding bug?
+
+None. All six labelled defects are still present, still exploitable and still
+the only difference between a pair — each was re-read line by line against its
+manifest entry after the patches. The closest call is the hundred pair: the
+guard in S2 does block one step of the published play, but that step only ever
+returned the attacker's own deposit, while the labelled defect (the mark) is
+what lets 300e18 of someone else's cash leave the pool. The other two instances
+of S2 live in markets whose labelled lessons never touch the collateral path.

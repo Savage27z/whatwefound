@@ -47,10 +47,14 @@ contract Market {
         collateral[msg.sender] += lp;
     }
 
+    /// @notice Collateral only leaves the market while the rest of the position
+    ///         still covers the debt: the check runs on the post-debit position,
+    ///         so the LP that backs a borrow cannot be walked off with.
     function withdrawCollateral(uint256 lp) external {
         require(collateral[msg.sender] >= lp, "collateral");
         collateral[msg.sender] -= lp;
         pool.transfer(msg.sender, lp);
+        require(debt[msg.sender] <= (collateralValue(msg.sender) * LTV) / RATE, "undercollateralised");
     }
 
     function collateralValue(address who) public view returns (uint256) {

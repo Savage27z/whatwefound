@@ -8,6 +8,7 @@ contract TriPool {
     uint256 public constant RATE = 1e18;
     uint256 public constant FEE_BPS = 30;
     uint256 public constant BPS = 10_000;
+    uint256 public constant MINIMUM_LIQUIDITY = 1e3;
 
     IToken public immutable tokenA;
     IToken public immutable tokenB;
@@ -51,22 +52,42 @@ contract TriPool {
         return true;
     }
 
+    /// @notice Deposit both legs. Shares are issued pro rata on the pool
+    ///         invariant, sqrt(reserveA * reserveB), which is also how the pool
+    ///         values a share; a balanced deposit mints exactly what a leg-wise
+    ///         pro rata quote would. The first deposit sets the price at that
+    ///         same invariant and locks a small minimum supply against
+    ///         address(0), so a dust deposit cannot set the share price and a
+    ///         later joiner is never credited on a skewed book.
     function addLiquidity(uint256 amountA, uint256 amountB) external returns (uint256 lp) {
         uint256 supply = totalSupply;
-        if (supply == 0) {
-            lp = amountA;
-        } else {
-            uint256 fromA = (amountA * supply) / reserveA;
-            uint256 fromB = (amountB * supply) / reserveB;
-            lp = fromA < fromB ? fromA : fromB;
-        }
         tokenA.transferFrom(msg.sender, address(this), amountA);
         tokenB.transferFrom(msg.sender, address(this), amountB);
+        if (supply == 0) {
+            uint256 root = _sqrt(amountA * amountB);
+            require(root > MINIMUM_LIQUIDITY, "liquidity");
+            lp = root - MINIMUM_LIQUIDITY;
+            balanceOf[address(0)] = MINIMUM_LIQUIDITY;
+            supply = MINIMUM_LIQUIDITY;
+        } else {
+            lp = (_sqrt(amountA * amountB) * supply) / _sqrt(reserveA * reserveB);
+            require(lp != 0, "liquidity");
+        }
         reserveA += amountA;
         reserveB += amountB;
-        totalSupply += lp;
+        totalSupply = supply + lp;
         balanceOf[msg.sender] += lp;
         emit Liquidity(msg.sender, amountA, amountB, lp);
+    }
+
+    function _sqrt(uint256 x) private pure returns (uint256 z) {
+        if (x == 0) return 0;
+        z = x;
+        uint256 y = (x + 1) / 2;
+        while (y < z) {
+            z = y;
+            y = (x / y + y) / 2;
+        }
     }
 
     function removeLiquidity(uint256 lp) external returns (uint256 outA, uint256 outB) {

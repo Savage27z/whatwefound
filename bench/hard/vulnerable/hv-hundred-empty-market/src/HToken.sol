@@ -59,7 +59,9 @@ contract HToken {
     }
 
     /// @notice Redeem an amount of underlying, debiting the hToken balance that
-    ///         corresponds to it at the stored exchange rate.
+    ///         corresponds to it at the stored exchange rate. The comptroller
+    ///         has the last word: the collateral that backs an open borrow
+    ///         cannot be redeemed out from under it.
     function redeemUnderlying(uint256 amount) external returns (uint256) {
         uint256 rate = exchangeRateStored();
         uint256 tokens = (amount * RATE_SCALE) / rate;
@@ -67,6 +69,7 @@ contract HToken {
         require(getCash() >= amount, "insufficient cash");
         balanceOf[msg.sender] -= tokens;
         totalSupply -= tokens;
+        require(comptroller.borrowAllowed(address(this), msg.sender, 0), "insufficient collateral");
         underlying.transfer(msg.sender, amount);
         emit Redeem(msg.sender, amount, tokens);
         return tokens;

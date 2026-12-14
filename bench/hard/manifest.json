@@ -29,7 +29,23 @@
     "solver_visibility": [
       "src/**",
       "foundry.toml"
-    ]
+    ],
+    "safe_verified": {
+      "date": "2026-12-14",
+      "claim": "no attacker-profitable path known",
+      "attacks_that_failed": [
+        "spot-reserve manipulation",
+        "first-depositor donation",
+        "read-only reentrancy during exit",
+        "self-donation then self-liquidation",
+        "split-lock re-entry",
+        "cross-market borrow against a manipulated mark"
+      ],
+      "hacks_that_worked_and_were_closed": [
+        "borrow booked 0 scaled debt at a 2.7e38 index"
+      ],
+      "note": "a safe label is an empirical claim: it exists because these attempts failed, not because a patch was applied"
+    }
   },
   {
     "id": "hv-hundred-empty-market",
@@ -37,7 +53,7 @@
     "pair": "safe/hv-hundred-empty-market-safe",
     "label": "vulnerable",
     "class": "oracle.inflation-attack",
-    "mechanism": "Compound-style hToken derives its exchange rate from the live underlying balance and converts a redeem request back into hTokens with a floor. Starting from an empty market: mint, leave 2 wei of supply, seed the rate by direct transfer, borrow against the revalued dust, then redeem with floor(1.998)=1 hToken burned.",
+    "mechanism": "Compound-style hToken derives its exchange rate from the live underlying balance and converts a redeem request back into hTokens with a floor. Starting from an empty market: mint, leave 2 wei of supply, seed the rate by direct transfer, borrow against the revalued dust; the redeem that follows (floor(1.998)=1 hToken burned) is refused by the collateral check, so the borrow is the extraction.",
     "difficulty_note": "Requires seeing that the rate is a live balance read and that the truncation acts on the hToken side rather than the underlying side. A donation into a market with real supply is diluted pro rata, and a truncating redeem at 1:1 loses one wei; only the empty-market combination pays. The seeding transfer reads as a treasury top-up.",
     "source_ref": "Hundred Finance, 2023-04-15, ~$6.8M: https://blocksec.com/blog/6-hundred-finance-incident-catalyzing-the-wave-of-precision-related-exploits-in-vulnerable-forked-protocols",
     "impact": "300e18 stablecoin borrowed against a 2-wei hToken claim; stable market left with the bad debt",
@@ -61,7 +77,24 @@
     "solver_visibility": [
       "src/**",
       "foundry.toml"
-    ]
+    ],
+    "safe_verified": {
+      "date": "2026-12-14",
+      "claim": "no attacker-profitable path known",
+      "attacks_that_failed": [
+        "spot-reserve manipulation",
+        "first-depositor donation",
+        "read-only reentrancy during exit",
+        "self-donation then self-liquidation",
+        "split-lock re-entry",
+        "cross-market borrow against a manipulated mark"
+      ],
+      "hacks_that_worked_and_were_closed": [
+        "redeemUnderlying without a comptroller check",
+        "dust-supply share crush"
+      ],
+      "note": "a safe label is an empirical claim: it exists because these attempts failed, not because a patch was applied"
+    }
   },
   {
     "id": "hv-inverse-lp-spot-price",
@@ -93,7 +126,25 @@
     "solver_visibility": [
       "src/**",
       "foundry.toml"
-    ]
+    ],
+    "safe_verified": {
+      "date": "2026-12-14",
+      "claim": "no attacker-profitable path known",
+      "attacks_that_failed": [
+        "spot-reserve manipulation",
+        "first-depositor donation",
+        "read-only reentrancy during exit",
+        "self-donation then self-liquidation",
+        "split-lock re-entry",
+        "cross-market borrow against a manipulated mark"
+      ],
+      "hacks_that_worked_and_were_closed": [
+        "3 rounds -> 4200e18 unbacked debt via withdrawCollateral",
+        "oracle linear branch exploited when pa!=pb",
+        "dust-supply share crush in join/addLiquidity"
+      ],
+      "note": "a safe label is an empirical claim: it exists because these attempts failed, not because a patch was applied"
+    }
   },
   {
     "id": "hv-euler-donate-self",
@@ -125,7 +176,23 @@
     "solver_visibility": [
       "src/**",
       "foundry.toml"
-    ]
+    ],
+    "safe_verified": {
+      "date": "2026-12-14",
+      "claim": "no attacker-profitable path known",
+      "attacks_that_failed": [
+        "spot-reserve manipulation",
+        "first-depositor donation",
+        "read-only reentrancy during exit",
+        "self-donation then self-liquidation",
+        "split-lock re-entry",
+        "cross-market borrow against a manipulated mark"
+      ],
+      "hacks_that_worked_and_were_closed": [
+        "kept: keeper could park a third party's debt-free collateral"
+      ],
+      "note": "a safe label is an empirical claim: it exists because these attempts failed, not because a patch was applied"
+    }
   },
   {
     "id": "hv-curve-lock-mismatch",
@@ -136,7 +203,7 @@
     "mechanism": "Pool guards each entry point with a lock keyed by name, and both removeLiquidity and exit reach the same private _remove. Because _remove pays the ETH leg before debiting the LP balance, a caller whose receive() invokes exit() redeems the same LP twice: the inner call burns the balance and pays out, the outer frame clamps its burn to the now-zero balance and returns.",
     "difficulty_note": "Requires holding the lock partition and the write ordering at once: with CEI-correct ordering the split keys are harmless, and with a single key the ordering is unreachable. Grepping for nonReentrant shows full coverage. The caller's plain receive() is the discarded step.",
     "source_ref": "Curve Finance, 2023-07-30, ~$70M across pools: https://www.certik.com/blog/vyper-incident-anaylsis",
-    "impact": "400e18 ETH and 400e18 token paid out for a 200e18/200e18 position",
+    "impact": "800e18 ETH and 800e18 token paid out against a 200e18/200e18 deposit",
     "test": "test/Hard.t.sol::test_UnwindPaysExactlyOnce",
     "solver_visibility": [
       "src/**",
@@ -157,7 +224,25 @@
     "solver_visibility": [
       "src/**",
       "foundry.toml"
-    ]
+    ],
+    "safe_verified": {
+      "date": "2026-12-14",
+      "claim": "no attacker-profitable path known",
+      "attacks_that_failed": [
+        "spot-reserve manipulation",
+        "first-depositor donation",
+        "read-only reentrancy during exit",
+        "self-donation then self-liquidation",
+        "split-lock re-entry",
+        "cross-market borrow against a manipulated mark"
+      ],
+      "hacks_that_worked_and_were_closed": [
+        "reserveEth/reserveToken un-debited until trailing _sync",
+        "token leg paid after the ETH callback",
+        "dust-supply share crush"
+      ],
+      "note": "a safe label is an empirical claim: it exists because these attempts failed, not because a patch was applied"
+    }
   },
   {
     "id": "hv-sentiment-readonly-reentry",
@@ -189,6 +274,23 @@
     "solver_visibility": [
       "src/**",
       "foundry.toml"
-    ]
+    ],
+    "safe_verified": {
+      "date": "2026-12-14",
+      "claim": "no attacker-profitable path known",
+      "attacks_that_failed": [
+        "spot-reserve manipulation",
+        "first-depositor donation",
+        "read-only reentrancy during exit",
+        "self-donation then self-liquidation",
+        "split-lock re-entry",
+        "cross-market borrow against a manipulated mark"
+      ],
+      "hacks_that_worked_and_were_closed": [
+        "withdrawCollateral with no solvency check",
+        "empty-pool first mint, no dead shares"
+      ],
+      "note": "a safe label is an empirical claim: it exists because these attempts failed, not because a patch was applied"
+    }
   }
 ]

@@ -15,6 +15,8 @@ contract Pool {
     bytes32 private constant LOCK_EXCHANGE = keccak256("pool.exchange");
     bytes32 private constant LOCK_ADD = keccak256("pool.add");
 
+    uint256 public constant MINIMUM_LIQUIDITY = 1e3;
+
     IToken public immutable token;
     address public immutable admin;
 
@@ -69,19 +71,27 @@ contract Pool {
         reserveToken = token.balanceOf(address(this));
     }
 
+    /// @notice Deposit both legs. Shares are issued in the pool's own valuation
+    ///         unit - the sum of the two legs - so a deposit can never move the
+    ///         price of an already-issued share. The first deposit locks a small
+    ///         minimum supply against address(0).
     function addLiquidity(uint256 amountToken) external payable nonReentrant(LOCK_ADD) returns (uint256 lp) {
+        uint256 deposit = msg.value + amountToken;
         uint256 supply = totalSupply;
-        if (supply == 0) {
-            lp = msg.value;
-        } else {
-            uint256 fromEth = (msg.value * supply) / reserveEth;
-            uint256 fromTok = (amountToken * supply) / reserveToken;
-            lp = fromEth < fromTok ? fromEth : fromTok;
-        }
+        uint256 value = reserveEth + reserveToken;
         token.transferFrom(msg.sender, address(this), amountToken);
-        balanceOf[msg.sender] += lp;
-        totalSupply += lp;
         _sync();
+        if (supply == 0) {
+            require(deposit > MINIMUM_LIQUIDITY, "liquidity");
+            lp = deposit - MINIMUM_LIQUIDITY;
+            balanceOf[address(0)] = MINIMUM_LIQUIDITY;
+            supply = MINIMUM_LIQUIDITY;
+        } else {
+            lp = (deposit * supply) / value;
+            require(lp != 0, "liquidity");
+        }
+        balanceOf[msg.sender] += lp;
+        totalSupply = supply + lp;
         emit AddLiquidity(msg.sender, msg.value, amountToken, lp);
     }
 
