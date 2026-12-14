@@ -19,13 +19,19 @@ contract InvariantTest is Test {
         MockToken rw = new MockToken();
         Protocol p = new Protocol(address(st), address(rw));
         rw.mint(address(p), 10000);
+        rw.mint(address(this), 1000);
+        rw.approve(address(p), 1000);
 
         address attacker = address(0xA11CE);
         st.mint(attacker, 200);
         vm.startPrank(attacker);
         st.approve(address(p), 200);
         p.stake(100);
-        p.notifyReward(1000); // 1000 distributed to a 100-stake pool
+        vm.stopPrank();
+
+        p.notifyReward(1000); // the protocol funds and distributes 1000 to a 100-stake pool
+
+        vm.startPrank(attacker);
         p.stake(100);         // increase balance without settling rewardDebt
         uint256 before = rw.balanceOf(attacker);
         p.claim();

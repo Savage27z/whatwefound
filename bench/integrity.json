@@ -16,7 +16,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 668.96\u00b5s (460.09\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 574.38\u00b5s (385.08\u00b5s CPU time)"
         ],
         "id": "defi-2016-06-dao-reentrancy",
         "integrity": "PASS"
@@ -28,7 +28,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 613.06\u00b5s (403.86\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 529.49\u00b5s (350.78\u00b5s CPU time)"
         ],
         "id": "defi-2016-06-rubixi-missing-modifier",
         "integrity": "PASS"
@@ -40,7 +40,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 3.31ms (3.15ms CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 452.88\u00b5s (327.99\u00b5s CPU time)"
         ],
         "id": "defi-2017-07-parity-proxy-storage-collision",
         "integrity": "PASS"
@@ -52,7 +52,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 610.02\u00b5s (396.73\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 553.32\u00b5s (345.93\u00b5s CPU time)"
         ],
         "id": "defi-2017-11-parity-unprotected-init",
         "integrity": "PASS"
@@ -64,7 +64,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.62ms (1.47ms CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 461.33\u00b5s (282.16\u00b5s CPU time)"
         ],
         "id": "defi-2018-04-bec-batch-overflow",
         "integrity": "PASS"
@@ -76,7 +76,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 953.08\u00b5s (615.88\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 453.50\u00b5s (289.32\u00b5s CPU time)"
         ],
         "id": "defi-2018-04-tx-origin-phishing",
         "integrity": "PASS"
@@ -88,7 +88,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 460.43\u00b5s (314.07\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 579.27\u00b5s (404.25\u00b5s CPU time)"
         ],
         "id": "defi-2019-01-push-payment-dos",
         "integrity": "PASS"
@@ -100,7 +100,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 848.72\u00b5s (622.10\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 670.67\u00b5s (497.11\u00b5s CPU time)"
         ],
         "id": "defi-2020-11-cheese-bank-spot-oracle",
         "integrity": "PASS"
@@ -112,7 +112,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 855.55\u00b5s (453.06\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 502.05\u00b5s (334.59\u00b5s CPU time)"
         ],
         "id": "defi-2020-12-synthetix-reward-debt",
         "integrity": "PASS"
@@ -124,7 +124,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 421.05\u00b5s (267.70\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 591.80\u00b5s (381.72\u00b5s CPU time)"
         ],
         "id": "defi-2021-05-fee-on-transfer-vault",
         "integrity": "PASS"
@@ -136,7 +136,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.22ms (981.42\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.28ms (964.84\u00b5s CPU time)"
         ],
         "id": "defi-2021-05-flashloan-reward-amplification",
         "integrity": "PASS"
@@ -148,7 +148,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 980.96\u00b5s (609.31\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 434.23\u00b5s (297.22\u00b5s CPU time)"
         ],
         "id": "defi-2021-08-poly-network-delegatecall-injection",
         "integrity": "PASS"
@@ -160,7 +160,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 734.84\u00b5s (498.28\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 528.80\u00b5s (384.64\u00b5s CPU time)"
         ],
         "id": "defi-2021-10-router-missing-slippage",
         "integrity": "PASS"
@@ -172,7 +172,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 620.46\u00b5s (452.25\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 517.97\u00b5s (364.97\u00b5s CPU time)"
         ],
         "id": "defi-2022-01-decimal-mismatch-oracle",
         "integrity": "PASS"
@@ -184,7 +184,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 508.34\u00b5s (316.19\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 391.24\u00b5s (227.75\u00b5s CPU time)"
         ],
         "id": "defi-2022-02-merkle-amount-unbound",
         "integrity": "PASS"
@@ -196,7 +196,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 796.64\u00b5s (561.60\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 555.06\u00b5s (404.09\u00b5s CPU time)"
         ],
         "id": "defi-2022-04-beanstalk-flash-governance",
         "integrity": "PASS"
@@ -208,7 +208,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 703.73\u00b5s (498.34\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 677.35\u00b5s (530.98\u00b5s CPU time)"
         ],
         "id": "defi-2022-04-first-depositor-inflation",
         "integrity": "PASS"
@@ -220,7 +220,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 24.18ms (23.99ms CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.01ms (886.89\u00b5s CPU time)"
         ],
         "id": "defi-2022-05-permit-signature-replay",
         "integrity": "PASS"
@@ -232,7 +232,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 2.76ms (2.59ms CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 513.75\u00b5s (351.77\u00b5s CPU time)"
         ],
         "id": "defi-2022-06-ecrecover-zero-signer",
         "integrity": "PASS"
@@ -244,7 +244,7 @@
         "failed": true,
         "passed": false,
         "tail": [
-          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 746.33\u00b5s (516.91\u00b5s CPU time)"
+          "Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 837.40\u00b5s (621.05\u00b5s CPU time)"
         ],
         "id": "defi-2023-02-bonqdao-stale-price",
         "integrity": "PASS"
@@ -258,7 +258,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 593.10\u00b5s (396.79\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 613.57\u00b5s (404.49\u00b5s CPU time)"
         ],
         "id": "defi-2016-06-dao-reentrancy-patched",
         "integrity": "PASS"
@@ -270,7 +270,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 591.90\u00b5s (381.72\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 460.34\u00b5s (307.01\u00b5s CPU time)"
         ],
         "id": "defi-2016-06-rubixi-missing-modifier-patched",
         "integrity": "PASS"
@@ -282,7 +282,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 475.69\u00b5s (316.80\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 483.00\u00b5s (343.78\u00b5s CPU time)"
         ],
         "id": "defi-2017-07-parity-proxy-storage-collision-patched",
         "integrity": "PASS"
@@ -294,7 +294,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 595.05\u00b5s (362.61\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 378.22\u00b5s (240.46\u00b5s CPU time)"
         ],
         "id": "defi-2017-11-parity-unprotected-init-patched",
         "integrity": "PASS"
@@ -306,7 +306,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 461.68\u00b5s (267.56\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 795.58\u00b5s (495.12\u00b5s CPU time)"
         ],
         "id": "defi-2018-04-bec-batch-overflow-patched",
         "integrity": "PASS"
@@ -318,7 +318,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 556.43\u00b5s (347.19\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 566.19\u00b5s (360.35\u00b5s CPU time)"
         ],
         "id": "defi-2018-04-tx-origin-phishing-patched",
         "integrity": "PASS"
@@ -330,7 +330,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 535.55\u00b5s (360.18\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 376.10\u00b5s (258.82\u00b5s CPU time)"
         ],
         "id": "defi-2019-01-push-payment-dos-patched",
         "integrity": "PASS"
@@ -342,7 +342,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 713.53\u00b5s (498.38\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 698.79\u00b5s (461.73\u00b5s CPU time)"
         ],
         "id": "defi-2020-11-cheese-bank-spot-oracle-patched",
         "integrity": "PASS"
@@ -354,7 +354,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 643.48\u00b5s (445.49\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 536.14\u00b5s (385.70\u00b5s CPU time)"
         ],
         "id": "defi-2020-12-synthetix-reward-debt-patched",
         "integrity": "PASS"
@@ -366,7 +366,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 401.01\u00b5s (210.95\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 397.37\u00b5s (222.37\u00b5s CPU time)"
         ],
         "id": "defi-2021-05-fee-on-transfer-vault-patched",
         "integrity": "PASS"
@@ -378,7 +378,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 935.97\u00b5s (675.31\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 611.25\u00b5s (432.47\u00b5s CPU time)"
         ],
         "id": "defi-2021-05-flashloan-reward-amplification-patched",
         "integrity": "PASS"
@@ -390,7 +390,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 449.54\u00b5s (261.64\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 522.48\u00b5s (262.55\u00b5s CPU time)"
         ],
         "id": "defi-2021-08-poly-network-delegatecall-injection-patched",
         "integrity": "PASS"
@@ -402,7 +402,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 500.60\u00b5s (342.92\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 615.03\u00b5s (427.79\u00b5s CPU time)"
         ],
         "id": "defi-2021-10-router-missing-slippage-patched",
         "integrity": "PASS"
@@ -414,7 +414,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 612.17\u00b5s (385.04\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 668.33\u00b5s (449.86\u00b5s CPU time)"
         ],
         "id": "defi-2022-01-decimal-mismatch-oracle-patched",
         "integrity": "PASS"
@@ -426,7 +426,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 394.21\u00b5s (210.87\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 375.26\u00b5s (218.58\u00b5s CPU time)"
         ],
         "id": "defi-2022-02-merkle-amount-unbound-patched",
         "integrity": "PASS"
@@ -438,7 +438,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 701.64\u00b5s (468.56\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 531.65\u00b5s (338.98\u00b5s CPU time)"
         ],
         "id": "defi-2022-04-beanstalk-flash-governance-patched",
         "integrity": "PASS"
@@ -450,7 +450,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 437.67\u00b5s (313.64\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 486.64\u00b5s (337.31\u00b5s CPU time)"
         ],
         "id": "defi-2022-04-first-depositor-inflation-patched",
         "integrity": "PASS"
@@ -462,7 +462,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.58ms (1.40ms CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.22ms (2.00ms CPU time)"
         ],
         "id": "defi-2022-05-permit-signature-replay-patched",
         "integrity": "PASS"
@@ -474,7 +474,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 573.25\u00b5s (331.82\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 528.66\u00b5s (322.44\u00b5s CPU time)"
         ],
         "id": "defi-2022-06-ecrecover-zero-signer-patched",
         "integrity": "PASS"
@@ -486,7 +486,7 @@
         "failed": false,
         "passed": true,
         "tail": [
-          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 598.62\u00b5s (400.64\u00b5s CPU time)"
+          "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 627.39\u00b5s (413.31\u00b5s CPU time)"
         ],
         "id": "defi-2023-02-bonqdao-stale-price-patched",
         "integrity": "PASS"

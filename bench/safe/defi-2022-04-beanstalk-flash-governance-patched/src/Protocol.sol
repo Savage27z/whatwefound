@@ -16,6 +16,7 @@ contract Protocol {
     uint256 public count;
     struct Prop { address target; bytes data; uint256 forVotes; bool executed; uint256 createdAt; }
     mapping(uint256 => Prop) public props;
+    mapping(uint256 => mapping(address => uint256)) public votesOf;
 
     constructor(address _gov, address _treasury, uint256 _quorum) {
         gov = IERC20(_gov);
@@ -29,7 +30,20 @@ contract Protocol {
     }
 
     function vote(uint256 id, bool support) external {
-        if (support) props[id].forVotes += gov.balanceOf(msg.sender);
+        require(votesOf[id][msg.sender] == 0, "already voted");
+        if (support) {
+            uint256 w = gov.balanceOf(msg.sender);
+            gov.transferFrom(msg.sender, address(this), w);
+            votesOf[id][msg.sender] = w;
+            props[id].forVotes += w;
+        }
+    }
+
+    function unlock(uint256 id) external {
+        require(props[id].executed, "not executed");
+        uint256 w = votesOf[id][msg.sender];
+        votesOf[id][msg.sender] = 0;
+        if (w > 0) gov.transfer(msg.sender, w);
     }
 
     function execute(uint256 id) external {

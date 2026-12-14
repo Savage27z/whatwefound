@@ -4,8 +4,14 @@ pragma solidity ^0.8.24;
 contract Protocol {
     mapping(address => uint256) public balanceOf;
     mapping(bytes32 => bool) public used;
+    address public owner;
+
+    constructor() {
+        owner = msg.sender;
+    }
 
     function mint(address to, uint256 amt) external {
+        require(msg.sender == owner, "not owner");
         balanceOf[to] += amt;
     }
 

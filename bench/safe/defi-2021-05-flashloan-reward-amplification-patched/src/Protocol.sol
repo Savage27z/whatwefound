@@ -33,6 +33,7 @@ contract Protocol {
     function harvest() external {
         require(block.timestamp >= lastDeposit[msg.sender] + 1 days, "lock not elapsed");
         uint256 r = balance[msg.sender];
+        lastDeposit[msg.sender] = block.timestamp;
         reward.transfer(msg.sender, r);
     }
 }

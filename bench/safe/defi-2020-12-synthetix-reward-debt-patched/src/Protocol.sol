@@ -11,6 +11,7 @@ interface IERC20 {
 contract Protocol {
     IERC20 public staking;
     IERC20 public reward;
+    address public owner;
     uint256 public accRewardPerShare;
     uint256 public totalStaked;
     mapping(address => uint256) public balance;
@@ -20,6 +21,7 @@ contract Protocol {
     constructor(address _s, address _r) {
         staking = IERC20(_s);
         reward = IERC20(_r);
+        owner = msg.sender;
     }
 
     function _settle(address who) internal {
@@ -37,6 +39,8 @@ contract Protocol {
     }
 
     function notifyReward(uint256 amt) external {
+        require(msg.sender == owner, "not owner");
+        reward.transferFrom(msg.sender, address(this), amt);
         if (totalStaked > 0) accRewardPerShare += (amt * 1e18) / totalStaked;
     }
 

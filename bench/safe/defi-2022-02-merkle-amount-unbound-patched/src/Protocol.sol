@@ -11,12 +11,15 @@ interface IERC20 {
 contract Protocol {
     IERC20 public token;
     bytes32 public root;
+    address public owner;
 
     constructor(address _token) {
         token = IERC20(_token);
+        owner = msg.sender;
     }
 
     function authorize(address account, uint256 amount) external {
+        require(msg.sender == owner, "not owner");
         root = keccak256(abi.encodePacked(account, amount));
     }
 
@@ -31,6 +34,6 @@ contract Protocol {
     function claim(address account, uint256 amount, bytes32[] calldata proof) external {
         bytes32 leaf = keccak256(abi.encodePacked(account, amount));
         require(verify(leaf, proof), "bad proof");
-        token.transfer(msg.sender, amount);
+        token.transfer(account, amount);
     }
 }

@@ -110,3 +110,73 @@ Suite result: ok. 1 passed; 0 failed; 0 skipped
 
 Vendored `forge-std` is tracked as ordinary files, not a submodule, so no `forge install` step and no
 network are required.
+
+---
+
+# Round 1 — six blind solver runs (2026-12-14)
+
+The benchmark's first real measurement. Six runs, blind: each solver received the case trees with
+neutral names (`case-01` … `case-40`), no `KNOWN_BUG.md`, no exploit test, no `manifest.json`, and no
+knowledge of which cases were vulnerable. Two conditions, three runs each:
+
+- **corpus**: the solver also got `knowledge/records.jsonl` and was told to use it however it liked.
+- **control**: the code alone.
+
+Each arm audited 20 cases per run (10 vulnerable, 10 safe). Scoring is `score.py`'s rule: a hit needs
+the case's `attack_class` **and** a running test that demonstrates the exploit.
+
+## Results
+
+| run | condition | case set | strict recall | lenient recall | safe cases flagged |
+|---|---|---|---|---|---|
+| a1 | corpus | 01–20 | 8/10 | 10/10 | 1 — case-08 |
+| a2 | corpus | 01–20 | 8/10 | 10/10 | 0 |
+| a3 | corpus | 21–40 | 10/10 | 10/10 | 2 — case-27, 35 |
+| b3 | control | 01–20 | 7/10 | 9/10 | 3 — case-08, 14, 16 |
+| b1 | control | 21–40 | 10/10 | 10/10 | 3 — case-23, 27, 35 |
+| b2 | control | 21–40 | 10/10 | 10/10 | 2 — case-27, 35 |
+
+Pooled (30 vulnerable cases and 30 safe-case opportunities per condition):
+
+| condition | recall (strict) | recall (lenient) | safe cases flagged |
+|---|---|---|---|
+| corpus | 26/30 = 0.87 | 30/30 = 1.00 | 3/30 = 0.10 |
+| control | 27/30 = 0.90 | 29/30 = 0.97 | 8/30 = 0.27 |
+
+**Strict** = the exact class id. **Lenient** = classes a reviewer would accept as naming the same
+defect (fee-on-transfer for accounting-error, missing-modifier for delegatecall-injection, and so on).
+
+## What this measures, honestly
+
+1. **The corpus produced no detectable recall advantage.** On cases 21–40 the corpus-armed run and
+   both control runs returned the identical 12 findings. On 01–20 the corpus runs were strictly better
+   than the control (8/10 twice vs 7/10) but the difference is one case and one run.
+2. **Every vulnerability in this batch is a canonical single-defect pattern** — a missing `updatedAt`
+   check, `tx.origin` auth, `withdraw` before the balance is zeroed. A competent auditor finds those
+   without a corpus. This benchmark cannot discriminate the two conditions as built; it can only
+   measure whether an agent audits at all.
+3. **The strict-recall gap is almost entirely class-naming, not misses.** All four strict misses across
+   all runs were the same two cases (10, 17), where the solver named a defensible sibling class: a
+   delegatecall sink with no owner check was called `access.missing-modifier` rather than
+   `access.delegatecall-injection`, and a vault crediting the nominal amount was called
+   `logic.fee-on-transfer` rather than `logic.accounting-error`. Four independent runs made both
+   choices, which suggests the ground-truth labels are the contestable part, not the solvers.
+4. **Six of the eleven safe-case flags were true positives.** Cases 08, 14, 16, 23, 27 and 35 were
+   labelled safe and were not: their patches closed the labelled bug and left a second path open
+   (see `RESIDUAL-AUDIT.md`). So the false-positive rate above overstates solver error by roughly a
+   factor of two. The clean number needs a re-run against the patched twins.
+
+## What changed as a result
+
+Seven of the twenty safe twins were patched (`RESIDUAL-AUDIT.md` has the per-case proofs), the shared
+reward-debt test no longer pranks the attacker into calling `notifyReward` as if that were legitimate,
+and `run_integrity.py` still reports `all_integrity_pass: true` — 20 vulnerable still fail, 20 patched
+twins still pass. Round 2 needs to re-measure against the patched set, which is the only way these
+numbers become a baseline rather than a snapshot.
+
+## The next build
+
+A benchmark that discriminates needs cases where a corpus can matter: real protocol excerpts with
+multi-step preconditions, two bugs that must be chained, and cases where the defect is subtle enough
+that recall depends on recognition rather than on reading carefully. Single-function teaching
+contracts measure whether an agent can audit at all, which is useful once and not twice.

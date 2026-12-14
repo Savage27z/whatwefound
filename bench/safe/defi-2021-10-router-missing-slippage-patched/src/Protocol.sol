@@ -30,9 +30,10 @@ contract Protocol {
         b.transfer(msg.sender, out);
     }
 
-    function swapBToA(uint256 bIn) external returns (uint256 out) {
+    function swapBToA(uint256 bIn, uint256 minOut) external returns (uint256 out) {
         b.transferFrom(msg.sender, address(this), bIn);
         out = (rA * bIn) / (rB + bIn);
+        require(out >= minOut, "slippage");
         rB += bIn;
         rA -= out;
         a.transfer(msg.sender, out);
