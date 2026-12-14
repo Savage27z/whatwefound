@@ -1,0 +1,50 @@
+rules:
+  - id: capy-design-reflexive-collateral-own-token
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      The protocol accepts its own token (or a token whose price is a function of protocol TVL) as
+      collateral/peg backing. Liquidations then sell the same asset that backs the liability, a
+      reflexive loop the Iron Finance collapse demonstrated. Flag for risk-model review.
+    metadata:
+      category: security
+      confidence: LOW
+      references:
+        - https://rekt.news/iron-finance-rekt
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function $F(...) external { ... collateralToken = address(this); ... }
+          - pattern: |
+              function $F(...) external { ... $COLLATERAL = $TOKEN; ... }
+      - metavariable-regex:
+          metavariable: $TOKEN
+          regex: (?i).*(gov|protocol|reward|this).*
+
+  - id: capy-design-emission-without-revenue
+    languages: [solidity]
+    severity: INFO
+    message: >-
+      Emission/APY parameter set with no revenue link (`rewardRate = X` with no fee-derived budget).
+      Recommend a documented subsidy budget; unbounded emissions fund an exit spiral.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern: $R.rewardRate = $X;
+      - pattern-not-regex: '(?i)fee|revenue|budget|subsidy|cap'
+
+  - id: capy-design-auction-reserve-below-fair
+    languages: [solidity]
+    severity: LOW
+    patterns:
+      - pattern-either:
+          - pattern: $A.reservePrice = $X;
+          - pattern: $A.minPrice = $X;
+    message: >-
+      Auction reserve/minimum price is a constant. If it is below the collateral's fair value, the
+      rational bid is exactly the reserve and bad debt is never covered. Compare with the oracle
+      price at settle time.
+    metadata:
+      category: security
+      confidence: LOW

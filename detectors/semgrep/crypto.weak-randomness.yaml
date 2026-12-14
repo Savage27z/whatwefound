@@ -1,0 +1,39 @@
+rules:
+  - id: capy-crypto-weak-randomness-block-attributes
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Randomness/seed derived from block attributes (`block.timestamp`, `block.number`,
+      `block.difficulty`, `block.coinbase`, `blockhash`, `gasleft`). All are known to, or
+      influenced by, the block producer and the caller: the outcome can be predicted and the
+      transaction only submitted when favourable. Use Chainlink VRF or a bonded commit-reveal.
+    metadata:
+      category: security
+      confidence: HIGH
+      references:
+        - https://swcregistry.io/docs/SWC-120
+    patterns:
+      - pattern-either:
+          - pattern: keccak256(abi.encodePacked(block.timestamp, ...))
+          - pattern: keccak256(abi.encodePacked(block.difficulty, ...))
+          - pattern: keccak256(abi.encodePacked(block.prevrandao, ...))
+          - pattern: keccak256(abi.encodePacked(block.coinbase, ...))
+          - pattern: blockhash(block.number - 1)
+          - pattern: blockhash(block.number)
+      - pattern-not-regex: '(?i)vrf|commit|reveal'
+
+  - id: capy-crypto-weak-randomness-modulo-timestamp
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Modulo of a block-derived value used to pick a winner/index. Deterministic per (sender,
+      block), so the caller can pre-compute the outcome and abort.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: $X % $N
+      - metavariable-regex:
+          metavariable: $X
+          regex: (?i).*(keccak256|blockhash|block\.timestamp|gasleft).*

@@ -1,0 +1,46 @@
+rules:
+  - id: capy-logic-unchecked-erc20-transfer
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Raw ERC20 `transfer`/`transferFrom` used as a statement: the returned bool is ignored, so a
+      token that returns `false` (or a fake token supplied by an attacker) makes the surrounding
+      accounting advance while no value moves. Use `SafeERC20.safeTransfer`/`safeTransferFrom`, or
+      measure the balance delta.
+    metadata:
+      category: security
+      confidence: HIGH
+      references:
+        - https://swcregistry.io/docs/SWC-104
+    patterns:
+      - pattern-either:
+          - pattern: $TOKEN.transfer($TO, $AMT);
+          - pattern: $TOKEN.transferFrom($FROM, $TO, $AMT);
+      - pattern-not-regex: '(?i)require\(|if\s*\(!|bool\s+\w+\s*=|safeTransfer|assert\('
+
+  - id: capy-logic-unchecked-low-level-call
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Function binds a low-level `call` result to `$OK` but never checks it (`require($OK, ...)`),
+      so a failed transfer or notification is treated as success while accounting advances.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern: |
+          function $F(...) external { ... (bool $OK, ) = $T.call($V); ... }
+      - pattern-not-regex: '(?i)require\(\s*(ok|_ok|success|_success)\b|if\s*\(\s*!\s*(ok|_ok|success)'
+
+  - id: capy-logic-swallowed-external-failure
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      `try` with an empty `catch {}` around a value-moving call. Any failure is silently ignored
+      and the transaction continues as if the transfer happened.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern: |
+          try $T.$F(...) { ... } catch { }

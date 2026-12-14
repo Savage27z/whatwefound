@@ -1,0 +1,42 @@
+rules:
+  - id: capy-logic-precision-division-before-multiplication
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Division before multiplication: `($A / $B) * $C`. The intermediate truncation zeroes the
+      result when `$A < $B` and can leak dust per call. Reorder to `$A * $C / $B` (with a
+      wide-enough type) or use `mulDiv`.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern: ($A / $B) * $C
+
+  - id: capy-logic-precision-zero-share-guard-missing
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Shares/assets computed with floor division and no zero-result guard. A zero-share deposit
+      silently donates assets; a zero-asset withdraw silently burns shares.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern: |
+          function $F(...) external $VIS { ... $OUT = ($X * $Y) / $Z; ... }
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)(deposit|mint|withdraw|redeem|convert|preview|shares|assets)
+      - pattern-not-regex: '(?i)require\([^)]*!=\s*0|revert|mulDiv|Rounding\.'
+
+  - id: capy-logic-precision-unchecked-ratio
+    languages: [solidity]
+    severity: INFO
+    message: >-
+      Ratio arithmetic inside `unchecked {}`. Any underflow wraps to a near-2^256 value that is
+      then used as a balance or limit. Verify each subtraction in this block is provably safe.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-regex: '(?s)unchecked\s*\{[^}]*/\s*(1e18|1e27|1e6|1e8|RAY|WAD)'

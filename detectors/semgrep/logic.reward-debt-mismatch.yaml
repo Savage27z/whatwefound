@@ -1,0 +1,35 @@
+rules:
+  - id: capy-logic-reward-debt-order
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      `rewardDebt` / `userRewardPerTokenPaid` is written from `$AMT` while the staked amount is
+      mutated elsewhere in the same function. The debt no longer matches the position, so the next
+      claim pays out a delta the user never earned. Update rewards first, then the position, and
+      derive the debt from the stored balance.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: $DEBT[$USER] = $AMT * $ACC / $P;
+          - pattern: $DEBT[$USER] = $ACC * $AMT / $P;
+      - pattern-not-regex: '(?i)_updatePool|_updateReward|updateReward\(|accrue'
+
+  - id: capy-logic-reward-donation-sensitive-denominator
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Reward emission divides by `balanceOf(address(this))` of the staking/LP token. A donation or
+      flash-loaned transfer inflates the per-share accumulator for one block, so a 1-wei staker
+      captures the period's emission. Use a `totalStaked` accounting variable.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-inside: |
+          function $FUNC(...) public view returns (uint256) { ... }
+      - metavariable-regex:
+          metavariable: $FUNC
+          regex: (?i)(rewardper\w*|accper\w*|pending\w*|earned\w*|feeper\w*)
+      - pattern: $TOKEN.balanceOf(address(this))

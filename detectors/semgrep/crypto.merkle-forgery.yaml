@@ -1,0 +1,54 @@
+rules:
+  - id: capy-crypto-merkle-unsorted-pair
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Merkle internal node hashed without ordering the pair (`keccak256(abi.encodePacked(a, b))`
+      with no sort) and without a `0x01` node prefix. A tree built with the other ordering is
+      forgeable by swapping the pair, and internal nodes can be confused with leaves.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://docs.openzeppelin.com/contracts/4.x/api/utils#MerkleProof
+    patterns:
+      - pattern-either:
+          - pattern: keccak256(abi.encodePacked($PROOF[$I], $COMPUTED))
+          - pattern: keccak256(abi.encodePacked($COMPUTED, $PROOF[$I]))
+      - pattern-not-regex: '(?i)sorted|a\s*<\s*b|\$?computed\s*<\s*\$?proof'
+
+  - id: capy-crypto-merkle-ambiguous-leaf
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Leaf hashed with `abi.encodePacked` over more than one field and no domain prefix. Packed
+      encoding of adjacent dynamic values is ambiguous, so two different leaves can share a
+      preimage. Use `abi.encode` (fixed-width) or a `0x00` leaf prefix.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: keccak256(abi.encodePacked($ACCOUNT, $AMOUNT))
+          - pattern: keccak256(abi.encodePacked($ACCOUNT, $AMOUNT, $EXTRA))
+      - pattern-not-regex: '(?i)0x00|0x01|\\x00|\\x01'
+
+  - id: capy-crypto-merkle-empty-proof-accepted
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Proof verification folds an unbounded proof array with no length check. An empty proof proves
+      the root itself (`leaf == root`), and an unbounded length allows gas griefing and ambiguity.
+      Require `proof.length > 0 && proof.length <= MAX_DEPTH`.
+    metadata:
+      category: security
+      confidence: LOW
+      references:
+        - https://docs.openzeppelin.com/contracts/4.x/api/utils#MerkleProof
+    patterns:
+      - pattern-either:
+          - pattern: |
+              for (uint256 $I = 0; $I < $PROOF.length; ++$I) { ... }
+          - pattern: |
+              for (uint256 $I = 0; $I < $PROOF.length; $I++) { ... }
+      - pattern-not-regex: '(?i)proof\.length\s*>\s*0|proof\.length\s*<=\s*\d+|MAX_DEPTH'

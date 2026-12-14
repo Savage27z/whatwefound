@@ -1,0 +1,45 @@
+rules:
+  - id: capy-access-missing-modifier-privileged-setter
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Privileged-looking function `$FUNC` is public/external with no access guard in or near its
+      body. Any caller may reach it. Confirm the caller is authorised (onlyOwner/onlyRole/
+      require(msg.sender == ...)) before trusting the function's effect on `fee`, `oracle`,
+      `implementation`, `merkleRoot`, balances or supply.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://blog.openzeppelin.com/on-the-parity-wallet-multisig-hack-405a8c12e8f7
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function $FUNC(...) public { ... }
+          - pattern: |
+              function $FUNC(...) external { ... }
+          - pattern: |
+              function $FUNC(...) public $MOD(...) { ... }
+      - metavariable-regex:
+          metavariable: $FUNC
+          regex: (?i)^(_)?(set|update|change|add|remove|sweep|rescue|collect|mint|burn|pause|unpause|upgrade|migrate|diamondcut|withdraw|withdrawall|emergencywithdraw|reduce|withdrawto|transferownership|renounceownership)[a-z0-9_]*$
+      - pattern-not-regex: '(?i)only(owner|role|admin|minter|keeper|governance|controller|operator|manager|auctioneer|dao|proxy|self)|_check|_authorize|\bauth\b|requiresauth|require\(msg\.sender|if\s*\(msg\.sender\s*!?='
+
+  - id: capy-access-missing-modifier-tx-origin-gate
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Authorisation check uses `tx.origin`, which is satisfied by any contract the victim calls
+      into a chain. Phishing or a malicious callee inherits the whole protocol's authority
+      (SWC-115).
+    metadata:
+      category: security
+      confidence: HIGH
+      references:
+        - https://swcregistry.io/docs/SWC-115
+    patterns:
+      - pattern-either:
+          - pattern: require(tx.origin == $OWNER, ...);
+          - pattern: require($OWNER == tx.origin, ...);
+          - pattern: if (tx.origin != $OWNER) { ... }
+          - pattern: if (tx.origin == $OWNER) { ... }

@@ -1,0 +1,55 @@
+rules:
+  - id: capy-logic-accounting-totalborrows-mutation
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      `$VAR` is a debt/asset aggregate. Confirm every entrypoint that changes the underlying
+      position also updates it (repay/liquidate often miss the decrement, or one market accrues
+      lazily while another does not). A divergence between this aggregate and
+      `balanceOf(underlying)` is directly withdrawable.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern: $VAR += $X;
+      - metavariable-regex:
+          metavariable: $VAR
+          regex: (?i)^(totalborrows|totaldebt|totalreserves|totalstaked|totalassets|totalshares)$
+
+  - id: capy-logic-accounting-missing-accrual
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Value-moving entrypoint `$FUNC` does not call the market's accrual function, while sibling
+      entrypoints do. Interest/index drift lets this path move value at a stale rate.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function repay(...) external { ... }
+          - pattern: |
+              function repayBorrow(...) external { ... }
+          - pattern: |
+              function liquidate(...) external { ... }
+          - pattern: |
+              function redeem(...) external { ... }
+          - pattern: |
+              function withdraw(...) external { ... }
+      - pattern-not-regex: '(?i)accrue|updateindex|_updateinterest|updatereward|_updateindex'
+  - id: capy-logic-accounting-unsafe-narrow-cast
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Balance/aggregate narrowed into `$T` without `SafeCast`. In Solidity >=0.8 an explicit
+      narrowing truncates silently, so an accounting variable can wrap below its true value.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: uint128($X)
+          - pattern: uint64($X)
+          - pattern: int128($X)
+      - pattern-not-regex: '(?i)safecast|toUint128|require\('

@@ -1,0 +1,65 @@
+rules:
+  - id: capy-ai-agent-untrusted-instruction-surface
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Contract stores or emits free-form text (`$FUNC(string ...)`) that an off-chain agent/LLM is
+      expected to read. Any third party can write instruction-like content into this field and the
+      agent has no way to distinguish it from policy. Constrain the agent's capabilities
+      (allowlist targets/selectors, spend caps) rather than trusting the text.
+    metadata:
+      category: security
+      confidence: LOW
+      references:
+        - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function $FUNC(string calldata $S, ...) external { ... }
+          - pattern: |
+              function $FUNC(string memory $S, ...) public { ... }
+      - metavariable-regex:
+          metavariable: $S
+          regex: (?i).*(prompt|instruction|note|memo|description|metadata|message|content|text|uri).*
+
+  - id: capy-ai-agent-unbounded-execute
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      `$FUNC` lets the caller (typically an agent loop driven by model output) execute an arbitrary
+      `(target, data, value)` triple with no target/selector allowlist and no per-call value cap.
+      A prompt injection becomes a wallet drain. Enforce the allowlist and caps on-chain.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://simonwillison.net/2023/Apr/14/worst-that-can-happen/
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function execute(address $T, bytes calldata $D) external { ... }
+          - pattern: |
+              function execute(address $T, uint256 $V, bytes calldata $D) external { ... }
+          - pattern: |
+              function call(address $T, bytes memory $D) external { ... }
+      - pattern-not-regex: '(?i)whitelist|allowlist|approvedtargets|istrusted|maxvalue|spendcap|sessionkey'
+
+  - id: capy-ai-agent-infinite-approval-to-agent
+    languages: [solidity]
+    severity: INFO
+    message: >-
+      An unlimited approval (`type(uint256).max` / `uint256(-1)`) is granted to an address described
+      as an agent/relayer/bot. Any prompt injection or key compromise on that actor spends the
+      entire balance; grant per-transaction allowances or a scoped session key instead.
+    metadata:
+      category: security
+      confidence: LOW
+      references:
+        - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    patterns:
+      - pattern-either:
+          - pattern: $TOK.approve($SPENDER, type(uint256).max);
+          - pattern: $TOK.approve($SPENDER, type(uint256).max, ...);
+      - metavariable-regex:
+          metavariable: $SPENDER
+          regex: ^(?!address\(this\)$).*

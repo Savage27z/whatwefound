@@ -1,0 +1,46 @@
+rules:
+  - id: capy-oracle-spot-reserve-price
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      A price/valuation path reads instantaneous AMM state (`getReserves`/`slot0`/`balanceOf(pool)`/
+      `getAmountsOut`). Anyone can move this value with one swap or one transfer in the same
+      transaction, then borrow/liquidate against it. Use a TWAP with an initialised window, or a
+      push oracle with staleness and deviation checks.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://rekt.news/warp-finance-rekt
+    patterns:
+      - pattern-either:
+          - pattern: $PAIR.getReserves()
+          - pattern: $TOKEN.balanceOf($POOL)
+          - pattern: $POOL.slot0()
+          - pattern: $ROUTER.getAmountsOut($AMT, $PATH)
+          - pattern: $CURVE.get_virtual_price()
+      - pattern-not-inside: |
+          function $F(...) internal view returns (uint256) {
+            ...
+            $TWAP.consult(...);
+            ...
+          }
+      - pattern-not-regex: '(?i)twap|deviation|heartbeat|staleness|lastupdated'
+
+  - id: capy-oracle-lp-fair-price-sqrt
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      LP token valued as `2*sqrt(reserve0*reserve1)/totalSupply` (or equivalent). This value is
+      donation- and swap-manipulable inside one transaction: a flash loan can inflate it and borrow
+      against the inflated collateral (Warp Finance shape).
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://rekt.news/warp-finance-rekt
+    patterns:
+      - pattern-either:
+          - pattern: sqrt($X * $Y)
+          - pattern: Math.sqrt($X * $Y)
+      - pattern-not-regex: '(?i)twap|deviation'

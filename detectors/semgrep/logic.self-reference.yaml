@@ -1,0 +1,58 @@
+rules:
+  - id: capy-logic-self-reference-collateral-equals-debt
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Borrow path does not reject `collateralToken == borrowToken` (or an LP/receipt of the same
+      asset). The health check then compares the asset against itself and can be satisfied with a
+      flash loan, leaving the pool with the bad debt.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://rekt.news/platypus-finance-rekt
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function borrow($TOKEN $T, ...) external { ... }
+          - pattern: |
+              function depositCollateral($TOKEN $T, ...) external { ... }
+      - pattern-not-regex: '(?i)collateral\s*!=\s*(borrow|debt|asset)|\$?[a-z_]*token\s*!=\s*[a-z_]*token|sameasset'
+
+  - id: capy-logic-self-reference-price-from-own-pool
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Price of a token is derived from a pool that holds that token (or the protocol's own
+      receipt/LP). A deposit or swap moves the price of the very asset being valued, making the
+      health check circular.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-inside: |
+          function $FUNC(...) internal view returns (uint256) { ... }
+      - metavariable-regex:
+          metavariable: $FUNC
+          regex: (?i).*(price|rate|value|getrate).*
+      - pattern-either:
+          - pattern: $POOL.getReserves()
+          - pattern: $POOL.slot0()
+      - pattern-not-regex: '(?i)twap|deviation|chainlink'
+  - id: capy-logic-self-reference-same-asset-solvency
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Solvency compares a balance against a debt denominated in the same asset. If that asset can
+      be created/moved by the caller, the comparison is circular; it proves nothing about external
+      value and should be replaced by an independent valuation.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: $BAL >= $DEBT
+          - pattern: $DEBT <= $BAL
+      - metavariable-regex:
+          metavariable: $BAL
+          regex: (?i).*(balance|collateral|deposit).*

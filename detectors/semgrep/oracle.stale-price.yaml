@@ -1,0 +1,53 @@
+rules:
+  - id: capy-oracle-stale-chainlink-rounddata
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      `latestRoundData()` result destructured while discarding `updatedAt`/`answeredInRound`.
+      A paused feed, an unanswered round or a stale answer then prices collateral, enabling
+      borrows against a price that no longer exists. Capture `updatedAt`, enforce a heartbeat,
+      require `answeredInRound >= roundId` and `answer > 0`.
+    metadata:
+      category: security
+      confidence: HIGH
+      references:
+        - https://docs.chain.link/data-feeds
+    patterns:
+      - pattern-either:
+          - pattern: |
+              ($RID, $ANS, , , ) = $FEED.latestRoundData();
+          - pattern: |
+              (, $ANS, , , ) = $FEED.latestRoundData();
+          - pattern: |
+              (, int256 $ANS, , , ) = $FEED.latestRoundData();
+      - pattern-not-regex: '(?i)updatedat|heartbeat|stale'
+
+  - id: capy-oracle-stale-keeper-push-no-expiry
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Keeper-pushed price `setPrice` with no expiry on read. If the keeper dies, every borrow and
+      liquidation prices from an arbitrarily old value. Store `lastUpdated` and revert reads older
+      than the heartbeat.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function setPrice(...) external { ... $P = ...; }
+      - pattern-not-regex: '(?i)lastupdate|lastupdated|timestamp|heartbeat|expiry|expires'
+
+  - id: capy-oracle-l2-sequencer-feed-missing
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Contract consumes a Chainlink-style feed but never reads a sequencer uptime feed. On an L2,
+      prices and liquidations taken during a sequencer outage (or immediately after restart) use
+      the last pre-outage answer.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern: $FEED.latestRoundData()
+      - pattern-not-regex: '(?i)sequencer|uptime|graceperiod'

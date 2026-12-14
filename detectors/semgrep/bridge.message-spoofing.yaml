@@ -1,0 +1,48 @@
+rules:
+  - id: capy-bridge-zero-root-accepted
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      A trusted root/message hash of `bytes32(0)` is accepted (`confirmedAt[0]`, `acceptableRoot[0]`,
+      zero-proof shortcut). Any message whose proof hashes to zero is then "proven" — the Nomad
+      shape of universal forgery.
+    metadata:
+      category: security
+      confidence: HIGH
+      references:
+        - https://rekt.news/nomad-rekt
+    patterns:
+      - pattern-either:
+          - pattern: $M[bytes32(0)] = $V;
+          - pattern: $M[0x0000000000000000000000000000000000000000000000000000000000000000] = $V;
+          - pattern: require($M[$ID], ...);
+
+  - id: capy-bridge-message-digest-missing-chain-binding
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Message digest/leaf does not include the source chain id and emitting contract. A message
+      from a testnet, a fork, or another deployment of the same code is then accepted on this
+      chain.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: keccak256(abi.encode($A, $B, $C, $D))
+      - pattern-not-regex: '(?i)chainid|chainId|srcChain|emitter'
+
+  - id: capy-bridge-caller-supplied-asset-in-message
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Deposit/burn handler takes the asset (or token) address from the caller-supplied message and
+      only checks it against a mapping that may contain `address(0)` or a stale entry. Pin the
+      asset to the remote emitter and require a real transfer (balance delta) before minting.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern: |
+          function deposit(...) external { ... $TOKEN.transferFrom(...); ... _mint(...); ... }
+      - pattern-not-regex: '(?i)balancebefore|received|delta|require\(\s*$TOKEN\s*!=\s*address\(0\)'

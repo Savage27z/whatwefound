@@ -1,0 +1,38 @@
+rules:
+  - id: capy-logic-fee-on-transfer-credit-without-delta
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      `$AMT` is credited after a `safeTransferFrom` with no balance-delta measurement. For a
+      fee-on-transfer (or malicious) token the contract receives less than `$AMT`, so the user's
+      claim is unbacked and the shortfall is paid by other depositors. Measure
+      `balanceOf(this)` before/after and credit the delta.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://docs.openzeppelin.com/contracts/4.x/api/token/erc20
+    patterns:
+      - pattern: |
+          function $F(...) external {
+            ...
+            $TOKEN.safeTransferFrom($FROM, $TO, $AMT);
+            ...
+            $BAL[$WHO] += $AMT;
+            ...
+          }
+      - pattern-not-regex: '(?i)balancebefore|balanceafter|received|delta|before\s*=\s*\$?token\.balanceof'
+
+  - id: capy-logic-fee-on-transfer-exact-balance-assertion
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Exact balance assertion after a token transfer. Fee-on-transfer, rebasing and some bridged
+      tokens make this revert or, if the check is inverted, silently accept a shortfall.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: require($TOKEN.balanceOf($T) == $EXPECTED, ...);
+          - pattern: assert($TOKEN.balanceOf($T) == $EXPECTED);

@@ -1,0 +1,47 @@
+rules:
+  - id: capy-reentrancy-cross-function-unguarded-aggregate-reader
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      `$FUNC` pays out from a contract-wide aggregate (`balanceOf(this)`, `totalStaked`,
+      `totalDeposits`) and has no reentrancy guard, while other functions in this contract do.
+      A callback from a guarded path can re-enter here before the aggregate is settled.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function emergencyWithdraw(...) external { ... }
+          - pattern: |
+              function harvest(...) external { ... }
+          - pattern: |
+              function claimAll(...) external { ... }
+          - pattern: |
+              function batchHarvestMarketRewards(...) external { ... }
+          - pattern: |
+              function migrate(...) external { ... }
+      - pattern-not-regex: '(?i)nonreentrant|_status|locked|_locked|onlyOwner'
+
+  - id: capy-reentrancy-cross-function-shared-aggregate-mutation
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      `$FUNC` moves tokens and only updates a shared aggregate afterwards. Any other entrypoint
+      reading that aggregate during the external call sees pre-mutation state. Update before the
+      interaction or lock the whole contract.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern: |
+          function $FUNC(...) external {
+            ...
+            $TOK.safeTransfer($TO, $AMT);
+            ...
+            $AGG += $AMT;
+            ...
+          }
+      - metavariable-regex:
+          metavariable: $AGG
+          regex: (?i)^(total\w+|acc\w+|_total\w+)$

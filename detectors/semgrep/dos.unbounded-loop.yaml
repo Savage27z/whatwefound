@@ -1,0 +1,44 @@
+rules:
+  - id: capy-dos-unbounded-storage-loop
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Loop bounded by a storage/calldata array length with no maximum (`$ARR.length`). As the array
+      grows the function's gas exceeds the block limit and the entrypoint becomes permanently
+      uncallable, freezing any funds it controls. Add a `MAX_*` bound and pagination.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://swcregistry.io/docs/SWC-128
+    patterns:
+      - pattern-either:
+          - pattern: |
+              for (uint256 $I = 0; $I < $ARR.length; ++$I) { ... }
+          - pattern: |
+              for (uint256 $I = 0; $I < $ARR.length; $I++) { ... }
+          - pattern: |
+              for (uint $I = 0; $I < $ARR.length; $I++) { ... }
+      - pattern-not-regex: '(?i)MAX_|require\(\s*$ARR\.length\s*<=|limit|batchsize|maxbatch'
+
+  - id: capy-dos-unbounded-loop-external-call
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Loop performs an external call per iteration with no `try/catch`. One reverting or
+      gas-consuming recipient blocks the whole batch (all other users' funds stay stuck).
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://swcregistry.io/docs/SWC-113
+    patterns:
+      - pattern-inside: |
+          for (...) { ... }
+      - pattern-either:
+          - pattern: $TO.transfer($AMT);
+          - pattern: $TO.send($AMT);
+          - pattern: "$TO.call{value: $AMT}($D);"
+          - pattern: $TOK.transfer($TO, $AMT);
+      - pattern-not-inside: |
+          try $TO.$F(...) { ... } catch { ... }

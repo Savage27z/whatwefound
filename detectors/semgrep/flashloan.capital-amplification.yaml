@@ -1,0 +1,36 @@
+rules:
+  - id: capy-flashloan-voting-power-at-vote-time
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Governance weight is read from the live balance/votes at vote or execution time instead of a
+      snapshot (`getPastVotes`, checkpoint). Flash-loaned tokens buy unlimited voting power for one
+      transaction — the Beanstalk shape.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://rekt.news/beanstalk-rekt
+    patterns:
+      - pattern-inside: |
+          function castVote(...) external { ... }
+      - pattern-either:
+          - pattern: $TOK.balanceOf($WHO)
+          - pattern: getVotes($WHO)
+          - pattern: $TOK.getCurrentVotes($WHO)
+      - pattern-not-regex: '(?i)getPastVotes|snapshot|checkpoint'
+  - id: capy-flashloan-eligibility-from-live-balance
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      `require(token.balanceOf(msg.sender) >= $MIN)` used as an eligibility/threshold gate that
+      unlocks a privileged action. The balance can be flash-borrowed for the same call; use a
+      time-locked stake or a snapshot.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: require($TOKEN.balanceOf(msg.sender) >= $MIN, ...);
+          - pattern: require($TOKEN.balanceOf($WHO) >= $MIN, ...);
+      - pattern-not-regex: '(?i)staked|locked|snapshot|checkpoint|pastvotes'

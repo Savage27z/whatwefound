@@ -1,0 +1,35 @@
+rules:
+  - id: capy-reentrancy-read-only-oracle-from-callback-pool
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      A stored or on-the-fly valuation reads an LP/vault rate from a pool that can be mid-callback
+      (`getRate`, `get_virtual_price`, `totalAssets`, `getPoolTokens`). During a flash loan that
+      value is temporarily wrong, and any borrow/liquidation decision made on it is exploitable.
+      Cache the rate, apply a deviation band, or read after the callback settles.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://rekt.news/sturdy-rekt
+    patterns:
+      - pattern-either:
+          - pattern: $POOL.getRate()
+          - pattern: $POOL.get_virtual_price()
+          - pattern: $POOL.getPoolTokens($ID)
+          - pattern: $VAULT.totalAssets()
+      - pattern-not-regex: '(?i)twap|deviation|maxdev|lastgood|snapshot|previewredeem'
+
+  - id: capy-reentrancy-read-only-missing-callback-state-check
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Contract consumes a pool's view state but never checks whether that pool is inside a
+      callback/flash loan (`_ensureNotInVaultContext`, `flashLoanActive`, sequencer-style guard).
+      Add the check or read a stored/snapshotted value.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern: $POOL.getRate()
+      - pattern-not-regex: '(?i)inflashloan|flashloanactive|_ensurenotinvaultcontext|notincontext'

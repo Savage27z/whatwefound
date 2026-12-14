@@ -1,0 +1,41 @@
+rules:
+  - id: capy-logic-share-price-read-as-oracle
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      The price of a share/LP token is read from the token itself (`convertToAssets(1e18)`,
+      `pricePerShare()`, `get_virtual_price()`) and used for valuation. That value is movable in
+      one transaction (donation, flash-loan callback, fee withdrawal) and any protocol trusting it
+      can be made to lend or accept collateral against a fake price. Compare `previewRedeem`
+      against a TWAP / second source.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://rekt.news/sturdy-rekt
+    patterns:
+      - pattern-either:
+          - pattern: $VAULT.convertToAssets($X)
+          - pattern: $VAULT.pricePerShare()
+          - pattern: $VAULT.getPricePerFullShare()
+          - pattern: $POOL.get_virtual_price()
+          - pattern: $POOL.getRate()
+      - pattern-not-regex: '(?i)twap|previewRedeem|previewWithdraw|mock|test'
+
+  - id: capy-logic-share-price-fee-sandwich
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      `totalAssets` is updated only by `harvest`/`report`, so a deposit one block before the harvest
+      captures a pro-rata share of fees earned by existing depositors. Add a deposit lock, an
+      accrue-on-deposit, or stream the profit.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function harvest(...) external { ... }
+          - pattern: |
+              function report(...) external { ... }
+      - pattern-not-regex: '(?i)lock|cooldown|minDeposit|accrue'

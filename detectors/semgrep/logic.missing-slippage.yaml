@@ -1,0 +1,50 @@
+rules:
+  - id: capy-logic-missing-slippage-zero-min-out
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      A swap/liquidity/withdraw call site passes a zero (or absent) minimum output. The trade is
+      executed at whatever price exists at inclusion time, so any searcher can sandwich it.
+      Pass a caller-committed `minOut` and a real `deadline`.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://swcregistry.io/docs/SWC-114
+    patterns:
+      - pattern-either:
+          - pattern: $R.$F($A, 0, $P, $T, $D)
+          - pattern: $R.$F($A, 0, $P, $T)
+          - pattern: $R.swap($D, 0, ...)
+          - pattern: $R.exactInputSingle($P)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^(swap\w*|exactInput\w*|addLiquidity\w*|removeLiquidity\w*)$
+
+  - id: capy-logic-missing-slippage-self-referential-bound
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      The minimum-output bound is computed from the same pool quote in the same transaction
+      (`getAmountsOut`/`quote` → `minOut`), so it is always satisfied and provides no protection.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern: |
+          function $F(...) external { ... $MIN = $R.getAmountsOut($A, $P); ... }
+      - pattern-not-regex: '(?i)oracle|twap|buffer|bps'
+
+  - id: capy-logic-missing-slippage-infinite-deadline
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Swap deadline is `type(uint256).max` (or `block.timestamp`), so a pending transaction never
+      expires and can be executed at an arbitrary later price.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: type(uint256).max
+          - pattern: $R.$F($A, $M, $P, $T, type(uint256).max)

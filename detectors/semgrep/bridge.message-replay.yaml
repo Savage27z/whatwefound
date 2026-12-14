@@ -1,0 +1,82 @@
+rules:
+  - id: capy-bridge-message-execute-without-consumed-guard
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Message-execution entrypoint `$FUNC` mints/releases value without a consumed-id guard
+      (`processed[...]`, `completedTransfers[...]`, monotonic nonce). The same proof can be
+      submitted repeatedly. Write the "consumed" flag before the effect.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://wormhole.com/docs/protocol/infrastructure/vaas/
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function executeMessage(...) external { ... }
+          - pattern: |
+              function receiveMessage(...) external { ... }
+          - pattern: |
+              function completeTransfer(...) external { ... }
+          - pattern: |
+              function release(...) external { ... }
+          - pattern: |
+              function executeProposal(...) external { ... }
+      - pattern-not-regex: '(?i)processed\s*\[|executed\s*\[|consumed\s*\[|completedTransfers|nonce|usedHashes'
+
+  - id: capy-bridge-message-consumed-flag-after-effect
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      The "already processed" flag is written after the mint/transfer. A reentrant receiver (or a
+      second message in the same transaction) replays before the flag exists. Move the write above
+      the effect.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function $FUNC(...) external {
+                ...
+                $STATE[$ID] = true;
+                ...
+                $TO.mint($WHO, $AMT);
+                ...
+              }
+          - pattern: |
+              function $FUNC(...) external {
+                ...
+                $STATE[$ID] = true;
+                ...
+                $TOKEN.transfer($TO, $AMT);
+                ...
+              }
+          - pattern: |
+              function $FUNC(...) external {
+                ...
+                $STATE[$ID] = true;
+                ...
+                $BAL[$TO] += $AMT;
+                ...
+              }
+      - pattern-not-regex: '(?i)nonreentrant|_status|locked'
+
+  - id: capy-bridge-message-id-not-unique
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Message identifier is hashed from content that the sender can vary without changing the
+      economic meaning (amount/recipient), so two ids for one transfer exist. Include a monotonic
+      per-path nonce in the id.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: keccak256(abi.encode($A, $B, $C))
+      - metavariable-regex:
+          metavariable: $A
+          regex: (?i).*(amount|to|recipient|token).*
+      - pattern-not-regex: '(?i)nonce|sequence|messageid|depositid'

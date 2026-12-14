@@ -1,0 +1,56 @@
+rules:
+  - id: capy-dos-griefing-refund-loop-revert
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Refund/payout loop reverts on a failed `send`/`transfer` to a participant. One participant
+      with a reverting `receive` (or an out-of-gas wallet) blocks every other refund. Use a
+      pull-payment pattern or record the failure instead of reverting the batch.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://swcregistry.io/docs/SWC-113
+    patterns:
+      - patterns:
+          - pattern-inside: |
+              for (...) { ... }
+          - pattern-either:
+              - pattern: require(payable($TO).send($AMT), ...);
+              - pattern: require($TOK.transfer($TO, $AMT), ...);
+              - pattern: payable($TO).transfer($AMT);
+
+  - id: capy-dos-griefing-settle-without-timeout
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Auction/settlement function with no timeout/force-settle escape. If a participant refuses to
+      act (or a recipient reverts), the escrow is stuck forever. Add a `deadline + grace` path
+      callable by anyone.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function settle(...) external { ... }
+          - pattern: |
+              function finalize(...) external { ... }
+          - pattern: |
+              function closeAuction(...) external { ... }
+      - pattern-not-regex: '(?i)deadline|timeout|grace|forcsettle|forcesettle|emergency'
+
+  - id: capy-dos-griefing-exact-zero-balance-requirement
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      `require(balance == 0)` after a repayment/withdrawal. Interest accrual or a 1-wei donation
+      makes exact-zero unreachable, permanently blocking the close/full-repay path (Compound
+      forks' classic dust grief).
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: require($BAL == 0, ...);
+          - pattern: require($BAL <= 0, ...);

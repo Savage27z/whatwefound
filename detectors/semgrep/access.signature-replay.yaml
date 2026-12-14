@@ -1,0 +1,46 @@
+rules:
+  - id: capy-access-signature-replay-missing-nonce
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      A signature-consuming entrypoint `$FUNC` never reads/consumes a per-signer nonce and never
+      batches a "used digest" set, so the same signature stays valid forever. Add
+      `nonces[$SIGNER]++` (EIP-712 style) or `require(!used[digest])` before effects.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://swcregistry.io/docs/SWC-121
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function $FUNC(...) public { ... }
+          - pattern: |
+              function $FUNC(...) external { ... }
+      - metavariable-regex:
+          metavariable: $FUNC
+          regex: (?i)(permit|claim|redeemvoucher|fillorder|execute|relay|extract|settle|sig[a-z]*|forward|meta[a-z]*)
+      - pattern-either:
+          - pattern: ecrecover(...)
+          - pattern: ECDSA.recover(...)
+          - pattern: SignatureChecker.isValidSignatureNow(...)
+      - pattern-not-regex: '(?i)nonces\s*\[|_useNonce|used\s*\[|_markUsed|isClaimed\s*\[|executed\s*\[|consumed\s*\['
+      - pattern-not-regex: '(?i)block\.chainid|DOMAIN_SEPARATOR'
+
+  - id: capy-access-signature-replay-no-chainid-binding
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      The EIP-712 domain separator (or digest) is hard-coded / omits `block.chainid`, so every
+      signature remains valid on the same contract address deployed to a different chain. Recompute
+      the separator on chain-id change (EIP-5267) or bake the chain id into the signed struct.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://eips.ethereum.org/EIPS/eip-712
+    patterns:
+      - pattern-either:
+          - pattern: DOMAIN_SEPARATOR = $X;
+          - pattern: $SEP = keccak256(abi.encode(...));
+      - pattern-not-regex: 'block\.chainid|chainid\(\)'

@@ -1,0 +1,58 @@
+rules:
+  - id: capy-reentrancy-callback-unverified-caller
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Flash-loan/callback entrypoint `$FUNC` does not verify `msg.sender` is the expected lender
+      and that the initiator is this contract. Anyone can invoke the "callback" directly, and the
+      body runs with the assumption that a loan is in flight.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function onFlashLoan(...) external { ... }
+          - pattern: |
+              function uniswapV3FlashCallback(...) external { ... }
+          - pattern: |
+              function receiveFlashLoan(...) external { ... }
+          - pattern: |
+              function executeOperation(...) external { ... }
+          - pattern: |
+              function onMorphoFlashLoan(...) external { ... }
+      - pattern-not-regex: '(?i)require\(\s*msg\.sender\s*==|onlyPool|onlyLender|onlyVault|initiator'
+
+  - id: capy-reentrancy-hook-reenters-protocol
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      `$FUNC` calls back into user code (`onERC721Received` / `tokensToSend` / arbitrary receiver)
+      while protocol state is mid-update. Ensure the state for this action is final before the
+      call, or hold a lock across it.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: $TOK.safeTransferFrom($FROM, $TO, $ID);
+          - pattern: $TOK.safeTransferFrom($FROM, $TO, $ID, $DATA);
+          - pattern: $RECV.onERC721Received(...)
+      - pattern-not-regex: '(?i)nonreentrant|_status|locked|afterfinaliz'
+
+  - id: capy-reentrancy-flashloan-repay-check-after-callback
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Lender checks repayment by comparing `balanceOf(address(this))` after the callback. A borrower
+      can satisfy the check with tokens obtained inside the callback (donation, another pool),
+      leaving the lender's internal ledger short. Compare a pre-callback snapshot delta and update
+      the internal accounting, not just balances.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-inside: |
+          function flashLoan(...) external { ... }
+      - pattern: $TOKEN.balanceOf(address(this))
+      - pattern-not-regex: '(?i)balancebefore|snapshot|delta|nonreentrant'

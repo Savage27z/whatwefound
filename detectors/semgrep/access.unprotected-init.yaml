@@ -1,0 +1,37 @@
+rules:
+  - id: capy-access-unprotected-initializer
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      `$FUNC` looks like a one-time bootstrap that assigns privileged state (owner/admin) but shows
+      no `initializer`/`reinitializer` modifier and no `require(!initialized...)` guard. Any caller
+      can become owner, or re-initialise after a storage reset.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://blog.openzeppelin.com/on-the-parity-wallet-multisig-hack-405a8c12e8f7
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function $FUNC(...) public { ... }
+          - pattern: |
+              function $FUNC(...) external { ... }
+      - metavariable-regex:
+          metavariable: $FUNC
+          regex: (?i)^(_)?(initialize|init|initialise|__[a-z0-9_]+_init[a-z0-9_]*|initwallet|initmultiowned|bootstrap|setup|setuprole|instantiate)$
+      - pattern-not-regex: '(?i)initializer|reinitializer|require\(\s*!\s*[_a-z0-9]*initial|modifier\s+onlyinit|onlyFactory|onlyDeployer|_disableInitializers'
+
+  - id: capy-access-uups-implementation-not-disabled
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      A UUPS/upgradeable contract declares `_authorizeUpgrade` but its constructor does not call
+      `_disableInitializers()`. The implementation's own storage stays initialisable, so an
+      attacker can become its owner and then upgrade it (or grief the proxy's upgrade path).
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern: function _authorizeUpgrade(...) internal $X { ... }
+      - pattern-not: constructor(...) { ... _disableInitializers(); ... }

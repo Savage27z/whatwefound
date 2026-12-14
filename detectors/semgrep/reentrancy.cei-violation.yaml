@@ -1,0 +1,80 @@
+rules:
+  - id: capy-reentrancy-external-call-before-state-write
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Value-moving external call before the balance/state write in `$FUNC` (CEI violation). A
+      hook-bearing token or a contract recipient can re-enter while the old balance is still
+      visible. Zero the balance (or take a lock) before the call.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://swcregistry.io/docs/SWC-107
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function $FUNC(...) public {
+                ...
+                $TO.payable($TO2).transfer($AMT);
+                ...
+                $BAL[$TO2] = 0;
+                ...
+              }
+          - pattern: |
+              function $FUNC(...) external {
+                ...
+                $TO.payable($TO2).transfer($AMT);
+                ...
+                $BAL[$TO2] -= $AMT;
+                ...
+              }
+          - pattern: |
+              function $FUNC(...) external {
+                ...
+                $TOK.safeTransfer($TO2, $AMT);
+                ...
+                $BAL[$TO2] -= $AMT;
+                ...
+              }
+      - pattern-not-regex: '(?i)nonreentrant|_status|locked|_locked'
+
+  - id: capy-reentrancy-low-level-call-before-write
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Low-level `call{value:}` in `$FUNC` before the caller's balance is cleared: classic
+      reentrancy. Move the state write above the call.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern: |
+          function $FUNC(...) external {
+            ...
+            (bool $OK, ) = $TO.call{value: $AMT}($D);
+            ...
+            $BAL[$WHO] -= $AMT;
+            ...
+          }
+      - pattern-not-regex: '(?i)nonreentrant|_status|locked'
+
+  - id: capy-reentrancy-guard-missing-on-value-path
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      `$FUNC` moves value and has no reentrancy guard, while this contract does define/use one
+      elsewhere. Confirm the omission is intentional and that the function cannot be re-entered
+      through a token hook.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function withdraw(...) external { ... }
+          - pattern: |
+              function claim(...) external { ... }
+          - pattern: |
+              function redeem(...) external { ... }
+      - pattern-not-regex: '(?i)nonreentrant|locked|_status'

@@ -1,0 +1,53 @@
+rules:
+  - id: capy-crypto-ecdsa-malleable-recover
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Raw `ecrecover` without a low-`s` / canonical-`v` check. The pair `(r, n-s, 55-v)` also
+      recovers the same signer, so any dedupe keyed on signature bytes can be bypassed. Use
+      OpenZeppelin `ECDSA.recover` (>=4.7) or enforce `s <= secp256k1n/2 && v in {27,28}` and reject
+      `address(0)`.
+    metadata:
+      category: security
+      confidence: HIGH
+      references:
+        - https://swcregistry.io/docs/SWC-117
+    patterns:
+      - pattern-either:
+          - pattern: ecrecover($H, $V, $R, $S)
+      - pattern-not-inside: |
+          require($S <= 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0, ...);
+          ...
+
+  - id: capy-crypto-ecdsa-used-key-on-signature-bytes
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      A "used/cancelled/filled" marker is keyed on the raw signature bytes. Malleable encodings of
+      the same signature get distinct keys. Key on the digest and signer instead.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: $M[keccak256(abi.encodePacked($R, $S, $V))] = true;
+          - pattern: $M[keccak256(abi.encode($R, $S, $V))] = true;
+          - pattern: require(!$M[$SIG], ...);
+
+  - id: capy-crypto-ecrecover-zero-address
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      `ecrecover` result assigned without rejecting `address(0)`. Malformed signatures return zero,
+      which matches an unset owner/signer; the check also masks `v`/`s` encoding errors.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://swcregistry.io/docs/SWC-117
+    patterns:
+      - pattern: address $SIG = ecrecover(...);
+      - pattern-not-inside: |
+          if ($SIG == address(0)) { ... }
+      - pattern-not-inside: |
+          require($SIG != address(0), ...);

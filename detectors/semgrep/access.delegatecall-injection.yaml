@@ -1,0 +1,58 @@
+rules:
+  - id: capy-access-delegatecall-dynamic-target
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      `delegatecall` into a target supplied by a parameter/local. The callee runs with this
+      contract's storage and msg.sender, so any function of the target (or of this contract, when
+      target == address(this)) can be executed with protocol authority. Constrain target and
+      selector to an allowlist, or replace with a `call` + explicit return handling.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://swcregistry.io/docs/SWC-112
+    patterns:
+      - pattern-either:
+          - pattern: $TARGET.delegatecall($DATA)
+          - pattern: address($TARGET).delegatecall($DATA)
+          - pattern: $TARGET.delegatecall($DATA);
+      - metavariable-regex:
+          metavariable: $TARGET
+          regex: ^(?!address\(this\)$)[_a-zA-Z0-9.\[\]()]+$
+      - pattern-not-regex: '(?i)whitelist|allowlist|approved|trusted|isTrusted|immutable|constant|require\(.*code\.length'
+
+  - id: capy-access-delegatecall-attacker-chosen-selector
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Calldata for a delegatecall/call is built from an attacker-supplied method name or selector
+      (`$M`). The caller chooses which privileged function executes against this contract's storage.
+    metadata:
+      category: security
+      confidence: HIGH
+    patterns:
+      - pattern-either:
+          - pattern: abi.encodeWithSignature($M, ...)
+          - pattern: abi.encodeWithSelector($M, ...)
+      - metavariable-regex:
+          metavariable: $M
+          regex: ^(_method|method|selector|sig|signature|func|functionSignature|data|_data)$
+
+  - id: capy-access-delegatecall-self-guard-bypass
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      `require(msg.sender == address(this))` used as the only authorisation on a sensitive
+      function. It only holds while no external path can make this contract call itself with
+      attacker-chosen data; grep for `address(this).call` / `address(this).delegatecall` and for
+      routers that forward user calldata before trusting this guard.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: require(msg.sender == address(this), ...);
+          - pattern: if (msg.sender != address(this)) { ... }
+      - pattern-not-inside: |
+          function $F(...) internal { ... }

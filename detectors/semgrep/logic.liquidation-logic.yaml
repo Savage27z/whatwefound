@@ -1,0 +1,56 @@
+rules:
+  - id: capy-logic-liquidation-self-liquidation
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Liquidation entrypoint `$FUNC` does not reject `msg.sender == borrower`. A borrower can
+      liquidate their own underwater position and collect the liquidation bonus out of the pool.
+    metadata:
+      category: security
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function liquidate(...) external { ... }
+          - pattern: |
+              function liquidateBorrow(...) external { ... }
+          - pattern: |
+              function liquidationCall(...) external { ... }
+          - pattern: |
+              function seize(...) external { ... }
+      - pattern-not-regex: '(?i)msg\.sender\s*!=\s*\w*(borrower|user|account)|msg\.sender\s*==\s*\w*(borrower|user)|selfliquidat'
+
+  - id: capy-logic-liquidation-price-unit-mix
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Seizure amount mixes collateral and debt prices (or decimals) in one ratio. Confirm the
+      numerator is the *collateral* price and that both sides are normalised to 18 decimals; an
+      inverted ratio seizes 1e(decimals) too much.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: $REPAY * $PRICE_A / $PRICE_B
+          - pattern: ($REPAY * $A) / $B
+      - metavariable-regex:
+          metavariable: $REPAY
+          regex: (?i).*(repay|debt|borrow).*
+
+  - id: capy-logic-liquidation-bonus-unbounded
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      Liquidation bonus read from storage with no upper bound and applied to the seizure amount.
+      A compromised/typo'd configuration value drains the market; cap it and assert
+      `bonus <= MAX_LIQUIDATION_BONUS`.
+    metadata:
+      category: security
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: $X * (1e18 + liquidationBonus) / 1e18
+          - pattern: $X * liquidationIncentive / 1e18
+          - pattern: $X * liquidationBonus / 1e18
+      - pattern-not-regex: '(?i)require\([^)]*bonus|maxbonus|MAX_LIQUIDATION'

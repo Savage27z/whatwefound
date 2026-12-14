@@ -1,0 +1,48 @@
+rules:
+  - id: capy-oracle-inflation-donation-sensitive-totalassets
+    languages: [solidity]
+    severity: ERROR
+    message: >-
+      Share price derives from `balanceOf(address(this))`, so a direct token transfer inflates
+      `totalAssets` without minting shares. With `totalSupply == 1`, the next depositor's shares
+      round to zero. Track deposits in a state variable, or add a virtual offset / dead shares and
+      revert on zero-share mints.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://eips.ethereum.org/EIPS/eip-4626
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function totalAssets() public view returns (uint256) {
+                ...
+                return $TOKEN.balanceOf(address(this));
+              }
+          - pattern: |
+              function $F(...) public view returns (uint256) {
+                ...
+                return $TOKEN.balanceOf(address(this)) $OP $X;
+              }
+      - pattern-not-regex: '(?i)_decimalsOffset|virtual|totalshares|totalsupply\.?muldiv|minimalliquidity'
+
+  - id: capy-oracle-inflation-zero-share-mint
+    languages: [solidity]
+    severity: WARNING
+    message: >-
+      `deposit`/`mint` converts assets to shares with floor division but never reverts on a zero
+      result and never enforces a deposit minimum. A 1-wei seed plus a donation makes every later
+      deposit mint 0 shares and hand its assets to the seeder.
+    metadata:
+      category: security
+      confidence: MEDIUM
+      references:
+        - https://eips.ethereum.org/EIPS/eip-4626
+    patterns:
+      - pattern-either:
+          - pattern: |
+              function deposit(...) external { ... }
+          - pattern: |
+              function mint(...) external { ... }
+      - pattern: $SHARES = ($X * $Y) / $Z;
+      - pattern-not-regex: '(?i)require\([^)]*!=\s*0\)|if\s*\([^)]*==\s*0\)\s*revert|mindeposit|minshares'
