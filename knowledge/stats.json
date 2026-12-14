@@ -1,8 +1,8 @@
 {
-  "records": 1840,
-  "incidents": 999,
-  "findings": 841,
-  "loss_usd": 106297326808.01001,
+  "records": 1924,
+  "incidents": 1005,
+  "findings": 919,
+  "loss_usd": 106424168808.01001,
   "by_class": [
     [
       "access.missing-modifier",
@@ -10,7 +10,7 @@
     ],
     [
       "oracle.spot-reserve-manipulation",
-      111
+      110
     ],
     [
       "logic.accounting-error",
@@ -41,6 +41,10 @@
       46
     ],
     [
+      "oracle.stale-price",
+      46
+    ],
+    [
       "logic.precision-rounding",
       45
     ],
@@ -53,15 +57,27 @@
       37
     ],
     [
+      "oracle.decimal-mismatch",
+      37
+    ],
+    [
+      "dos.griefing",
+      35
+    ],
+    [
       "design.incentive-mismatch",
       34
     ],
     [
-      "dos.griefing",
-      34
+      "oracle.cross-market-price",
+      33
     ],
     [
       "access.unprotected-init",
+      32
+    ],
+    [
+      "oracle.twap-window",
       32
     ],
     [
@@ -82,10 +98,6 @@
     ],
     [
       "logic.replay-duplicate",
-      25
-    ],
-    [
-      "oracle.stale-price",
       25
     ],
     [
@@ -141,10 +153,6 @@
       17
     ],
     [
-      "oracle.decimal-mismatch",
-      17
-    ],
-    [
       "logic.unchecked-return",
       16
     ],
@@ -193,16 +201,8 @@
       11
     ],
     [
-      "oracle.twap-window",
-      11
-    ],
-    [
       "logic.off-by-one",
       11
-    ],
-    [
-      "reentrancy.callback-hook",
-      10
     ],
     [
       "access.delegatecall-injection",
@@ -217,8 +217,8 @@
       10
     ],
     [
-      "oracle.cross-market-price",
-      10
+      "reentrancy.callback-hook",
+      9
     ],
     [
       "crypto.merkle-forgery",
@@ -316,59 +316,71 @@
   "by_chain": [
     [
       "ethereum",
-      904
+      980
     ],
     [
       "bsc",
-      327
+      352
+    ],
+    [
+      "arbitrum",
+      248
     ],
     [
       "off-chain",
       208
     ],
     [
-      "solana",
-      173
+      "base",
+      184
     ],
     [
-      "arbitrum",
-      172
+      "solana",
+      181
+    ],
+    [
+      "optimism",
+      167
+    ],
+    [
+      "polygon",
+      167
     ],
     [
       "other",
       143
     ],
     [
-      "polygon",
-      112
-    ],
-    [
-      "base",
-      108
-    ],
-    [
-      "optimism",
-      108
+      "avalanche",
+      62
     ],
     [
       "bitcoin",
       47
     ],
     [
+      "sui",
+      36
+    ],
+    [
       "cosmos",
       31
     ],
     [
-      "sui",
-      31
-    ],
-    [
-      "avalanche",
-      29
-    ],
-    [
       "fantom",
-      14
+      18
+    ],
+    [
+      "scroll",
+      17
+    ],
+    [
+      "aptos",
+      16
+    ],
+    [
+      "gnosis",
+      15
     ],
     [
       "polkadot",
@@ -379,40 +391,28 @@
       13
     ],
     [
-      "aptos",
+      "linea",
       11
     ],
     [
-      "scroll",
+      "zksync",
       9
     ],
     [
-      "gnosis",
-      7
+      "blast",
+      5
     ],
     [
-      "zksync",
-      6
+      "mantle",
+      5
     ],
     [
       "starknet",
       5
     ],
     [
-      "linea",
-      4
-    ],
-    [
-      "blast",
-      3
-    ],
-    [
       "near",
       2
-    ],
-    [
-      "mantle",
-      1
     ]
   ],
   "by_year": [
@@ -454,15 +454,15 @@
     ],
     [
       "2021",
-      153
+      154
     ],
     [
       "2022",
-      314
+      315
     ],
     [
       "2023",
-      409
+      410
     ],
     [
       "2024",
@@ -470,16 +470,16 @@
     ],
     [
       "2025",
-      340
+      342
     ],
     [
       "2026",
-      211
+      290
     ]
   ],
   "replay": {
-    "not-applicable": 1105,
-    "unverified": 687,
+    "not-applicable": 1136,
+    "unverified": 740,
     "ran": 48
   }
 }

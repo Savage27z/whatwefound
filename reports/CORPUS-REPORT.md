@@ -1,9 +1,9 @@
 # Corpus report
 
-- records: **1751** (916 incidents, 835 findings)
-- tracked losses: **$97,060,779,280**
-- replay status: not-applicable 1067, unverified 613, ran 71
-- confidence: high 1019, medium 611, low 121
+- records: **1835** (922 incidents, 913 findings)
+- tracked losses: **$97,176,333,280**
+- replay status: not-applicable 1099, unverified 665, ran 71
+- confidence: high 1050, medium 660, low 125
 
 ## Where the money actually went, by attack class
 
@@ -18,13 +18,14 @@
 | `logic.bad-debt` | 6 | $1,651,600,000 |
 | `bridge.validator-compromise` | 6 | $1,108,568,000 |
 | `access.role-bypass` | 56 | $794,045,869 |
-| `oracle.spot-reserve-manipulation` | 100 | $656,630,302 |
 | `access.delegatecall-injection` | 8 | $643,322,004 |
+| `oracle.spot-reserve-manipulation` | 100 | $630,630,302 |
 | `crypto.merkle-forgery` | 7 | $571,060,000 |
 | `logic.precision-rounding` | 41 | $492,826,000 |
 | `infra.multisig-compromise` | 8 | $465,965,800 |
 | `bridge.mint-authorization` | 9 | $422,520,000 |
 | `flashloan.governance` | 7 | $334,800,000 |
+| `oracle.cross-market-price` | 31 | $332,320,000 |
 | `crypto.zk-verifier-bug` | 74 | $326,390,000 |
 | `access.upgrade-authorization` | 21 | $322,251,000 |
 | `logic.accounting-error` | 108 | $314,770,141 |
@@ -33,9 +34,8 @@
 | `logic.liquidation-logic` | 24 | $224,308,000 |
 | `bridge.message-spoofing` | 7 | $220,868,000 |
 | `access.missing-modifier` | 158 | $219,102,587 |
-| `oracle.stale-price` | 25 | $192,348,555 |
+| `oracle.stale-price` | 46 | $188,148,555 |
 | `logic.reward-debt-mismatch` | 50 | $162,463,868 |
-| `reentrancy.callback-hook` | 10 | $158,738,000 |
 | `logic.unchecked-return` | 15 | $157,384,355 |
 | `reentrancy.cross-function` | 24 | $150,359,259 |
 | `access.owner-takeover` | 18 | $142,278,600 |
@@ -44,31 +44,31 @@
 
 | chain | records | tracked loss |
 |---|---:|---:|
-| ethereum | 846 | $15,354,217,491 |
-| bsc | 310 | $2,959,560,274 |
+| ethereum | 923 | $15,371,417,491 |
+| bsc | 335 | $2,959,560,274 |
+| arbitrum | 240 | $441,291,084 |
 | off-chain | 208 | $15,668,890,333 |
-| arbitrum | 165 | $442,187,084 |
-| solana | 163 | $5,232,516,211 |
+| base | 182 | $87,091,842 |
+| solana | 170 | $5,235,516,211 |
+| polygon | 162 | $2,950,835,705 |
+| optimism | 159 | $104,155,000 |
 | other | 139 | $24,532,976,085 |
-| base | 106 | $83,391,842 |
-| polygon | 106 | $2,858,285,705 |
-| optimism | 100 | $104,155,000 |
+| avalanche | 61 | $122,271,923 |
 | bitcoin | 46 | $7,520,223,333 |
+| sui | 34 | $234,341,000 |
 | cosmos | 31 | $20,074,260,000 |
-| sui | 29 | $234,341,000 |
-| avalanche | 28 | $122,271,923 |
-| fantom | 12 | $85,516,667 |
+| scroll | 17 | $3,440,000 |
+| fantom | 16 | $85,516,667 |
+| aptos | 16 | $25,500,000 |
+| gnosis | 14 | $47,340,000 |
 | polkadot | 12 | $1,250,000 |
 | tron | 12 | $1,571,208,333 |
-| aptos | 11 | $25,500,000 |
-| scroll | 9 | $3,440,000 |
-| gnosis | 6 | $47,340,000 |
-| zksync | 6 | $7,193,000 |
+| linea | 11 | $13,720,000 |
+| zksync | 9 | $7,193,000 |
+| blast | 5 | $68,775,000 |
+| mantle | 5 | $7,200,000 |
 | starknet | 5 | $22,670,000 |
-| linea | 4 | $13,720,000 |
-| blast | 3 | $68,775,000 |
 | near | 2 | $19,690,000 |
-| mantle | 1 | $7,200,000 |
 
 ## Coverage by year
 
@@ -83,12 +83,12 @@
 | 2018 | 24 |
 | 2019 | 25 |
 | 2020 | 44 |
-| 2021 | 142 |
-| 2022 | 288 |
-| 2023 | 391 |
+| 2021 | 143 |
+| 2022 | 289 |
+| 2023 | 392 |
 | 2024 | 267 |
-| 2025 | 337 |
-| 2026 | 210 |
+| 2025 | 339 |
+| 2026 | 289 |
 
 ## Thin classes (fewer than 3 records)
 
