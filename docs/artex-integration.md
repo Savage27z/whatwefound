@@ -7,7 +7,7 @@ lineage edges and anchors to assets, and it carries a recording MITM proxy, a br
 provider routing, budgets, and a retester that re-runs a finding later.
 
 That is the runtime this repo does not have. What this repo has that ARTEX starts cold on every task is
-the memory: 2,782 records with code-level root causes, preconditions, attack steps, detection recipes,
+the memory: 2,803 records with code-level root causes, preconditions, attack steps, detection recipes,
 and a scored benchmark that says whether a run was any good.
 
 Three ways to join them, cheapest first.
