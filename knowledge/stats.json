@@ -1,7 +1,7 @@
 {
-  "records": 2307,
+  "records": 2389,
   "incidents": 1110,
-  "findings": 1197,
+  "findings": 1279,
   "loss_usd": 150481200752.01,
   "by_class": [
     [
@@ -22,15 +22,15 @@
     ],
     [
       "infra.key-compromise",
-      89
+      91
+    ],
+    [
+      "access.role-bypass",
+      85
     ],
     [
       "crypto.zk-verifier-bug",
       74
-    ],
-    [
-      "access.role-bypass",
-      70
     ],
     [
       "logic.precision-rounding",
@@ -99,6 +99,10 @@
     [
       "logic.liquidation-logic",
       33
+    ],
+    [
+      "web.authz-confusion",
+      31
     ],
     [
       "logic.replay-duplicate",
@@ -179,6 +183,10 @@
     [
       "solana.account-confusion",
       18
+    ],
+    [
+      "web.leaked-credentials",
+      17
     ],
     [
       "access.proxy-storage-collision",
@@ -273,6 +281,14 @@
       6
     ],
     [
+      "web.otp-bypass",
+      5
+    ],
+    [
+      "web.path-traversal",
+      5
+    ],
+    [
       "solana.pda-collision",
       5
     ],
@@ -293,6 +309,10 @@
       4
     ],
     [
+      "web.session-fixation",
+      4
+    ],
+    [
       "btc.lightning-channel",
       4
     ],
@@ -303,6 +323,10 @@
     [
       "cosmos.ibc-replay",
       4
+    ],
+    [
+      "web.idor",
+      3
     ],
     [
       "solana.cpi-signer",
@@ -327,6 +351,10 @@
       381
     ],
     [
+      "off-chain",
+      292
+    ],
+    [
       "base",
       249
     ],
@@ -337,10 +365,6 @@
     [
       "optimism",
       217
-    ],
-    [
-      "off-chain",
-      210
     ],
     [
       "solana",
@@ -430,11 +454,11 @@
     ],
     [
       "2014",
-      2
+      4
     ],
     [
       "2015",
-      2
+      3
     ],
     [
       "2016",
@@ -442,47 +466,47 @@
     ],
     [
       "2017",
-      17
+      22
     ],
     [
       "2018",
-      28
+      34
     ],
     [
       "2019",
-      28
+      40
     ],
     [
       "2020",
-      51
+      60
     ],
     [
       "2021",
-      170
+      184
     ],
     [
       "2022",
-      355
+      363
     ],
     [
       "2023",
-      465
+      472
     ],
     [
       "2024",
-      369
+      375
     ],
     [
       "2025",
-      373
+      375
     ],
     [
       "2026",
-      438
+      448
     ]
   ],
   "replay": {
-    "not-applicable": 1373,
+    "not-applicable": 1455,
     "unverified": 878,
     "ran": 56
   }

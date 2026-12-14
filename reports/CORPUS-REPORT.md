@@ -1,16 +1,16 @@
 # Corpus report
 
-- records: **2203** (1015 incidents, 1188 findings)
+- records: **2285** (1015 incidents, 1270 findings)
 - tracked losses: **$100,568,516,965**
-- replay status: not-applicable 1334, unverified 788, ran 81
-- confidence: high 1223, medium 810, low 170
+- replay status: not-applicable 1416, unverified 788, ran 81
+- confidence: high 1263, medium 841, low 181
 
 ## Where the money actually went, by attack class
 
 | class | records | tracked loss |
 |---|---:|---:|
 | `design.incentive-mismatch` | 55 | $50,180,619,362 |
-| `infra.key-compromise` | 80 | $11,602,430,000 |
+| `infra.key-compromise` | 82 | $11,602,430,000 |
 | `design.liquidity-crisis` | 19 | $10,256,000,000 |
 | `logic.self-reference` | 7 | $8,008,532,000 |
 | `crypto.weak-randomness` | 15 | $3,792,571,470 |
@@ -19,7 +19,7 @@
 | `logic.bad-debt` | 13 | $1,708,000,000 |
 | `bridge.message-spoofing` | 17 | $1,295,908,000 |
 | `bridge.mint-authorization` | 18 | $1,136,212,000 |
-| `access.role-bypass` | 55 | $782,445,869 |
+| `access.role-bypass` | 70 | $782,445,869 |
 | `logic.precision-rounding` | 59 | $719,026,000 |
 | `access.delegatecall-injection` | 9 | $643,322,004 |
 | `oracle.spot-reserve-manipulation` | 102 | $620,830,302 |
@@ -47,9 +47,9 @@
 | ethereum | 1180 | $36,567,733,037 |
 | bsc | 405 | $3,587,463,608 |
 | arbitrum | 370 | $615,345,449 |
+| off-chain | 292 | $15,718,890,333 |
 | base | 247 | $196,499,461 |
 | polygon | 216 | $3,198,720,705 |
-| off-chain | 210 | $15,718,890,333 |
 | optimism | 207 | $169,043,619 |
 | other | 198 | $5,256,578,704 |
 | solana | 197 | $5,236,341,211 |
@@ -77,19 +77,19 @@
 |---|---:|
 | 2010 | 1 |
 | 2013 | 1 |
-| 2014 | 2 |
-| 2015 | 2 |
+| 2014 | 4 |
+| 2015 | 3 |
 | 2016 | 7 |
-| 2017 | 10 |
-| 2018 | 24 |
-| 2019 | 26 |
-| 2020 | 45 |
-| 2021 | 159 |
-| 2022 | 326 |
-| 2023 | 443 |
-| 2024 | 352 |
-| 2025 | 370 |
-| 2026 | 435 |
+| 2017 | 15 |
+| 2018 | 30 |
+| 2019 | 38 |
+| 2020 | 54 |
+| 2021 | 173 |
+| 2022 | 334 |
+| 2023 | 450 |
+| 2024 | 358 |
+| 2025 | 372 |
+| 2026 | 445 |
 
 ## Thin classes (fewer than 3 records)
 
