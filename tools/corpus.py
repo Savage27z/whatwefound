@@ -26,7 +26,7 @@ from pathlib import Path
 
 # --------------------------------------------------------------------------- contract
 
-TAXONOMY = [
+_FALLBACK_TAXONOMY = [
     "access.missing-modifier", "access.unprotected-init", "access.role-bypass",
     "access.owner-takeover", "access.signature-replay", "access.permit-frontrun",
     "access.delegatecall-injection", "access.proxy-storage-collision", "access.tx-origin",
@@ -58,15 +58,39 @@ TAXONOMY = [
     "cosmos.ibc-replay", "substrate.weight-fee",
     "btc.script-malleability", "btc.lightning-channel",
 ]
+
+
+def _load_taxonomy():
+    """The schema file is the taxonomy; the literal above is only a fallback.
+
+    The hardcoded copy drifted and lost every web.* class, so `brief web.idor` claimed an
+    id that 16 records use did not exist. Read the real file when it is next to us.
+    """
+    here = Path(__file__).resolve().parent
+    for p in (here.parent / "schema" / "taxonomy.json", here.parent / "taxonomy.json"):
+        if p.is_file():
+            try:
+                data = json.loads(p.read_text())
+                classes = data["classes"] if isinstance(data, dict) and "classes" in data else data
+                ids = [c["id"] if isinstance(c, dict) else str(c) for c in classes]
+                if ids:
+                    return ids
+            except (ValueError, KeyError, TypeError):
+                continue
+    return _FALLBACK_TAXONOMY
+
+
+TAXONOMY = _load_taxonomy()
 TAXONOMY_SET = set(TAXONOMY)
 
 CHAINS = {"ethereum", "bsc", "polygon", "arbitrum", "optimism", "base", "avalanche",
           "fantom", "gnosis", "linea", "scroll", "zksync", "blast", "mantle", "solana",
           "sui", "aptos", "cosmos", "polkadot", "bitcoin", "tron", "near", "starknet",
           "ton", "other", "off-chain"}
-PROTOCOLS = {"lending", "dex", "amm", "perp", "stablecoin", "bridge", "vault", "yield",
-             "staking", "oracle", "nft", "gaming", "governance", "wallet", "infra",
-             "restaking", "rwa", "launchpad", "insurance", "mev", "other"}
+PROTOCOLS = {"lending", "dex", "amm", "perp", "options", "stablecoin", "bridge", "vault",
+             "yield", "staking", "oracle", "nft", "gaming", "governance", "wallet", "infra",
+             "restaking", "rwa", "launchpad", "insurance", "mev", "token", "zk", "web",
+             "other"}
 IMPACTS = {"loss-of-funds", "theft", "freeze", "insolvency", "governance-takeover",
            "mint-inflation", "dos", "data-leak", "privilege-escalation", "mev-leak",
            "no-impact"}
@@ -74,10 +98,28 @@ SEVERITIES = {"critical", "high", "medium", "low", "informational", "unknown"}
 KINDS = {"incident", "finding"}
 VERIFIED = {"ran", "compiled", "unverified", "not-applicable"}
 
-REQUIRED = ["id", "kind", "title", "date", "chain", "protocol_type", "attack_class",
-            "secondary_classes", "impact_class", "severity", "loss_usd", "root_cause",
-            "vulnerable_pattern", "preconditions", "attack_steps", "fix", "detection",
-            "replay", "references", "source", "confidence", "tags"]
+# The schema file is the contract; this literal is the fallback when it is absent.
+# They had drifted apart, so a record could pass one validator and fail the other.
+REQUIRED_FALLBACK = ["id", "kind", "title", "date", "chain", "protocol_type", "attack_class",
+                     "secondary_classes", "impact_class", "severity", "loss_usd", "root_cause",
+                     "vulnerable_pattern", "preconditions", "attack_steps", "fix", "detection",
+                     "replay", "references", "source", "confidence", "tags"]
+
+
+def _load_required():
+    here = Path(__file__).resolve().parent
+    for p in (here.parent / "schema" / "exploit.schema.json",):
+        if p.is_file():
+            try:
+                req = json.loads(p.read_text()).get("required")
+                if isinstance(req, list) and req:
+                    return list(req)
+            except (ValueError, AttributeError):
+                pass
+    return REQUIRED_FALLBACK
+
+
+REQUIRED = _load_required()
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)+$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
 
