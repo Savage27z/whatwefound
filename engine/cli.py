@@ -81,10 +81,33 @@ def cmd_next(a):
         print(f"[{i['cls']}] {i['kind']}: {i['probe']}")
 
 
+def http_verification(path, poe, note):
+    """Evidence from a live HTTP capture instead of a Foundry run.
+
+    Three hunters on one web engagement could not record a single verdict because verify
+    shelled out to forge: the engine could only prove on-chain findings. An HTTP capture is
+    the same evidence standard — a request, a response, and what it establishes.
+    """
+    if not os.path.isfile(path):
+        sys.exit(f"no evidence file {path}")
+    with open(path) as f:
+        capture = f.read()
+    if "->" not in capture and "HTTP/" not in capture:
+        sys.exit("evidence must contain the request and its response (a line with `->` or `HTTP/`)")
+    return {"status": note or ("reproduced" if poe >= 4 else "observed"), "poe": poe,
+            "localized_function": "?",
+            "evidence": {"mode": "http", "capture": capture[:4000]}}
+
+
 def cmd_verify(a):
+    if not a.evidence and not a.test:
+        sys.exit("pass --test (a Foundry test) or --evidence (an HTTP capture)")
     t = load_task(a.task)
     target = a.target or t["target"]
-    v = verifier.verify(target, a.test, a.against or t.get("against"), a.localize, patch=a.patch)
+    if a.evidence:
+        v = http_verification(a.evidence, a.poe, a.status)
+    else:
+        v = verifier.verify(target, a.test, a.against or t.get("against"), a.localize, patch=a.patch)
     st = db()
     gid = f"g:{a.task}:{a.class_name}"
     if not st.db.execute("SELECT 1 FROM goal WHERE id=?", (gid,)).fetchone():
@@ -197,7 +220,10 @@ def main():
 
     p = sub.add_parser("verify"); p.add_argument("--task", required=True)
     p.add_argument("--class", dest="class_name", required=True); p.add_argument("--title", required=True)
-    p.add_argument("--test", required=True); p.add_argument("--target"); p.add_argument("--against")
+    p.add_argument("--test"); p.add_argument("--target"); p.add_argument("--against")
+    p.add_argument("--evidence", help="file holding the request/response capture; skips the Foundry run")
+    p.add_argument("--poe", type=int, default=4, help="proof-of-exploit level for --evidence (default 4)")
+    p.add_argument("--status", help="verdict label for --evidence, e.g. reproduced")
     p.add_argument("--localize", action="store_true"); p.add_argument("--priority", type=float)
     p.add_argument("--patch", help="the claimed fix as a diff; POE 4 only if this alone stops the exploit")
     p.add_argument("--tvl", type=float, help="value at risk reachable by the demonstrated call path")
