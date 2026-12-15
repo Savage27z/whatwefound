@@ -150,13 +150,13 @@ def cmd_report(a):
     if ab["not_assessed"]:
         print(f"NOT ASSESSED - no probe produced a conclusion ({len(ab['not_assessed'])}): "
               f"{', '.join(ab['not_assessed'])}")
-    for s2, n in (("findings", "findings"),):
-        pass
     print()
     print("Neither stalled nor not-assessed goals are absences of the bug. They are holes in the run.")
     if a.out:
         json.dump({"summary": s, "findings": st.findings(a.task),
-                   "unclosed_goals": [g["cls"] for g in un]}, open(a.out, "w"), indent=2)
+                   "unclosed_goals": [g["cls"] for g in st.goals(a.task, None)
+                                      if g["state"] not in ("met", "refuted")]},
+                  open(a.out, "w"), indent=2)
     st.close()
 
 
