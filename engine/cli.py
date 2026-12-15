@@ -144,9 +144,15 @@ def cmd_refute(a):
     gid = f"g:{a.task}:{a.class_name}"
     if not st.db.execute("SELECT 1 FROM goal WHERE id=?", (gid,)).fetchone():
         st.add_goal(a.task, a.class_name, a.priority or 0.0, "created by refute")
-    st.add_fact(gid, None, f"{a.class_name} refuted: {a.reason}", a.method or "", "observed")
+    capture = ""
+    if a.evidence:
+        if not os.path.isfile(a.evidence):
+            sys.exit(f"no evidence file {a.evidence}")
+        with open(a.evidence) as f:
+            capture = f.read()[:4000]
+    st.add_fact(gid, None, f"{a.class_name} refuted: {a.reason}", capture or (a.method or ""), "observed")
     st.close_goal(gid, "refuted", reason=a.reason,
-                  evidence={"method": a.method, "why": a.reason})
+                  evidence={"method": a.method, "why": a.reason, "capture": capture})
     st.close()
     print(f"goal {a.class_name} refuted: {a.reason}")
 
@@ -234,6 +240,7 @@ def main():
     p = sub.add_parser("refute"); p.add_argument("--task", required=True)
     p.add_argument("--class", dest="class_name", required=True); p.add_argument("--reason", required=True)
     p.add_argument("--method", default=""); p.add_argument("--priority", type=float)
+    p.add_argument("--evidence", help="file holding the request/response that refuted it")
     p.set_defaults(fn=cmd_refute)
 
     p = sub.add_parser("report"); p.add_argument("--task", required=True); p.add_argument("--out")
