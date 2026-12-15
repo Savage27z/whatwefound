@@ -39,6 +39,15 @@ Plus two that keep recurring around wallets and sessions:
   Anything re-derived is safe; anything trusted is a candidate.
 - Two throwaway accounts, no deposits, and a written cost model. Most of these are provable with
   arithmetic and one request, not with an exploit.
+- **Use the platform's own state gates as an oracle.** An account state the server enforces — a
+  self-exclusion break, a wagering requirement, a KYC hold, a spend limit — is free instrumentation.
+  Ask for a value you cannot afford and read the error: if the refusal names the state, the guard sits
+  ahead of validation and the route is closed to you; if it names the balance, the amount, or a schema
+  field, you reached the money decision and the state was never consulted. One request per route, no
+  funds, and the matrix of which routes answer which error is a finding in itself.
+- **Prefer the gate that fires last.** When several checks exist (schema, floor, terms, limits), the
+  one whose error you receive is the one you have already passed. That tells you which validations
+  exist without ever needing to satisfy the final one.
 
 ## Evidence standard
 

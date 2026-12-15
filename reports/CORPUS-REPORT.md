@@ -1,6 +1,6 @@
 # Corpus report
 
-- records: **2825** (1151 incidents, 1674 findings)
+- records: **2826** (1151 incidents, 1675 findings)
 - tracked losses: **$102,503,103,950**
 - replay status: not-applicable 1689, unverified 960, ran 102, compiled 24
 - confidence: high 1578, medium 1006, low 191
