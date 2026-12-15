@@ -1,5 +1,5 @@
 {
-  "note": "Closed vocabulary for severity and protocol_type. tools/normalize_vocab.py applies the aliases; tools/validate.py enforces the result. Added after QA pass 2 found 70 records with inconsistent severity casing and 155 with 36 off-enum protocol types.",
+  "note": "Closed vocabulary for severity and protocol_type. tools/normalize_vocab.py applies the aliases; tools/validate.py enforces the result. Added after QA pass 2 found 70 records with inconsistent severity casing and 155 with 36 off-enum protocol types. Added `web` for HTTP/API-layer findings when the repo began carrying app-layer patterns (chain off-chain).",
   "severity": [
     "critical",
     "high",
@@ -40,7 +40,8 @@
     "insurance",
     "zk",
     "token",
-    "options"
+    "options",
+    "web"
   ],
   "protocol_type_aliases": {
     "dex-amm": "amm",
@@ -76,6 +77,11 @@
     "zk-light-client": "zk",
     "zk-oracle": "zk",
     "zk-email": "zk",
-    "token-vesting": "token"
+    "token-vesting": "token",
+    "webapp": "web",
+    "web-app": "web",
+    "saas": "web",
+    "api": "web",
+    "web2": "web"
   }
 }

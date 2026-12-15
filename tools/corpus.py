@@ -87,10 +87,27 @@ CHAINS = {"ethereum", "bsc", "polygon", "arbitrum", "optimism", "base", "avalanc
           "fantom", "gnosis", "linea", "scroll", "zksync", "blast", "mantle", "solana",
           "sui", "aptos", "cosmos", "polkadot", "bitcoin", "tron", "near", "starknet",
           "ton", "other", "off-chain"}
-PROTOCOLS = {"lending", "dex", "amm", "perp", "options", "stablecoin", "bridge", "vault",
-             "yield", "staking", "oracle", "nft", "gaming", "governance", "wallet", "infra",
-             "restaking", "rwa", "launchpad", "insurance", "mev", "token", "zk", "web",
-             "other"}
+# Closed vocabulary in one place: schema/vocab.json. The literal is only a fallback, since
+# this copy drifting from the file is how zk/token/options/web went missing before.
+_PROTOCOLS_FALLBACK = {"lending", "dex", "amm", "perp", "options", "stablecoin", "bridge",
+                       "vault", "yield", "staking", "oracle", "nft", "gaming", "governance",
+                       "wallet", "infra", "restaking", "rwa", "launchpad", "insurance", "mev",
+                       "token", "zk", "web", "other"}
+
+
+def _load_protocols():
+    for p in (Path(__file__).resolve().parent.parent / "schema" / "vocab.json",):
+        if p.is_file():
+            try:
+                vals = json.loads(p.read_text()).get("protocol_type")
+                if isinstance(vals, list) and vals:
+                    return set(vals)
+            except ValueError:
+                pass
+    return _PROTOCOLS_FALLBACK
+
+
+PROTOCOLS = _load_protocols()
 IMPACTS = {"loss-of-funds", "theft", "freeze", "insolvency", "governance-takeover",
            "mint-inflation", "dos", "data-leak", "privilege-escalation", "mev-leak",
            "no-impact"}
