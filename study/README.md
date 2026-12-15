@@ -65,12 +65,12 @@ intents", "probe at most 3 times", "one re-examination per negative") exist only
 | proof of a bug | quote ≥8 runes appears in a captured body | **differential execution**: the exploit fails, then the *claimed fix* is applied and it stops. POE 4 is awarded only when the claim is the cause |
 | counterfactual | none in the tree | `--against` (a patched twin) and `--localize` (guard-mutation search names the causal function) |
 | attribution | POE level is self-declared | a fix that does not stop the exploit returns `patch-does-not-fix` (POE 3): a real defect, reported under the wrong class unless the claim changes |
-| domain memory | 1,795 static entries (ATT&CK/WSTG/CWE), 400-char abstracts, reachable only as a lookup tool the planner is not required to call | 2,816 incidents and findings with code-level mechanisms, consumed **at the decision point**: `plan` ranks classes by thesis vocabulary, then recorded frequency and loss for that protocol type |
+| domain memory | 1,795 static entries (ATT&CK/WSTG/CWE), 400-char abstracts, reachable only as a lookup tool the planner is not required to call | 2,817 incidents and findings with code-level mechanisms, consumed **at the decision point**: `plan` ranks classes by thesis vocabulary, then recorded frequency and loss for that protocol type |
 | negative results | no `refuted` state; goals stay open | `refute` closes a goal with the method and reason, and the report separates *refuted* from *not assessed* from *stalled* |
 | dedup | lexical fingerprint, in-flight only | structural intent key (`task|class|kind|probe`) with a unique index; findings merge by root-cause fingerprint |
 | attempt cap | prompt text | `attempts` column, intent exhausts at 3 |
 | silent stall | task looks `running` with no planner | `stalled()` is a query, and `report` prints it as a hole |
-| crypto coverage | zero | 2,816 records, 20-chain, 111 classes, 86 exploits replayed against live forks |
+| crypto coverage | zero | 2,817 records, 20-chain, 111 classes, 86 exploits replayed against live forks |
 
 Two things we copy rather than reinvent, because they are right: **the reporter may not probe** (our
 `report` verb only reads the store) and **honest absence** (four distinct states, never collapsed).
