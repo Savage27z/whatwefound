@@ -221,8 +221,10 @@ def resolve_corpus(explicit: str | None) -> tuple[Path, list[str]]:
     candidates = []
     if env:
         candidates.append(Path(env).expanduser())
-    candidates += [here.parent / "records.jsonl", here.parent / "data" / "records.jsonl"]
-    candidates += [Path.cwd() / "data" / "records.jsonl", Path.cwd() / "records.jsonl"]
+    candidates += [here.parent / "knowledge" / "records.jsonl",
+                   here.parent / "records.jsonl", here.parent / "data" / "records.jsonl"]
+    candidates += [Path.cwd() / "knowledge" / "records.jsonl",
+                   Path.cwd() / "data" / "records.jsonl", Path.cwd() / "records.jsonl"]
 
     found = [c for c in candidates if c.is_file()]
     if not found:

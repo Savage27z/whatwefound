@@ -73,20 +73,45 @@ def task_tokens(task):
 RECORD_TEXT_FIELDS = ("title", "attack_class", "root_cause", "vulnerable_pattern", "fix")
 
 
-def affinity(recs, toks):
-    """Best share of the task's vocabulary that any precedent for a class also uses.
+def record_tokens(r):
+    blob = " ".join(str(r.get(k) or "") for k in RECORD_TEXT_FIELDS)
+    blob += " " + " ".join(str(t) for t in (r.get("tags") or []))
+    return task_tokens(blob)
 
-    A class whose precedents literally describe the thesis should outrank a class that is
-    merely common for this protocol type: the task text is the cheapest relevance signal
-    the hunter gives us, and dropping it made every task on one protocol type plan alike.
+
+def token_weights(records):
+    """Rare words decide, common words barely count.
+
+    Unweighted overlap degenerates: on a large pool some record contains every word of a
+    short thesis, several classes tie at 1.00 and the ranking collapses back to frequency.
+    Weighting each task word by how few records use it keeps "entropy", "rebuy" or
+    "calldata" decisive while "session" and "token" stop swamping the score.
     """
+    df = {}
+    for r in records:
+        for t in record_tokens(r):
+            df[t] = df.get(t, 0) + 1
+    n = len(records) or 1
+    return {t: 1.0 + (n / (1 + d)) for t, d in df.items()}
+
+
+def affinity(recs, toks, weights=None):
+    """Best share of the thesis vocabulary that any precedent for a class also uses."""
     if not toks:
         return 0.0
+    if weights:
+        total = sum(weights.get(t, 1.0) for t in toks) or 1.0
+    else:
+        total = float(len(toks))
     best = 0.0
     for r in recs:
-        blob = " ".join(str(r.get(k) or "") for k in RECORD_TEXT_FIELDS)
-        blob += " " + " ".join(str(t) for t in (r.get("tags") or []))
-        hit = len(toks & task_tokens(blob)) / len(toks)
+        rt = record_tokens(r)
+        if not rt:
+            continue
+        if weights:
+            hit = sum(weights.get(t, 1.0) for t in toks if t in rt) / total
+        else:
+            hit = len(toks & rt) / total
         if hit > best:
             best = hit
     return best
@@ -105,25 +130,38 @@ def relevant(records, protocol_types, chains):
     return out
 
 
-TASK_MATCH_FLOOR = 0.2
+TASK_MATCH_FLOOR = 0.25
 
 
 def plan(records, protocol_types, chains, top, source_only=True, task=""):
     pool = relevant(records, protocol_types, chains)
-    if not pool:
+    toks = task_tokens(task)
+    if not pool and not toks:
         print("no records match that protocol type / chain combination", file=sys.stderr)
         return None
-    toks = task_tokens(task)
+    if not pool:
+        known_pt = {p for r in records for p in (r.get("protocol_type") or [])}
+        known_ch = {c for r in records for c in (r.get("chain") or [])}
+        bad_pt = sorted(protocol_types - known_pt)
+        bad_ch = sorted(chains - known_ch)
+        if bad_pt or bad_ch:
+            print(f"vocabulary not in the corpus: protocol_type {bad_pt} / chain {bad_ch}; "
+                  f"known chains include {sorted(known_ch)[:10]}", file=sys.stderr)
+        print("no structural records matched; ranking on the thesis text alone", file=sys.stderr)
+    weights = token_weights(records)
     # The structural filter is a strong prior but a poor fence: a randomness class that no
     # maintained record carries on this chain is still the right class for "reveal arrives
     # before the open". Admit records whose own text matches the thesis strongly, whatever
     # their protocol type or chain, so the task's words can reach the classes they name.
     seen = {r["id"] for r in pool}
     for r in records:
-        if r["id"] in seen or affinity([r], toks) < TASK_MATCH_FLOOR:
+        if r["id"] in seen or affinity([r], toks, weights) < TASK_MATCH_FLOOR:
             continue
         pool.append(r)
         seen.add(r["id"])
+    if not pool:
+        print("the thesis matched nothing in the corpus; check the wording", file=sys.stderr)
+        return None
     by_class = {}
     for r in pool:
         by_class.setdefault(r["attack_class"], []).append(r)
@@ -143,8 +181,8 @@ def plan(records, protocol_types, chains, top, source_only=True, task=""):
         goals.append({
             "class": cls,
             "priority": round(score_class(recs, cls, source_only)
-                              * (1.0 + 4.0 * affinity(recs, toks)), 2),
-            "affinity": round(affinity(recs, toks), 2),
+                              * (1.0 + 4.0 * affinity(recs, toks, weights)), 2),
+            "affinity": round(affinity(recs, toks, weights), 2),
             "precedents": [r["id"] for r in recs[:5]],
             "occurrences": len(recs),
             "worst_loss_usd": best.get("loss_usd"),
@@ -157,7 +195,10 @@ def plan(records, protocol_types, chains, top, source_only=True, task=""):
             "structural": cls.startswith(STRUCTURAL),
             "state": "open",
         })
-    goals.sort(key=lambda g: -g["priority"])
+    # A class that literally describes the thesis outranks one that is merely frequent:
+    # frequency is a tie-breaker once the thesis has named what it is looking for.
+    goals.sort(key=lambda g: (g.get("affinity", 0.0) < TASK_MATCH_FLOOR,
+                              -g.get("affinity", 0.0), -g["priority"]))
     return {"target_protocol_types": sorted(protocol_types), "chains": sorted(chains),
             "pool_size": len(pool), "goals": goals[:top]}
 
