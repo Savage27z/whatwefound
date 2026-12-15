@@ -69,7 +69,7 @@ mid-run. Its graph model is goal / intent / fact / finding — the same four thi
 The two systems are complements, not substitutes:
 
 - **ARTEX has the runtime.** Workers, tool sandbox, browser, cost accounting, Postgres state, steering.
-- **This repo has the memory.** 2,814 records with code-level root causes, detection recipes, invariants,
+- **This repo has the memory.** 2,816 records with code-level root causes, detection recipes, invariants,
   precedents, and a scored benchmark that says whether a run was actually good.
 
 An ARTEX-style engine pointed at Web3 targets without the second half re-derives every class from
