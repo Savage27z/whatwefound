@@ -43,6 +43,16 @@ cosmetic one.
    redirect URL, in a log viewer, in an SMS-gateway status callback, in a WebSocket frame, or in a
    support ticket — the last one is how a $90k agent-redaction bypass was paid (`ai-2026-11-muse-otp-redaction-bypass`).
 
+9. **Registration state desync — the bypass happens before the OTP step is reachable.** A registration
+   submitted with invalid field values (HTML tags in `first_name`, special characters) is *refused* but the
+   account row is partially persisted; the same email then reports "already registered". Resubmitting with
+   valid values creates the account, and the login flow **never asks for the OTP** because the verification
+   state was initialised on the first, failed attempt. The code was introduced by a write that is not
+   wrapped in a transaction with the validation that follows it. Test: submit a registration that fails
+   validation, then a valid one with the same email, then log in and look for the OTP prompt. Then repeat
+   with the order reversed. The control is a clean registration, which does prompt. Watch for the same
+   shape on password reset (request → invalid token → new request) and on email change.
+
 ## Anti-patterns that look like bugs and are not
 
 - A 200 with an empty body for an unknown account is enumeration hygiene, not a bypass.
