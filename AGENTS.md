@@ -15,6 +15,43 @@ the loop this repo is built around.
 
 The point is not to read the corpus. The point is to make the corpus decide what you test next.
 
+
+## Before the first probe: four things that decide the run
+
+The planner tells you which classes to attack. These decide whether the run can honestly end with
+"everything was tried" instead of "we ran out of ideas".
+
+**1. Mechanical recon, not guessing.** Enumerate the surface before testing it: read the client
+bundle, follow every script, list robots/sitemaps/api descriptions, and write the route inventory to
+a file. A tester that guesses paths tries `/api/admin` and never `/api/internal`.
+
+**2. The invariants worth testing.** Mechanism-level study of real losses is distilled in
+`schema/invariants.json` — the questions that decide whether a number in the protocol is safe:
+
+```bash
+python3 tools/preflight.py brief --protocol-type lending   # or perp, gaming, vault, web, wallet
+```
+
+Each invariant names the classes to plan with and the greps to run first. The three that keep paying:
+what bounds a number that can go negative, who can move a number that divides, and what proves a
+claim that pays once was consumed.
+
+**3. A coverage matrix, filled as you go.** Coverage is (route × attack class × identity). A route
+tested anonymously has not been tested as a second user; a route that saw five classes has not seen
+the other eleven.
+
+```bash
+python3 tools/preflight.py matrix --out run/matrix.json --routes routes.txt
+python3 tools/preflight.py mark --matrix run/matrix.json --route "POST /api/claim" \
+    --class business_logic --identity user --result denied --note "403 typed"
+python3 tools/preflight.py gaps --matrix run/matrix.json --n 20   # attack these next
+```
+
+**4. A finding is not a finding until it survives a control.** Every claim needs the request, the
+response, and the *control* that shows the secure behaviour differs. Then an independent replay: a
+second agent, told nothing but the reproduction steps, must reproduce it from scratch — and a PoC
+script must fail on the legitimate path. A claim that cannot survive both is a note, not a finding.
+
 ## The loop
 
 ```bash

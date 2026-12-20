@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "note": "Named invariants that decide whether a number in a protocol is safe. Derived from mechanism-level study of real incidents (see study/2026-12-harness-and-incidents.md). preflight.py prints the relevant ones per protocol type; each maps to attack classes to plan with and greps to run first.",
+  "invariants": [
+    {
+      "id": "inv.nonneg-accumulator",
+      "question": "For every accumulator that can be subtracted, what stops it going below zero, and what happens if it does?",
+      "why": "An unchecked subtraction on a fee/premium accumulator produced -7 wei; a signed->unsigned rewrap turned it into 2^128-7 of phantom collateral (Panoptic V2, 440k USD).",
+      "protocol_types": ["perp", "options", "dex", "lending", "vault"],
+      "attack_classes": ["logic.integer-overflow", "logic.accounting-error", "logic.invariant-broken"],
+      "greps": ["unchecked", "int128(", "uint128(", "uint256(int256", "- snapshot", "accPremium", "accumulator"]
+    },
+    {
+      "id": "inv.estimate-not-settled",
+      "question": "Is any estimated/pending value ever persisted as a settlement baseline?",
+      "why": "Saving an estimate (computed over a whole interval in one go) as the snapshot made the stored counter land below it, which is what armed the underflow.",
+      "protocol_types": ["perp", "options", "dex", "lending"],
+      "attack_classes": ["logic.accounting-error", "logic.state-machine", "oracle.stale-price"],
+      "greps": ["estimate", "pending", "snapshot", "last_accrued", "checkpoint"]
+    },
+    {
+      "id": "inv.denominator-integrity",
+      "question": "What divides the interest or reward rate, and can any user sequence move that denominator without moving tokens?",
+      "why": "A borrow-then-repay loop drove recorded deposits from 4.66M to 0.01 while 3.84M real tokens stayed in the pool; the supply rate hit 46,000 and 90 USD of collateral borrowed 1.2M (EVAA, TON).",
+      "protocol_types": ["lending", "vault", "lst", "gaming", "web"],
+      "attack_classes": ["oracle.inflation-attack", "logic.accounting-error", "logic.reward-debt-mismatch"],
+      "greps": ["totalSupply", "totalDeposits", "totalStaked", "utilization", "exchangeRate", "borrowIndex", "rate ="]
+    },
+    {
+      "id": "inv.claim-consumed",
+      "question": "For every claim/refund/withdraw that pays once, what proves it was consumed, and is that write atomic with the payment?",
+      "why": "A retired vault paid the same refund about 54,000 times because the claimed balance was never cleared (drift v1, 540k USD).",
+      "protocol_types": ["vault", "lending", "perp", "gaming", "web", "infra"],
+      "attack_classes": ["logic.replay-duplicate", "access.missing-modifier", "logic.state-machine"],
+      "greps": ["claim", "refund", "redeem", "claimed", "consumed", "nullifier", "used ="]
+    },
+    {
+      "id": "inv.collateral-price-source",
+      "question": "Which price values the collateral, and can the account holder move it inside one transaction?",
+      "why": "Collateral priced from a thin AMM tick the attacker trades (chunked swaps) let withdrawals exceed deposits.",
+      "protocol_types": ["lending", "perp", "options", "vault"],
+      "attack_classes": ["oracle.spot-reserve-manipulation", "oracle.cross-market-price", "logic.collateral-valuation"],
+      "greps": ["slot0", "getSqrtRatioAtTick", "isAccountSolvent", "latestAnswer", "getPrice", "twap", "observe("]
+    },
+    {
+      "id": "inv.one-route-per-transition",
+      "question": "Does more than one route reach the same terminal state, and do all of them apply the same guard?",
+      "why": "A second cancellation route bypassed the engine's own untouched-round rule and voided dealt hands on a live casino (measured, not inferred).",
+      "protocol_types": ["perp", "options", "gaming", "web", "lending"],
+      "attack_classes": ["logic.state-machine", "web.business-logic", "access.missing-modifier"],
+      "greps": ["abandon", "cancel", "void", "forceClose", "adminCancel", "emergency"]
+    },
+    {
+      "id": "inv.guard-placement",
+      "question": "Is each global account state (break, ban, limit, KYC, pause) enforced in one shared path or per handler, and which handlers skip it?",
+      "why": "Self-exclusion was enforced on some money routes and not others on a live casino; only a per-route sweep found the gap.",
+      "protocol_types": ["gaming", "web", "perp", "lending"],
+      "attack_classes": ["web.business-logic", "access.missing-modifier", "logic.invariant-broken"],
+      "greps": ["OnBreak", "isPaused", "require(!paused", "guard", "interceptor", "beforeEach"]
+    },
+    {
+      "id": "inv.nonce-consumed",
+      "question": "Is every signed authorisation single-use server-side, and is the consuming write atomic with the effect?",
+      "why": "Signed actions whose nonce is not consumed permit replay; duplicated submissions must fail, not double-apply.",
+      "protocol_types": ["web", "vault", "lending", "perp", "infra"],
+      "attack_classes": ["access.signature-replay", "logic.replay-duplicate", "web.race-condition"],
+      "greps": ["nonce", "usedSignature", "consumed", "idempotency", "already", "duplicate"]
+    },
+    {
+      "id": "inv.client-value-recomputed",
+      "question": "For every value the client sends that the server acts on, what does the server re-derive?",
+      "why": "House edge, fees, prices, device attestations and permissions sent by the client are only safe when re-derived server-side.",
+      "protocol_types": ["gaming", "web", "perp", "lending", "infra"],
+      "attack_classes": ["web.business-logic", "web.mass-assignment", "logic.invariant-broken"],
+      "greps": ["req.body", "params.", "parseInt(", "Number(", "trusted", "clientSide", "localStorage"]
+    },
+    {
+      "id": "inv.entropy-source",
+      "question": "Where does randomness come from, and are its seeding inputs recoverable from the device?",
+      "why": "A wallet PRNG collapsed 256 bits of advertised entropy to ~40 recoverable bits and 1,816 BTC were swept.",
+      "protocol_types": ["wallet", "infra", "web"],
+      "attack_classes": ["crypto.weak-randomness", "infra.key-compromise"],
+      "greps": ["random", "entropy", "rand(", "Math.random", "seed", "mnemonic", "uuid"]
+    }
+  ]
+}

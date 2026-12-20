@@ -95,3 +95,17 @@ Concretely, the interface is small:
 - **Write-back is manual.** Nothing yet promotes a confirmed finding into `knowledge/records.jsonl` as a
   new record; that is a deliberate gap until there is a review step, because an unreviewed write-back
   is how a corpus starts poisoning itself.
+
+## Close the loop: invariants, coverage, control
+
+The planner chooses classes; three artifacts decide whether the engagement was complete.
+
+- **Invariants** (`schema/invariants.json`, printed by `tools/preflight.py brief --protocol-type …`):
+  the questions that decide if a number is safe — what bounds it when it can go negative, who can move
+  it when it divides, what proves a claim was consumed when it pays once.
+- **Coverage matrix** (`tools/preflight.py matrix|mark|gaps`): (route × class × identity), so the next
+  probe is chosen by what is untested rather than by what feels interesting.
+- **A control for every claim**: the same request showing the secure behaviour, plus an independent
+  replay by an agent that only sees the reproduction steps. Findings that skip this get refuted later
+  at the cost of the whole report's credibility.
+
