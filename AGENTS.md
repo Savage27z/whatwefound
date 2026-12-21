@@ -74,11 +74,29 @@ response, and the *control* that shows the secure behaviour differs. Then an ind
 second agent, told nothing but the reproduction steps, must reproduce it from scratch — and a PoC
 script must fail on the legitimate path. A claim that cannot survive both is a note, not a finding.
 
+**4b. A finding has a shape, and the shape is checkable.** Request and response, a control that shows
+the secure behaviour differs, counterevidence (the strongest case against the finding being real or being
+that severe — "none" is not an answer), a confidence with a rationale, and the conditions under which
+severity would move:
+
+```bash
+python3 tools/report_check.py findings.md     # exit 1 until every finding carries all five
+```
+
+Confidence anchors: **high** = PoC confirmed on the target, impact demonstrated, no mitigating control
+found; **medium** = PoC works but impact is theoretical, or a control exists that is bypassable;
+**low** = behaviour observed, exploitation unconfirmed.
+
 **And "fixed" is a test result, not an absence.** Rerun the stored PoC plainly (it must show the
 effect) and with its control (it must not). A run that merely stops mentioning an issue proves
 nothing, because a run does not cover everything. Grade severity from the rubric in
 `study/2026-12-openhack-rules-of-engagement.md`, never from feel, and let a class floor raise a
 rating but never lower it.
+
+**4c. Evidence can be wrong, and the corpus says so out loud.** A record that later turns out to be
+mistaken is corrected by a *later* record carrying `retracts: [<record-id>]`; the original stays, and
+`corpus.py check` fails when a retraction points at nothing. Editing history is what append-only exists
+to prevent.
 
 **5. An audit is a set of lanes, not one agent.** The default shape of an engagement is parallel
 subagents, each owning a different slice of the same target, each writing its own findings file, with

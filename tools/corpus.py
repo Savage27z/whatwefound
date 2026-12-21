@@ -882,6 +882,23 @@ def cmd_check(records: list[dict], args, parse_errors: list[dict]) -> int:
             for p in problems:
                 print(f"     - {p}")
 
+    # A retraction must point at a record that exists: the corpus is append-only, so a
+    # disproven record is corrected by a later record naming it, never by editing history.
+    ids = {str(r.get("id")) for r in records}
+    for rec in records:
+        declared = rec.get("retracts") or []
+        if declared and not isinstance(declared, list):
+            failures += 1
+            print(f"FAIL {rec.get('id')}: retracts must be a list of record ids")
+            continue
+        for target in declared:
+            if str(target) not in ids:
+                failures += 1
+                print(f"FAIL {rec.get('id')}: retracts missing record {target!r}")
+            elif str(target) == str(rec.get("id")):
+                failures += 1
+                print(f"FAIL {rec.get('id')}: retracts itself")
+
     counts = Counter(str(r.get("attack_class")) for r in records)
     print()
     print(f"records: {len(records)}   failures: {failures}")

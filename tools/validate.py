@@ -47,6 +47,9 @@ def check(r):
     for k in REQUIRED:
         if k not in r or r[k] in (None, "", [], {}):
             errs.append(f"missing {k}")
+    retracts = r.get("retracts")
+    if retracts is not None and (not isinstance(retracts, list) or not all(isinstance(x, str) for x in retracts)):
+        errs.append("retracts must be a list of record ids")
     if not ID_RE.match(str(r.get("id", ""))):
         errs.append(f"bad id {r.get('id')!r}")
     if r.get("kind") not in ("incident", "finding"):
