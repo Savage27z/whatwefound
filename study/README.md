@@ -70,7 +70,7 @@ intents", "probe at most 3 times", "one re-examination per negative") exist only
 | dedup | lexical fingerprint, in-flight only | structural intent key (`task|class|kind|probe`) with a unique index; findings merge by root-cause fingerprint |
 | attempt cap | prompt text | `attempts` column, intent exhausts at 3 |
 | silent stall | task looks `running` with no planner | `stalled()` is a query, and `report` prints it as a hole |
-| crypto coverage | zero | 2,834 records, 20-chain, 111 classes, 86 exploits replayed against live forks |
+| crypto coverage | zero | 2,835 records, 20-chain, 111 classes, 86 exploits replayed against live forks |
 
 Two things we copy rather than reinvent, because they are right: **the reporter may not probe** (our
 `report` verb only reads the store) and **honest absence** (four distinct states, never collapsed).
