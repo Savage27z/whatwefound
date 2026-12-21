@@ -57,6 +57,26 @@ flagged. Do not decompile a 40 MB binary first and read it second.
 **Volatility 3** for RAM images: process lists, injected regions, cached credentials. Pair it with YARA
 rules for the target's family. Reach for it when the artefact is a memory dump rather than a file.
 
+## Two static readings that lie, and what to do instead
+
+Both cost real time on a live program, so they belong here rather than in a war story.
+
+**One seed literal is not one call site.** A grep for `protocol-fee-recipient` or `global-params` in the binary
+finds a single occurrence and the tempting conclusion is "this account is validated in only one place". LLVM
+shares the address-validation helper across handlers, so the literal is a shared constant, not a per-instruction
+check. Measured disproof: an instruction that appeared to pass its config account unpinned refused a fabricated
+account with `ConstraintSeeds`, printing both the supplied address and the derived one. Read the call graph from
+the handler entry, not the string frequency.
+
+**A short account list returns a different error than an unpinned account.** Anchor evaluates account
+deserialisation and ownership before the address constraint, so a probe that passes too few accounts fails with
+`AccountOwnedByWrongProgram` or `AccountOwnedByWrongProgram`-adjacent errors and looks like "no check exists".
+Always probe with the full, correctly ordered account list before concluding that a constraint is missing, and
+treat a refusal that names the *next* field as evidence the list is short rather than the check absent.
+
+The general rule: static reading tells you where to aim. Only execution tells you what is true, and only a
+control that succeeds proves the refusal measured the constraint you think it did.
+
 ## What this does not solve
 
 Tools decode; they do not decide. A decompiled function is not a finding until something shows the
