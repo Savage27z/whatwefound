@@ -11,7 +11,7 @@ attack class, the root cause, the preconditions, the concrete attack steps and t
 recipe (greps, invariants, questions) that would have caught it. `knowledge/records.jsonl` is
 the corpus, `schema/taxonomy.json` is the class list, `schema/vocab.json` is the closed
 vocabulary, `docs/app-layer-abuse.md` covers HTTP-layer shapes, `docs/otp-bypass.md` covers
-verification-step bypasses, `docs/plugin-shorthand.md` covers the build-time resolution surface,
+verification-step bypasses, `docs/plugin-shorthand.md` covers the build-time resolution surface, `study/2026-12-openhack-rules-of-engagement.md` covers the parts of a harness that keep it honest,
 `docs/hunt-loop.md` describes the loop this repo is built around.
 
 The point is not to read the corpus. The point is to make the corpus decide what you test next.
@@ -58,10 +58,27 @@ python3 tools/plugin_shorthand.py --repo ~/src/target   # exits 1 when a bare na
 
 A registry 404 is a candidate, not a finding: the resolver has to be shown fetching that name.
 
+**3c. Rules of engagement are code, not prose.** Anything that could only destroy — SQL that drops or
+truncates, a command that stops or wipes a host, a write naming the application's own files — is
+refused before it is sent, with the harmless form of the same proof offered instead:
+
+```bash
+python3 tools/guardrail.py check 'curl -X POST … -d "id=1; DROP TABLE users"'
+python3 tools/guardrail.py scan poc/candidate.py    # exit 1 = do not run this
+```
+
+It errs toward running: a refusal costs a rewrite, a missed payload costs the owner their data.
+
 **4. A finding is not a finding until it survives a control.** Every claim needs the request, the
 response, and the *control* that shows the secure behaviour differs. Then an independent replay: a
 second agent, told nothing but the reproduction steps, must reproduce it from scratch — and a PoC
 script must fail on the legitimate path. A claim that cannot survive both is a note, not a finding.
+
+**And "fixed" is a test result, not an absence.** Rerun the stored PoC plainly (it must show the
+effect) and with its control (it must not). A run that merely stops mentioning an issue proves
+nothing, because a run does not cover everything. Grade severity from the rubric in
+`study/2026-12-openhack-rules-of-engagement.md`, never from feel, and let a class floor raise a
+rating but never lower it.
 
 ## The loop
 
