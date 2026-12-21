@@ -80,6 +80,18 @@ nothing, because a run does not cover everything. Grade severity from the rubric
 `study/2026-12-openhack-rules-of-engagement.md`, never from feel, and let a class floor raise a
 rating but never lower it.
 
+**5. An audit is a set of lanes, not one agent.** The default shape of an engagement is parallel
+subagents, each owning a different slice of the same target, each writing its own findings file, with
+one agent (the lead) doing the merging and the replay. A single agent working a target serially is the
+exception, and needs a reason.
+
+The slice is chosen so the lanes do not collide: the anonymous surface and its authorisation, input
+handling and query construction, the money/state machine, the client-side trust boundary, the build
+and dependency surface, the third-party integrations. Each lane gets the same briefing (endpoint
+model, refusals, evidence rules, what is already known so it does not re-derive a retracted claim),
+then works alone. The lead re-verifies every lane claim with a control before it reaches a report —
+lanes multiply coverage, they do not multiply truth.
+
 ## The loop
 
 ```bash
