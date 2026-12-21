@@ -11,7 +11,7 @@ attack class, the root cause, the preconditions, the concrete attack steps and t
 recipe (greps, invariants, questions) that would have caught it. `knowledge/records.jsonl` is
 the corpus, `schema/taxonomy.json` is the class list, `schema/vocab.json` is the closed
 vocabulary, `docs/app-layer-abuse.md` covers HTTP-layer shapes, `docs/otp-bypass.md` covers
-verification-step bypasses, `docs/plugin-shorthand.md` covers the build-time resolution surface, `study/2026-12-openhack-rules-of-engagement.md` covers the parts of a harness that keep it honest,
+verification-step bypasses, `docs/plugin-shorthand.md` covers the build-time resolution surface, `docs/binary-analysis.md` says which tool answers which question once source runs out, `study/2026-12-openhack-rules-of-engagement.md` covers the parts of a harness that keep it honest,
 `docs/hunt-loop.md` describes the loop this repo is built around.
 
 The point is not to read the corpus. The point is to make the corpus decide what you test next.
