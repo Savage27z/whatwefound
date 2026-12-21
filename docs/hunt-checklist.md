@@ -25,11 +25,35 @@ Print this. It is the short form of `AGENTS.md`.
 - [ ] For each hypothesis: cheapest way to acquire the capability, priced
 - [ ] Every candidate answered with: which invariant breaks, and one line of code that asserts it
 
+## Phases this list keeps forgetting
+
+Phases are a coverage device of their own: a route can pass every check above and still never have been
+asked the question its whole *surface* raises. These are the ones other harnesses plan as a phase and we
+plan by accident. Each maps to a class we already carry, or to a gap worth naming:
+
+- [ ] **CORS and cookie scope** — `web.authz-confusion` and `web.session-fixation`: which origin can read an
+      authenticated response, and does the cookie's domain/path/`SameSite` let it travel? We have no
+      `web.cors-misconfig` class yet, which is itself the gap.
+- [ ] **Subdomain and dangling-record takeover** — `web.subdomain-takeover`: does every hostname the product
+      prints still resolve to something it controls?
+- [ ] **Email authentication on the reset domain** — `web.password-reset`: SPF/DKIM/DMARC decide whether the
+      reset mail can be spoofed, and the reset flow is the target.
+- [ ] **WebSocket and push channels** — `web.idor` and `web.authz-confusion` applied to a socket: a channel
+      that pushes account data needs the same authorisation as the HTTP route, and rooms are usually keyed
+      by a token that appears in a URL.
+- [ ] **CMS and admin surface of the marketing site** — `web.mass-assignment` and `web.file-upload`: the
+      admin path nobody scoped because it is "the marketing site".
+- [ ] **Hostnames in shipped HTML, JS and PDFs** — `web.subdomain-takeover`: anything printed in a document
+      that a third party can claim.
+- [ ] **Build and dependency resolution** — `docs/plugin-shorthand.md`: the resolver, not the repository.
+
 ## Prove
 
 - [ ] Fork test at a pinned block (`poc/AttackTemplate.t.sol`)
 - [ ] Attacker profit asserted **and** that the loss is the protocol's
 - [ ] Same sequence run twice (idempotency) and from a second actor (permission)
+- [ ] Verifier is a **re-exploit**, not a re-read: an independent pass that re-runs the effect end to end.
+      Reading your own write-up and agreeing with it is not verification
 - [ ] If it needs a privileged caller — say so, it is a lesser bug
 
 ## Grade before writing
