@@ -10,8 +10,9 @@ A memory of how web3 and web applications actually break: ~2,800 records, each c
 attack class, the root cause, the preconditions, the concrete attack steps and the detection
 recipe (greps, invariants, questions) that would have caught it. `knowledge/records.jsonl` is
 the corpus, `schema/taxonomy.json` is the class list, `schema/vocab.json` is the closed
-vocabulary, `docs/app-layer-abuse.md` covers HTTP-layer shapes, `docs/hunt-loop.md` describes
-the loop this repo is built around.
+vocabulary, `docs/app-layer-abuse.md` covers HTTP-layer shapes, `docs/otp-bypass.md` covers
+verification-step bypasses, `docs/plugin-shorthand.md` covers the build-time resolution surface,
+`docs/hunt-loop.md` describes the loop this repo is built around.
 
 The point is not to read the corpus. The point is to make the corpus decide what you test next.
 
@@ -46,6 +47,16 @@ python3 tools/preflight.py mark --matrix run/matrix.json --route "POST /api/clai
     --class business_logic --identity user --result denied --note "403 typed"
 python3 tools/preflight.py gaps --matrix run/matrix.json --n 20   # attack these next
 ```
+
+**3b. The build itself is a surface.** When a target's tooling or its plugin configuration is
+public, the resolver that turns a shorthand plugin name into a package spec is testable without
+touching the target's app at all:
+
+```bash
+python3 tools/plugin_shorthand.py --repo ~/src/target   # exits 1 when a bare name is claimable
+```
+
+A registry 404 is a candidate, not a finding: the resolver has to be shown fetching that name.
 
 **4. A finding is not a finding until it survives a control.** Every claim needs the request, the
 response, and the *control* that shows the secure behaviour differs. Then an independent replay: a
