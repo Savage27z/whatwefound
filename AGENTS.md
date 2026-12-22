@@ -98,6 +98,18 @@ mistaken is corrected by a *later* record carrying `retracts: [<record-id>]`; th
 `corpus.py check` fails when a retraction points at nothing. Editing history is what append-only exists
 to prevent.
 
+**4d. Map the whole surface before assigning a lane.** Enumerate by upgrade authority (not by the vendor's docs),
+sort by custody, then assign lanes from `docs/engagement-protocol.md`:
+
+```bash
+python3 tools/scout.py --dump-dir ~/.capy/work/scout <PROGRAM_ID> [...] --json map.json
+```
+
+It prints each program's authority, deploy slot, ELF hash, instruction table with discriminators, PDA seed
+literals and every account the program owns with its lamport total. No lane is assigned until that map exists,
+because the engagement that skipped this spent six hours testing the five programs the documentation listed while
+the program holding the most SOL had no lane at all.
+
 **5. An audit is a set of lanes, not one agent.** The default shape of an engagement is parallel
 subagents, each owning a different slice of the same target, each writing its own findings file, with
 one agent (the lead) doing the merging and the replay. A single agent working a target serially is the
